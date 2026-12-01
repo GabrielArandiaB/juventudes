@@ -21,11 +21,13 @@ const NIVELES = {
   sin_cv: ["Sin dato de precisión", ""],
 };
 const MUNICIPALITIES_URL = `${RAW_ROOT}diccionarios/municipios.csv`;
-const COUNTER_URL = "https://juventudes-counter.josemauricioforonda.workers.dev/e";
+// El contador se declara en index.html (<meta name="contador">); vacío lo desactiva.
+const COUNTER_URL = document.querySelector('meta[name="contador"]')?.content ?? "";
 const BATCH_SIZE = 30;
 const TABLE_BATCH_SIZE = 60;
 
 function count(path) {
+  if (!COUNTER_URL) return;
   fetch(COUNTER_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
