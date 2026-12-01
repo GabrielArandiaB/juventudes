@@ -4,14 +4,18 @@ Desde la versión 2026.11.0, los indicadores de la Encuesta de Hogares (EH) y de
 
 ## Cómo se calculan
 
-1. Los microdatos se descargan del Archivo Nacional de Datos del INE (ANDA) y del servidor de archivos del INE. Se convierten a parquet con los mismos nombres de archivo que la versión vigente (`EH{año}_Persona.parquet`, `ECE_4T{año}.parquet`) y se declaran en `config.local.toml` como `eh2021`, `eh2022`, …, `ece_4t2021`, …
+1. Los microdatos se descargan del Archivo Nacional de Datos del INE (ANDA, anda.ine.gob.bo; requiere una cuenta gratuita y una solicitud por base) y, para la ECE, de la página de metadatos y microdatos del INE. `herramientas/convertir_microdatos.py` los convierte a parquet con los nombres de archivo de la versión vigente (`EH{año}_Persona.parquet`, `ECE_4T{año}.parquet`). Las carpetas se declaran en `config.local.toml` como `eh2021`, `eh2022`, …, `ece_4t2021`, …
 2. `eh.py` y `ece.py` leen la gestión de las variables de entorno `OBSERVATORIO_GESTION_EH` y `OBSERVATORIO_GESTION_ECE` (2025 por omisión).
 3. `armonizacion_eh.py` y `armonizacion_ece.py` traducen, para cada año, los nombres y códigos de las preguntas a los de 2025. El código de cada indicador no cambia.
 4. `series.py` recalcula primero la gestión vigente y la compara celda por celda con `resultados.csv`. **Solo si coincide exactamente** agrega los años anteriores. Así una serie se publica únicamente cuando el mismo código reproduce la cifra vigente.
 
 ```bash
+python herramientas/convertir_microdatos.py ~/microdatos_ine ~/microdatos_parquet
 python series.py eh 2021 2022 2023 2024 2025
 python series.py ece 2021 2022 2023 2024 2025
+python agregados.py eh 2021 2022 2023 2024 2025
+python agregados.py ece 2021 2022 2023 2024 2025
+python vista/construir_calidad.py
 ```
 
 `series_eh.json` y `series_ece.json` registran, para cada indicador, qué años se agregaron y por qué se omitió cada año faltante.
