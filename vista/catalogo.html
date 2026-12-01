@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Indicadores del Observatorio de la Juventud de Bolivia">
+  <!-- Repositorio de donde se leen fichas y resultados. Cambiar al publicar una copia institucional. -->
+  <!-- Contador de visitas: dejar vacío para no enviar visitas a ningún servicio. -->
+  <meta name="contador" content="">
+  <meta name="repositorio" content="https://raw.githubusercontent.com/GabrielArandiaB/juventudes/refs/heads/main/">
+  <title>Todos los indicadores · Juventud en Bolivia</title>
+  <link rel="icon" href="https://mauforonda.github.io/images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <h1>Todos los indicadores</h1>
+      <nav class="enlaces"><a href="index.html">Inicio</a> · <a href="index.html#mapa">Mapa</a> · <a href="panorama.html">Por departamento</a> · <a href="acerca.html">Fuentes y método</a></nav>
+    </header>
+    <div id="groups" aria-label="Grupos de indicadores"></div>
+    <section id="catalogue" aria-label="Indicadores">
+      <div id="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="m10.5 10.5 3 3"></path></svg>
+        <input type="search" aria-label="Buscar" autocomplete="off">
+        <button type="button" aria-label="Limpiar búsqueda">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"></path></svg>
+        </button>
+        <label class="tramo" title="Rango de edad para los gráficos">
+          <span>Edad</span>
+          <select id="tramo">
+            <option value="16-28">16 a 28</option>
+            <option value="16-24">16 a 24</option>
+            <option value="25-28">25 a 28</option>
+            <option value="16-18">16 a 18</option>
+            <option value="19-24">19 a 24</option>
+          </select>
+        </label>
+      </div>
+      <div id="datasets"></div>
+      <div id="empty" hidden>No se encontraron indicadores.</div>
+      <div id="catalogue-sentinel" aria-hidden="true"></div>
+    </section>
+  </main>
+</body>
+</html>

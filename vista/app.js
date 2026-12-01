@@ -61,6 +61,7 @@ let municipalityMaps = { municipalities: new Map(), departments: new Map() };
 let datasetActivo = null;
 let grupoActivo = null;
 let calidad = { indicadores: {} };
+let resumenes = new Map();
 let tramoActivo = "16-28";
 const tramoSelect = document.querySelector("#tramo");
 
@@ -301,8 +302,8 @@ function serieMarkup(slug) {
   const fmt = v => v.toLocaleString("es-BO", { maximumFractionDigits: 1 });
   nota.textContent = `En Bolivia pasó de ${fmt(primero.valor)}% en ${usables[0]} a ${fmt(ultimo.valor)}% en ${usables.at(-1)} `
     + `(${diferencia > 0 ? "+" : ""}${fmt(diferencia)} puntos). `
-    + (significativo ? "El cambio es mayor que el margen de error." : "El cambio está dentro del margen de error: no se puede afirmar que haya cambiado.")
-    + " La banda sombreada es el rango probable al 95%. Faltan años cuando la pregunta no era comparable o la muestra era insuficiente; un punto vacío indica un valor poco confiable.";
+    + (significativo ? "" : "La diferencia es pequeña y puede deberse al margen de error.");
+  nota.title = "La banda sombreada es el rango probable al 95%. Faltan años cuando la pregunta no era comparable o la muestra era insuficiente; un punto vacío indica un valor poco confiable.";
   section.append(titulo, nota);
   const grafico = graficoSerie(anios.map(anio => ({ anio, ...serie[anio].bolivia })));
   if (grafico) section.append(grafico);
@@ -332,7 +333,33 @@ function serieMarkup(slug) {
   const wrap = document.createElement("div");
   wrap.className = "table-wrap";
   wrap.append(tabla);
-  section.append(wrap);
+  section.append(desplegable("Ver la evolución por departamento", wrap));
+  return section;
+}
+
+function desplegable(titulo, contenido) {
+  const details = document.createElement("details");
+  details.className = "desplegable";
+  const summary = document.createElement("summary");
+  summary.textContent = titulo;
+  details.append(summary, contenido);
+  return details;
+}
+
+function resumenMarkup(slug) {
+  const ind = resumenes.get(slug);
+  if (!ind) return null;
+  const section = document.createElement("section");
+  section.className = "resumen-simple";
+  const v = ind.bolivia;
+  const fmt = x => x.toLocaleString("es-BO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const peor = Object.entries(ind.dep).filter(([, d]) => d.ok)
+    .sort((a, b) => (ind.polaridad === 1 ? 1 : -1) * (a[1].v - b[1].v))[0];
+  section.innerHTML = `<div class="cifra">${fmt(v)}%</div><p class="frase"></p><p class="nota"></p>`;
+  section.querySelector(".frase").textContent = ind.frase.replace("{n}", Math.round(v));
+  const partes = [`Bolivia, ${ind.fuente}.`];
+  if (peor) partes.push(`${ind.polaridad ? "Situación más difícil" : "Valor más alto"}: ${municipalityMaps.departments.get(peor[0]) ?? peor[0]} (${fmt(peor[1].v)}%).`);
+  section.querySelector(".nota").textContent = partes.join(" ");
   return section;
 }
 
@@ -507,7 +534,9 @@ async function openDataset(article, indicator) {
     } catch (error) {
       console.error(error);
     }
-    content.replaceChildren(metadata);
+    // Primero lo esencial en lenguaje simple; lo técnico va en desplegables.
+    const resumen = resumenMarkup(indicator.slug);
+    content.replaceChildren(...(resumen ? [resumen] : []));
     const avisoTramo = document.createElement("p");
     avisoTramo.className = "nota tramo-nota";
     avisoTramo.hidden = tramoActivo === "16-28" || !objects.some(row => row.edad !== undefined);
@@ -518,9 +547,13 @@ async function openDataset(article, indicator) {
     }
     const seccionSerie = serieMarkup(indicator.slug);
     if (seccionSerie) content.append(seccionSerie);
+    const tecnico = document.createElement("div");
+    tecnico.className = "tecnico";
+    tecnico.append(desplegable("Ficha técnica: definición, población y método", metadata));
     const seccionCalidad = calidadMarkup(indicator.slug);
-    if (seccionCalidad) content.append(seccionCalidad);
-    content.append(resultsTable(rows, ficha.campos, indicator.slug));
+    if (seccionCalidad) tecnico.append(desplegable("Precisión del dato y advertencias", seccionCalidad));
+    tecnico.append(desplegable("Tabla de datos y descarga", resultsTable(rows, ficha.campos, indicator.slug)));
+    content.append(tecnico);
     datasetActivo = { article, config, ficha, indicator, rows: objects };
     article.dataset.loaded = "true";
   } catch (error) {
@@ -555,8 +588,6 @@ function createDataset(indicator) {
   const avisos = calidad.indicadores[indicator.slug]?.avisos ?? [];
   const insignias = [];
   if (avisos.some(aviso => aviso.tipo === "revisar_calculo")) insignias.push(["revisar", "Revisar cálculo"]);
-  if (avisos.some(aviso => aviso.tipo === "techo" || aviso.tipo === "piso")) insignias.push(["techo", "Varía poco"]);
-  if (avisos.some(aviso => aviso.tipo === "redundante")) insignias.push(["redundante", "Similar a otro"]);
   insignias.forEach(([clase, texto]) => {
     const span = document.createElement("span");
     span.className = `insignia insignia-${clase}`;
@@ -660,6 +691,9 @@ Promise.all([
   fetchChecked(INDEX_URL, "json"),
   loadMunicipalityMaps(),
   fetchChecked(CALIDAD_URL, "json").then(datos => { calidad = datos; }).catch(() => {}),
+  fetchChecked("datos/resumen.json", "json")
+    .then(datos => { resumenes = new Map(datos.indicadores.map(i => [i.slug, i])); })
+    .catch(() => {}),
 ]).then(([data]) => {
   indicators = Object.values(data.indicadores).sort((a, b) =>
     a.slug.localeCompare(b.slug, "es", { numeric: true }));

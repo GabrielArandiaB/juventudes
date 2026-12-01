@@ -718,3 +718,23 @@ td.cv-alto {
   color: var(--muted);
   font-style: italic;
 }
+
+/* Resumen simple y desplegables técnicos */
+.resumen-simple {
+  padding: 16px 16px 4px;
+}
+.resumen-simple .cifra { font-size: 2.2rem; font-weight: 500; line-height: 1; color: var(--accent); }
+.resumen-simple .frase { margin: 8px 0 4px; font-size: 15px; }
+.tecnico { padding: 4px 16px 16px; }
+.desplegable { border-top: 1px solid var(--line); }
+.desplegable > summary {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.desplegable > summary:hover { color: var(--accent); }
+.desplegable[open] > summary { color: var(--ink); }
+.tecnico .metadata-section, .tecnico .calidad-section, .tecnico .results-section { padding-left: 0; padding-right: 0; }
+.serie-section .desplegable { margin-top: 6px; }
+.tecnico .calidad-section h3 { display: none; }

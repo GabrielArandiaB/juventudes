@@ -44,6 +44,9 @@ jobs:
       - name: Construir precisión, avisos y panorama
         run: python vista/construir_calidad.py
 
+      - name: Construir portada y mapa
+        run: python vista/construir_resumen.py
+
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 

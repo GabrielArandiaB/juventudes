@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Panorama de indicadores de juventud por departamento para priorizar decisiones">
-  <title>Panorama para decidir · Juventud en Bolivia</title>
+  <title>Por departamento · Juventud en Bolivia</title>
   <link rel="stylesheet" href="style.css">
   <style>
     body { height: auto; overflow: auto; }
@@ -31,15 +31,18 @@
     .resumen ol { margin: 0; padding-left: 18px; }
     .resumen li { margin: 3px 0; }
     .leyenda { margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .leyenda summary { cursor: pointer; }
+    .nav-sec { font-size: 12px; color: var(--muted); }
+    .nav-sec a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="pagina">
     <header>
-      <h1>Panorama para decidir</h1>
-      <a href="index.html">← Volver al catálogo de indicadores</a>
+      <h1>Por departamento</h1>
+      <nav class="nav-sec"><a href="index.html">Inicio</a> · <a href="index.html#mapa">Mapa</a> · <a href="catalogo.html">Todos los indicadores</a> · <a href="acerca.html">Fuentes y método</a></nav>
     </header>
-    <p class="intro">Elige un departamento para ver en qué indicadores está peor o mejor que el promedio de Bolivia, ordenados por la distancia. Solo se comparan valores con precisión suficiente: las cifras de encuesta poco confiables aparecen en gris y no cuentan para el orden.</p>
+    <p class="intro">Elige un departamento: primero aparecen los indicadores en los que está peor que el promedio de Bolivia.</p>
     <div class="controles">
       <label>Departamento
         <select id="depto"></select>
@@ -72,7 +75,7 @@
         <tbody id="filas"></tbody>
       </table>
     </div>
-    <p class="leyenda">Diferencias en puntos porcentuales. Rojo: situación peor que el promedio de Bolivia; verde: mejor. Los indicadores descriptivos (por ejemplo, autoidentificación o lengua) no se juzgan como mejores o peores. Las brechas entre grupos solo se muestran si los dos valores son confiables. El cambio compara el primer y el último año disponibles de la serie de encuestas; "dentro del margen" significa que no se puede afirmar que haya cambiado.</p>
+    <details class="leyenda"><summary>Cómo leer esta tabla</summary><p>Diferencias en puntos porcentuales. Rojo: situación peor que el promedio de Bolivia; verde: mejor. Los indicadores descriptivos (por ejemplo, autoidentificación o lengua) no se juzgan como mejores o peores. Las brechas entre grupos solo se muestran si los dos valores son confiables. El cambio compara el primer y el último año disponibles de la serie de encuestas; "dentro del margen" significa que no se puede afirmar que haya cambiado. Las cifras de encuesta poco confiables aparecen en gris, con asterisco, y no cuentan para el orden.</p></details>
   </div>
   <script type="module">
     const DEPARTAMENTOS = {
@@ -132,7 +135,7 @@
         const tr = document.createElement("tr");
         const nombre = document.createElement("td");
         const enlace = document.createElement("a");
-        enlace.href = `index.html#${i.slug}`;
+        enlace.href = `catalogo.html#${i.slug}`;
         enlace.textContent = i.nombre;
         enlace.style.color = "inherit";
         nombre.append(enlace, document.createElement("br"));
@@ -152,11 +155,11 @@
         const c = dato?.cambio;
         let textoCambio = "—", claseCambio = "num gris";
         if (c) {
-          textoCambio = `${signo(c.diferencia)} (${c.desde}–${c.hasta})${c.significativo ? "" : " ·  dentro del margen"}`;
+          textoCambio = `${signo(c.diferencia)} desde ${c.desde}${c.significativo ? "" : " (dentro del margen)"}`;
           if (c.significativo && i.polaridad) claseCambio = `num ${-i.polaridad * c.diferencia > 0 ? "peor" : "mejor"}`;
           else claseCambio = "num";
         } else if (i.encuesta) {
-          textoCambio = "Solo un año";
+          textoCambio = "—";
         }
         tr.append(celda(textoCambio, claseCambio));
         ["area", "sexo"].forEach(dim => {

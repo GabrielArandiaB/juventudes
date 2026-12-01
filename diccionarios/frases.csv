@@ -1,0 +1,110 @@
+slug,frase
+i002_peso_juventud,{n} de cada 100 habitantes de Bolivia tienen entre 16 y 28 años.
+i006_autoidentificacion_indigena_afroboliviana,{n} de cada 100 jóvenes se identifican con un pueblo indígena originario campesino o afroboliviano.
+i008_habla_lengua_indigena,{n} de cada 100 jóvenes hablan una lengua indígena entre los idiomas que más usan.
+i009_nacimiento_inscrito,{n} de cada 100 jóvenes tienen su nacimiento inscrito en el registro civil.
+i010_cedula_identidad,{n} de cada 100 jóvenes tienen o tuvieron cédula de identidad.
+i011_migracion_interna_reciente,{n} de cada 100 jóvenes vivían en otro municipio cinco años antes del censo.
+i013_asistencia_educativa,{n} de cada 100 jóvenes asisten hoy a algún centro educativo.
+i014_asistencia_escolar_16_18,{n} de cada 100 adolescentes de 16 a 18 años van a la escuela o al colegio.
+i015_secundaria_concluida_18,{n} de cada 100 jóvenes de 18 años ya terminaron la secundaria.
+i016_secundaria_concluida_jovenes,{n} de cada 100 jóvenes terminaron la secundaria.
+i017_asistencia_tecnica,{n} de cada 100 jóvenes estudian en un instituto técnico.
+i018_asistencia_universitaria,{n} de cada 100 jóvenes estudian en la universidad o en una normal.
+i019_asistencia_educacion_superior,{n} de cada 100 jóvenes de 17 a 24 años estudian en un instituto técnico o en la universidad.
+i020_educacion_superior_concluida,{n} de cada 100 jóvenes terminaron una carrera técnica o universitaria.
+i022_rezago_educativo,{n} de cada 100 jóvenes van atrasados en la escuela respecto de su edad.
+i023_no_matriculacion_dinero,"De cada 100 jóvenes que no se inscribieron a estudiar, {n} no lo hicieron por falta de dinero."
+i024_no_matriculacion_trabajo,"De cada 100 jóvenes que no se inscribieron a estudiar, {n} no lo hicieron por trabajar."
+i025_no_matriculacion_cuidado,"De cada 100 jóvenes que no se inscribieron a estudiar, {n} no lo hicieron por tareas de casa o de cuidado."
+i026_no_matriculacion_embarazo,"De cada 100 mujeres jóvenes que no se inscribieron a estudiar, {n} no lo hicieron por un embarazo."
+i028_telefono_celular_propio,{n} de cada 100 jóvenes tienen celular propio.
+i029_telefono_propio_internet,{n} de cada 100 jóvenes tienen un celular propio con internet.
+i030_uso_computadora,{n} de cada 100 jóvenes usaron una computadora o tableta en los últimos tres meses.
+i031_uso_internet,{n} de cada 100 jóvenes usaron internet en los últimos tres meses.
+i033_internet_hogar,{n} de cada 100 jóvenes viven en un hogar con internet.
+i034_computadora_hogar,{n} de cada 100 jóvenes viven en un hogar con computadora o tableta.
+i035_solo_estudian,{n} de cada 100 jóvenes solo estudian.
+i036_estudian_trabajan,{n} de cada 100 jóvenes estudian y trabajan a la vez.
+i037_solo_trabajan,{n} de cada 100 jóvenes solo trabajan.
+i038_no_estudian_ni_trabajan,{n} de cada 100 jóvenes no estudian ni trabajan.
+i039_no_estudian_trabajan_buscan,"{n} de cada 100 jóvenes no estudian, no trabajan y tampoco buscan trabajo."
+i040_participacion_laboral,{n} de cada 100 jóvenes trabajan o buscan trabajo.
+i041_tasa_ocupacion,{n} de cada 100 jóvenes tienen trabajo.
+i042_desempleo_juvenil,"De cada 100 jóvenes que trabajan o buscan trabajo, {n} están desempleados."
+i043_busqueda_primer_empleo,"De cada 100 jóvenes desempleados, {n} buscan su primer empleo."
+i044_desempleo_con_experiencia,"De cada 100 jóvenes desempleados, {n} perdieron un trabajo anterior."
+i049_inactividad_cuidado,"De cada 100 jóvenes que no trabajan ni buscan trabajo, {n} se dedican a las tareas del hogar o de cuidado."
+i050_movilidad_cotidiana_trabajo,"De cada 100 jóvenes que trabajan, {n} lo hacen en otro municipio o en otro país."
+i051_empleo_asalariado,"De cada 100 jóvenes que trabajan, {n} son asalariados."
+i052_trabajo_cuenta_propia,"De cada 100 jóvenes que trabajan, {n} trabajan por cuenta propia."
+i053_jovenes_empleadores_socios,"De cada 100 jóvenes que trabajan, {n} son empleadores o socios."
+i054_trabajo_familiar_sin_remuneracion,"De cada 100 jóvenes que trabajan, {n} trabajan para su familia sin recibir pago."
+i055_aprendizaje_sin_remuneracion,"De cada 100 jóvenes que trabajan, {n} son aprendices sin pago."
+i060_contrato_indefinido,"De cada 100 jóvenes asalariados, {n} tienen un contrato sin fecha de término."
+i061_contrato_fecha_termino,"De cada 100 jóvenes asalariados, {n} tienen un contrato escrito con fecha de término."
+i062_acuerdo_laboral_verbal,"De cada 100 jóvenes asalariados, {n} trabajan solo con un acuerdo verbal."
+i063_seguro_salud_trabajo,"De cada 100 jóvenes que trabajan, {n} tienen seguro de salud por su trabajo."
+i064_aporte_jubilacion,"De cada 100 jóvenes que trabajan, {n} aportan para su jubilación."
+i065_vacaciones_laborales,"De cada 100 jóvenes asalariados, {n} tienen vacaciones pagadas."
+i066_aguinaldo,"De cada 100 jóvenes asalariados, {n} reciben aguinaldo."
+i067_negocio_registrado,"De cada 100 jóvenes que trabajan, {n} lo hacen en un lugar registrado con NIT."
+i071_jornada_extensa,"De cada 100 jóvenes que trabajan, {n} trabajan más de 48 horas por semana."
+i072_subocupacion_horas,"De cada 100 jóvenes que trabajan, {n} trabajan menos horas de las que quisieran."
+i073_mas_de_un_trabajo,"De cada 100 jóvenes que trabajan, {n} tienen más de un trabajo."
+i078_pobreza_ingreso,{n} de cada 100 jóvenes viven en hogares cuyo ingreso no alcanza para la canasta básica.
+i079_pobreza_extrema_ingreso,{n} de cada 100 jóvenes viven en hogares cuyo ingreso no alcanza ni para la alimentación básica.
+i080_jovenes_jefes_hogar,{n} de cada 100 jóvenes son jefes o jefas de su hogar.
+i081_jovenes_viven_padres,{n} de cada 100 jóvenes viven en el hogar de sus padres.
+i082_jovenes_unidos,{n} de cada 100 jóvenes están casados o viven en pareja.
+i083_jovenes_viven_solos,{n} de cada 100 jóvenes viven solos.
+i086_hacinamiento,{n} de cada 100 jóvenes viven en hogares con más de tres personas por dormitorio.
+i087_acceso_agua_red,{n} de cada 100 jóvenes tienen agua por cañería de red en su vivienda.
+i089_saneamiento_adecuado,{n} de cada 100 jóvenes tienen baño conectado a alcantarillado o cámara séptica.
+i090_electricidad_vivienda,{n} de cada 100 jóvenes tienen electricidad en su vivienda.
+i091_combustible_limpio_cocinar,"{n} de cada 100 jóvenes viven en hogares que cocinan con gas, electricidad o energía solar."
+i092_inseguridad_alimentaria,{n} de cada 100 jóvenes viven en hogares que en el último año tuvieron problemas para alimentarse por falta de dinero.
+i093_hambre_hogar,{n} de cada 100 jóvenes viven en hogares donde alguien pasó hambre por falta de dinero.
+i095_cobertura_seguro_salud,{n} de cada 100 jóvenes están afiliados a un seguro de salud.
+i096_uso_servicios_salud,{n} de cada 100 jóvenes acudieron a un servicio de salud durante 2022.
+i098_automedicacion,{n} de cada 100 jóvenes se automedican cuando se enferman.
+i099_problema_salud_reciente,{n} de cada 100 jóvenes tuvieron un problema de salud en los últimos tres meses.
+i100_enfermedad_cronica_diagnosticada,{n} de cada 100 jóvenes tienen una enfermedad crónica diagnosticada.
+i104_dificultad_funcional,"{n} de cada 100 jóvenes tienen mucha dificultad para ver, oír, caminar o comunicarse."
+i105_anemia_mujeres_jovenes,{n} de cada 100 mujeres jóvenes tienen anemia.
+i106_sobrepeso_obesidad,{n} de cada 100 jóvenes tienen sobrepeso u obesidad.
+i108_consumo_comida_rapida,{n} de cada 100 jóvenes comieron comida rápida o frituras en la última semana.
+i109_consumo_bebidas_azucaradas,{n} de cada 100 jóvenes tomaron bebidas azucaradas en la última semana.
+i110_malestar_emocional_frecuente,"{n} de cada 100 jóvenes dicen sentir malestar emocional en el trabajo, los estudios, la familia o la vida social."
+i111_malestar_interfiere_vida,"De cada 100 jóvenes con nervios, tensión o irritabilidad, {n} dicen que eso afecta su vida diaria."
+i112_tristeza_llanto_frecuente,{n} de cada 100 jóvenes sienten tristeza o lloran con mucha frecuencia.
+i113_perdida_interes,{n} de cada 100 jóvenes ya no disfrutan actividades que antes disfrutaban.
+i114_pensamientos_dano_muerte,{n} de cada 100 jóvenes tuvieron alguna vez pensamientos de hacerse daño o de muerte.
+i115_consumo_alcohol,{n} de cada 100 jóvenes tomaron alcohol en el último año.
+i117_alcohol_afecta_vida,"De cada 100 jóvenes que toman alcohol, {n} dicen que les afectó el trabajo, los estudios, la familia o la salud."
+i119_inicio_sexual_antes_18,"De cada 100 jóvenes que ya tuvieron relaciones sexuales, {n} las iniciaron antes de los 18 años."
+i120_primera_relacion_sin_consentimiento,"De cada 100 mujeres jóvenes que ya tuvieron relaciones sexuales, {n} no dieron su consentimiento en la primera."
+i121_condon_primera_relacion,"De cada 100 jóvenes que ya tuvieron relaciones sexuales, {n} usaron condón la primera vez."
+i122_capacidad_conseguir_condon,{n} de cada 100 mujeres jóvenes dicen que podrían conseguir un condón por sí mismas.
+i123_capacidad_rechazar_relacion,{n} de cada 100 mujeres jóvenes dicen que pueden negarse a tener relaciones con su pareja.
+i124_conocimiento_anticonceptivos_modernos,{n} de cada 100 jóvenes conocen algún método anticonceptivo moderno.
+i125_uso_anticonceptivos_modernos,"De cada 100 mujeres jóvenes sexualmente activas, {n} usan un método anticonceptivo moderno."
+i126_necesidad_anticoncepcion_no_cubierta,"De cada 100 mujeres jóvenes sexualmente activas, {n} no quieren embarazarse por ahora pero no usan ningún método."
+i128_embarazo_adolescencia,{n} de cada 100 adolescentes mujeres de 16 a 19 años ya son madres o están embarazadas.
+i130_embarazo_no_planeado_forzado,"De cada 100 mujeres jóvenes embarazadas en los últimos años, {n} no planearon ese embarazo o fueron forzadas."
+i131_interrupcion_educativa_embarazo,"De cada 100 madres jóvenes, {n} dejaron de estudiar por un embarazo."
+i133_maternidad_paternidad,{n} de cada 100 jóvenes ya son madres o padres.
+i134_atencion_calificada_parto,"De cada 100 partos de mujeres jóvenes, {n} fueron atendidos por personal de salud."
+i135_discriminacion_ultimo_anio,{n} de cada 100 jóvenes sufrieron discriminación en el último año.
+i137_denuncia_discriminacion,"De cada 100 jóvenes discriminados, {n} lo denunciaron."
+i138_sancion_discriminacion,"De cada 100 denuncias de discriminación hechas por jóvenes, {n} terminaron en una sanción."
+i140_victimizacion_delictiva,{n} de cada 100 jóvenes fueron víctimas de un delito en el último año.
+i141_denuncia_delitos,"De cada 100 jóvenes víctimas de un delito, {n} lo denunciaron."
+i143_violencia_psicologica_pareja,"De cada 100 jóvenes con pareja, {n} sufrieron violencia psicológica o control de su pareja."
+i144_violencia_fisica_pareja,"De cada 100 jóvenes con pareja, {n} sufrieron violencia física de su pareja."
+i145_violencia_sexual_pareja,"De cada 100 jóvenes con pareja, {n} sufrieron violencia sexual de su pareja."
+i146_violencia_fuera_pareja,"{n} de cada 100 jóvenes sufrieron agresiones de alguien que no es su pareja."
+i148_violencia_sexual_antes_18,{n} de cada 100 jóvenes fueron forzados a tener relaciones sexuales antes de los 18 años.
+i149_busqueda_ayuda_agresion,"De cada 100 jóvenes agredidos por su pareja, {n} buscaron ayuda."
+i150_denuncia_violencia,"De cada 100 jóvenes agredidos por su pareja, {n} lo denunciaron."
+i152_conocimiento_leyes_proteccion,{n} de cada 100 jóvenes conocen alguna ley de protección contra la violencia.
