@@ -43,7 +43,7 @@ for archivo, _ in PESTANAS:
         texto = re.sub(r"<!-- cabecera -->.*?<!-- /cabecera -->", lambda _: bloque, texto, flags=re.S)
     else:
         texto = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + bloque, texto, count=1)
-    if 'href="tema.css"' not in texto:
+    if 'href="tema.css' not in texto:
         texto = texto.replace("</head>", '  <link rel="stylesheet" href="tema.css">\n</head>', 1)
     ruta.write_text(texto, encoding="utf-8")
     print("cabecera en", archivo)
