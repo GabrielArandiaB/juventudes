@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidencia · Observatorio Plurinacional de la Juventud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  institucional con presencia: portada oscura y editorial, como una consultora de opinión pública
+   IDEA   el logo de la Dirección se arma por partes como una presentación en video; debajo, un boletín de evidencia
+   PICTURE el logo animado (arcos, cabezas y texto) sobre un escenario oscuro con halo tricolor
+   COLOUR fondo casi negro #0c0f12, tinta clara, rojo #d7261e, amarillo #f5c400 y verde #1f9a3a del logo
+   TYPE   Poppins para títulos (cercana al JUVENTUD del logo) + Inter para texto
+   LAYOUT portada a pantalla completa con el logo al centro y el título debajo; secciones en bandas oscuras alternas */
+:root{color-scheme:dark;--bg:#0c0f12;--bg2:#13171b;--panel:#1a1f24;--line:#2a3138;--ink:#eef1ef;--soft:#9ba5ab;--red:#d7261e;--yel:#f5c400;--grn:#1f9a3a;--grn2:#3cc463}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--grn2)}
+h1,h2,h3{font-family:Poppins,"Century Gothic",sans-serif;letter-spacing:-.02em}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+/* navegación */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.nav img{height:38px;width:auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+.nav nav a{color:var(--soft);text-decoration:none;font-weight:500;font-size:15px;padding:10px 10px;border-radius:6px}
+.nav nav a:hover,.nav nav a.on{color:var(--ink);background:var(--panel)}
+.nav nav a.cta{color:#111;background:var(--yel);font-weight:600}
+/* portada */
+.hero{position:relative;min-height:0;display:grid;align-content:center;overflow:hidden;padding-top:20px}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 38%,rgba(215,38,30,.22),transparent 70%),radial-gradient(35% 30% at 50% 30%,rgba(245,196,0,.16),transparent 70%),radial-gradient(40% 35% at 70% 38%,rgba(31,154,58,.22),transparent 70%)}
+.stage{position:relative;width:min(560px,86vw);aspect-ratio:450/268;margin:0 auto}
+.stage img{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 48px;align-items:end;margin-top:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+.hero p{color:var(--soft);font-size:17px;margin:14px 0 0;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat b{display:block;font:800 clamp(30px,3.6vw,44px)/1 Poppins,sans-serif}
+.stat span{font-size:14px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;font:600 15px Inter,sans-serif;padding:12px 18px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;min-height:44px;text-decoration:none}
+.btn:hover{border-color:var(--ink)}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:#111}
+.btn.ok{background:var(--grn);border-color:var(--grn);color:#fff}
+.btn.no{color:#ff8a84;border-color:var(--red)}
+/* animación del logo: se arma por partes, se mantiene y se desarma */
+.anim .p{opacity:0;animation:9s cubic-bezier(.2,.7,.2,1) infinite}
+.anim .arco{animation-name:arco}
+.anim .cabeza{animation-name:cabeza}
+.anim .guion{animation-name:guion;transform-origin:50% 64%}
+.anim .t1{animation-name:sube}
+.anim .t2{animation-name:barre}
+.anim .r{animation-delay:0s}.anim .y{animation-delay:.25s}.anim .g{animation-delay:.5s}
+.anim .cabeza.r{animation-delay:.7s}.anim .cabeza.y{animation-delay:.85s}.anim .cabeza.g{animation-delay:1s}
+@keyframes arco{0%{opacity:0;clip-path:inset(100% 0 0 0)}4%{opacity:1}14%{clip-path:inset(0 0 0 0)}84%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(10px);clip-path:inset(0 0 0 0)}}
+@keyframes cabeza{0%,4%{opacity:0;transform:translateY(-40px) scale(.6)}12%{opacity:1;transform:translateY(4px) scale(1.05)}16%{transform:none}84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-14px) scale(.8)}}
+@keyframes guion{0%,16%{opacity:0;transform:scaleX(0)}22%{opacity:1;transform:scaleX(1)}86%{opacity:1}94%,100%{opacity:0}}
+@keyframes sube{0%,18%{opacity:0;transform:translateY(8px)}26%{opacity:1;transform:none}86%{opacity:1}94%,100%{opacity:0}}
+@keyframes barre{0%,22%{opacity:1;clip-path:inset(0 100% 0 0)}34%{clip-path:inset(0 0 0 0)}86%{opacity:1;clip-path:inset(0 0 0 0)}94%,100%{opacity:0;clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.anim .p{animation:none;opacity:1}}
+/* encabezados de sección */
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end;margin-bottom:26px}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;margin:0;font-weight:700;max-width:20em;text-wrap:balance}
+.lede{color:var(--soft);margin:10px 0 0;max-width:62ch}
+.tag{font-size:13px;color:var(--soft)}
+/* carrusel de hallazgos */
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.car>article{scroll-snap-align:start;background:var(--panel);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c,var(--grn))}
+.car b{font:800 clamp(40px,5vw,56px)/1 Poppins,sans-serif;color:var(--c,var(--ink))}
+.car p{margin:0;font-size:17px;font-weight:500}
+.car small{color:var(--soft);font-size:14px;margin-top:auto}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--ink)}
+/* boletín */
+.news{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.news .side{display:grid;gap:18px}
+.post{background:var(--panel);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);border:1px solid transparent}
+.post:hover{border-color:var(--line)}
+.post.big{padding:30px;background:linear-gradient(160deg,#1d2a22,var(--panel) 60%)}
+.post .lab{font-size:13px;color:var(--yel);font-weight:600}
+.post h3{margin:0;font-size:20px;line-height:1.2}
+.post.big h3{font-size:clamp(24px,2.6vw,32px)}
+.post p{margin:0;color:var(--soft);font-size:15px}
+.post ul{margin:0;padding-left:20px;font-size:15px}
+/* mapa de evidencia */
+.gap{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(4,minmax(0,1fr)) minmax(0,1fr);min-width:560px}
+.gap>div{border-bottom:1px solid var(--line);padding:8px 6px;display:flex;align-items:center;justify-content:center;min-height:52px}
+.gap .h{font-size:13px;color:var(--soft);font-weight:600;text-align:center;line-height:1.2;min-height:62px}
+.gap .t{justify-content:flex-start;font-weight:500;font-size:15px;line-height:1.2}
+.gap .ind{background:var(--panel);font-size:15px;font-weight:700;text-align:center}
+.gap .ind small{display:block;font-size:12px;font-weight:600;color:var(--yel)}
+.gap .ind.z>span{color:#ff8a84}
+.cell{border:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px Inter,sans-serif;background:var(--grn);transition:transform .15s}
+.cell:hover,.cell:focus-visible{transform:scale(1.12);outline:2px solid var(--ink);outline-offset:2px}
+.cell.empty{width:12px;height:12px;background:none;border:2px dashed var(--red);cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:var(--grn)}
+.legend i.e{background:none;border:2px dashed var(--red);width:12px;height:12px}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.find{background:var(--panel);border-radius:12px;padding:16px 18px;border-left:4px solid var(--yel)}
+.find b{display:block;font-size:17px;margin-bottom:4px}
+.find p{margin:0;color:var(--soft);font-size:15px}
+/* indicadores complementarios */
+.cg{margin-top:28px}
+.cg h3{font-size:19px;margin:0;padding-top:12px;border-top:2px solid var(--ink)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.crow .nm{font-weight:600;font-size:17px}
+.crow .cd{font-size:13px;color:var(--soft);margin-right:6px}
+.crow p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.warn{background:color-mix(in srgb,var(--yel) 14%,transparent);border-radius:6px;padding:6px 10px;margin-top:8px;font-size:14px}
+.vals{display:grid;gap:12px;align-content:start}
+.val{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:start;align-content:start}
+.val b{grid-row:span 2;font:800 clamp(26px,3vw,34px)/1 Poppins,sans-serif;white-space:nowrap;color:var(--yel)}
+.val span{font-size:14px;color:var(--soft)}
+.val a{font-size:14px}
+/* estudios */
+.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.filters label{font-size:13px;color:var(--soft);font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--yel);outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 16px;font-size:15px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.card h3{font-size:19px;line-height:1.25;margin:0}
+.meta{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--ink);text-decoration:none;white-space:nowrap}
+a.chip{border:1px solid var(--line);white-space:normal}
+a.chip:hover{border-color:var(--grn2)}
+.lvl{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.lA{background:#1f9a3a}.lB{background:#2a7fa8}.lC{background:#9a7410}.lD{background:#5a6168}
+.card ul{margin:0;padding-left:20px;font-size:15px}
+.card li{margin-bottom:4px}
+.card p{margin:0;font-size:15px}
+.card .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:14px}
+.note{font-size:14px;color:var(--soft)}
+.queue .card{border-left:4px solid var(--red)}
+.ai{background:color-mix(in srgb,var(--yel) 14%,transparent);border-radius:8px;padding:10px 12px;font-size:15px}
+.done{opacity:.5}
+.empty-state{padding:30px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:12px}
+/* proceso */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.step{padding:18px;border-top:4px solid var(--grn);background:var(--panel);border-radius:0 0 12px 12px}
+.step:nth-child(4){border-color:var(--red)}.step:nth-child(5){border-color:var(--yel)}
+.step b{display:block;font:600 17px Poppins,sans-serif;margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--soft)}
+/* enviar estudio */
+.send{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .full{grid-column:1/-1}
+form label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+textarea{min-height:110px;resize:vertical}
+.ok-msg{grid-column:1/-1;background:color-mix(in srgb,var(--grn) 22%,transparent);border-radius:8px;padding:12px 14px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer img{height:54px;width:auto}
+.tri{height:6px;background:linear-gradient(90deg,var(--red) 0 33.3%,var(--yel) 33.3% 66.6%,var(--grn) 66.6%)}
+@media(max-width:900px){.hero .txt,.news,.send{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters>div:first-child{grid-column:1/-1}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.crow{grid-template-columns:1fr}.nav nav a:not(.cta){display:none}}
+@media(max-width:600px){.flow,form{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.gap .t{font-size:13px}}
+</style>
+  <link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<!-- cabecera -->
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="evidencia.html" aria-current="page">Evidencia</a><a href="catalogo.html">Todos los indicadores</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<!-- /cabecera -->
+
+<section class="hero band" id="inicio"><div class="wrap">
+  <div class="txt">
+    <div>
+      <h1>Lo que se sabe sobre la juventud en Bolivia</h1>
+      <p>Estudios del Estado, la cooperación, fundaciones, ONG y universidades, reunidos y clasificados con los temas del Observatorio Plurinacional de la Juventud. La plataforma está pensada para sumar estudios nuevos cada semana, revisados por la Dirección.</p>
+      <div class="btns"><a class="btn yel" href="#estudios">Explorar estudios</a><a class="btn" href="#mapa">Ver el mapa de evidencia</a></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</div></section>
+<div class="tri"></div>
+
+<section class="band" id="hallazgos"><div class="wrap">
+  <div class="head"><div><h2>Hallazgos que el observatorio todavía no mide</h2><p class="lede">Datos de los estudios publicados, con su fuente.</p></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Anterior">‹</button><button type="button" id="next" aria-label="Siguiente">›</button></div></div>
+  <div class="car" id="car" tabindex="0"></div>
+</div></section>
+
+<section class="band alt" id="ultimo"><div class="wrap">
+  <div class="head"><div><h2>Lo último</h2><p class="lede">Los estudios que se sumaron más recientemente.</p></div><a class="btn" href="#estudios">Ver todos los estudios</a></div>
+  <div class="news" id="news"></div>
+</div></section>
+
+<section class="band" id="mapa"><div class="wrap">
+  <div class="head"><div><h2>Dónde hay evidencia y dónde faltan estudios</h2>
+  <p class="lede">Cada burbuja cuenta los estudios sobre un tema según la solidez de su evidencia. Las casillas punteadas son vacíos. La última columna muestra los indicadores del observatorio y los nuevos que aportan los estudios. Toca una burbuja para ver esos estudios.</p></div></div>
+  <div class="scroll"><div class="gap" id="gap"></div></div>
+  <div class="legend"><span><i></i>Estudios publicados (el tamaño indica cuántos)</span><span><i class="e"></i>Sin estudios en esa categoría</span></div>
+  <div class="finds" id="finds"></div>
+</div></section>
+
+<section class="band alt" id="indicadores"><div class="wrap">
+  <div class="head"><div><h2>Indicadores nuevos que aportan los estudios</h2>
+  <p class="lede">No son estadísticas oficiales ni comparables con los indicadores del observatorio: cada uno tiene su población, territorio y año. Sirven para ver qué falta medir y como propuesta de nuevos indicadores.</p></div></div>
+  <div id="comp"></div>
+</div></section>
+
+<section class="band" id="estudios"><div class="wrap">
+  <div class="head"><div><h2>Estudios</h2><p class="lede">Cada ficha resume el estudio, sus hallazgos y su método, y lo enlaza con los indicadores del observatorio.</p></div></div>
+  <div class="filters">
+    <div><label for="q">Buscar</label><input id="q" type="search" placeholder="Empleo, El Alto, UNFPA…"></div>
+    <div><label for="ft">Tema</label><select id="ft"></select></div>
+    <div><label for="fn">Solidez</label><select id="fn"></select></div>
+    <div><label for="fz">Territorio</label><select id="fz"></select></div>
+    <div><label for="fi">Institución</label><select id="fi"></select></div>
+  </div>
+  <div class="bar"><span id="count"></span><button class="btn" id="reset" type="button">Quitar filtros</button></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band alt queue" id="revision"><div class="wrap">
+  <div class="head"><div><h2>En revisión</h2><p class="lede">El rastreo automático propone documentos nuevos y sugiere qué hacer con cada uno. Nada se publica sin la aprobación de la Dirección.</p></div><span class="note">Demostración: las decisiones no se guardan.</span></div>
+  <div class="cards" id="queue"></div>
+</div></section>
+
+<section class="band" id="funcionamiento"><div class="wrap">
+  <div class="head"><div><h2>Cómo se alimenta la plataforma</h2><p class="lede">El proceso corre una vez por semana. La revisión humana es obligatoria antes de publicar.</p></div></div>
+  <div class="flow">
+    <div class="step"><b>1. Fuentes vigiladas</b><p>Publicaciones de UNFPA, UNICEF, ONU, FES, KAS, CEDLA, Jubileo, Ciudadanía, INE, UDAPE y ministerios; repositorios universitarios; OpenAlex y SciELO.</p></div>
+    <div class="step"><b>2. Rastreo semanal</b><p>Detecta documentos nuevos, descarga la ficha y el PDF y descarta duplicados.</p></div>
+    <div class="step"><b>3. Clasificación con IA</b><p>Comprueba que trate sobre juventud en Bolivia, extrae método y muestra, asigna temas, territorios e indicadores y redacta el resumen.</p></div>
+    <div class="step"><b>4. Revisión de la Dirección</b><p>Un analista aprueba, corrige o descarta. Notas de prensa y documentos sin método se marcan para descartar.</p></div>
+    <div class="step"><b>5. Publicación</b><p>La ficha aparece en el mapa, en lo último y junto a los indicadores del observatorio.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="enviar"><div class="wrap send">
+  <div><h2>¿Hiciste un estudio sobre juventudes en Bolivia?</h2>
+    <p class="lede">Instituciones, investigadores y organizaciones juveniles pueden proponer estudios. La Dirección los revisa con los mismos criterios que el rastreo automático.</p></div>
+  <form id="form" novalidate>
+    <div><label for="f-nom">Nombre</label><input id="f-nom" required autocomplete="name"></div>
+    <div><label for="f-ins">Institución u organización</label><input id="f-ins" autocomplete="organization"></div>
+    <div><label for="f-mail">Correo electrónico</label><input id="f-mail" type="email" required autocomplete="email"></div>
+    <div><label for="f-url">Enlace al estudio</label><input id="f-url" type="url" required placeholder="https://"></div>
+    <div class="full"><label for="f-com">¿De qué trata?</label><textarea id="f-com"></textarea></div>
+    <div class="full"><button class="btn yel" type="submit">Enviar a revisión</button> <span class="note">Prototipo: el envío todavía no está conectado.</span></div>
+  </form>
+</div></section>
+
+<div class="tri"></div>
+<footer class="band"><div class="wrap">
+  <img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud">
+  <div>Observatorio Plurinacional de la Juventud · Dirección Plurinacional de la Juventud · Ministerio de la Presidencia<br>Prototipo con estudios reales revisados a mano el <span id="upd"></span>. Indicadores: <a href="catalogo.html">todos los indicadores</a>.</div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const OBS='catalogo.html';
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha=iso=>{const [y,m,d]=iso.split('-');return `${+d} de ${MES[m-1]} de ${y}`};
+const num=(v,u)=>(u==='%'?String(v).replace('.',',')+'%':`${v} ${u}`);
+const LV=['A','B','C','D'];
+const short={A:'Datos oficiales o representativa',B:'Encuesta amplia',C:'Cualitativo o exploratorio',D:'Síntesis o política'};
+const TC=['var(--red)','var(--yel)','var(--grn2)'];
+let D,PUB=[],REV=[],byId={};
+const st={q:'',t:'',n:'',z:'',i:''};
+const inst=e=>e.institucion.split(' · ')[0];
+const tags=e=>[D.temas[e.temas[0]],e.territorio.length>2?`${e.territorio.length} territorios`:e.territorio.join(', '),e.anio].join(' · ');
+
+function stats(){
+  const items=[[PUB.length,'estudios'],[(D.complementarios||[]).length,'indicadores nuevos'],[new Set(PUB.map(inst)).size,'instituciones']];
+  document.getElementById('stats').innerHTML=items.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  document.getElementById('upd').textContent=fecha(D.actualizado);
+}
+function carousel(){
+  const C=D.complementarios||[];
+  document.getElementById('car').innerHTML=C.map((c,k)=>{const v=c.valores[0];const e=byId[v.estudio];
+    return `<article style="--c:${TC[k%3]}"><b>${esc(num(v.valor,c.unidad))}</b><p>${esc(c.nombre)}</p><span class="meta">${esc(v.poblacion)} · ${esc(v.territorio)}</span><small>${esc(e?inst(e):'')}, ${v.anio}</small></article>`}).join('');
+  const car=document.getElementById('car');
+  const go=d=>car.scrollBy({left:d*(car.firstElementChild?.offsetWidth+16||300),behavior:'smooth'});
+  document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+  car.onkeydown=ev=>{if(ev.key==='ArrowRight')go(1);if(ev.key==='ArrowLeft')go(-1)};
+}
+function news(){
+  const r=[...PUB].sort((a,b)=>b.ingreso.localeCompare(a.ingreso));
+  const big=r[0],side=r.slice(1,4);
+  const link=e=>e.url?esc(e.url):'#estudios';
+  document.getElementById('news').innerHTML=`<a class="post big" href="${link(big)}"><span class="lab">Estudio destacado · ${esc(tags(big))}</span><h3>${esc(big.titulo)}</h3><p>${esc(inst(big))}</p><p>${esc(big.resumen)}</p><ul>${big.hallazgos.slice(0,3).map(h=>`<li>${esc(h)}</li>`).join('')}</ul></a>
+  <div class="side">${side.map(e=>`<a class="post" href="${link(e)}"><span class="lab">${esc(tags(e))}</span><h3>${esc(e.titulo)}</h3><p>${esc(inst(e))}</p></a>`).join('')}</div>`;
+}
+function gap(){
+  const max=Math.max(1,...Object.keys(D.temas).flatMap(t=>LV.map(l=>PUB.filter(e=>e.nivel===l&&e.temas.includes(t)).length)));
+  let h=`<div class="h"></div>`+LV.map(l=>`<div class="h">${esc(short[l])}</div>`).join('')+`<div class="h">Indicadores del observatorio</div>`;
+  for(const [k,name] of Object.entries(D.temas)){
+    h+=`<div class="t">${esc(name)}</div>`;
+    for(const l of LV){
+      const n=PUB.filter(e=>e.nivel===l&&e.temas.includes(k)).length;
+      if(!n){h+=`<div><span class="cell empty" title="Sin estudios"></span></div>`;continue}
+      const sz=Math.round(24+22*Math.sqrt(n/max));
+      h+=`<div><button class="cell" type="button" data-t="${k}" data-n="${l}" style="width:${sz}px;height:${sz}px;opacity:${.6+.4*n/max}" aria-label="${esc(name)}, ${esc(short[l])}: ${n} estudios">${n}</button></div>`;
+    }
+    const ni=D.indicadores_por_tema[k]??0,nc=(D.complementarios||[]).filter(c=>c.tema===k).length;
+    h+=`<div class="ind${ni?'':' z'}"><div><span>${ni||'Ninguno'}</span>${nc?`<small>+${nc} de estudios</small>`:''}</div></div>`;
+  }
+  const g=document.getElementById('gap');g.innerHTML=h;
+  g.onclick=ev=>{const b=ev.target.closest('button.cell');if(!b)return;Object.assign(st,{q:'',z:'',i:'',t:b.dataset.t,n:b.dataset.n});sync();render();location.hash='estudios'};
+  const byT=Object.entries(D.temas).map(([k,n])=>({k,n,c:PUB.filter(e=>e.temas.includes(k)).length,a:PUB.filter(e=>e.nivel==='A'&&e.temas.includes(k)).length}));
+  const most=[...byT].sort((a,b)=>b.c-a.c)[0];
+  const noA=byT.filter(x=>x.c&&!x.a).map(x=>x.n);
+  const noInd=byT.filter(x=>!(D.indicadores_por_tema[x.k])).map(x=>x.n);
+  const nac=PUB.filter(e=>e.territorio.includes('Nacional')).length;
+  const finds=[
+    [`${most.n}: el tema con más estudios`,`${most.c} de ${PUB.length} estudios lo abordan.`],
+    [`Faltan datos sólidos en ${noA.length} temas`,noA.length?`Sin datos oficiales ni encuestas representativas en: ${noA.join(', ')}.`:'Todos los temas tienen al menos un estudio sólido.'],
+    [`${noInd.join(', ')||'Ningún tema'}: sin indicadores oficiales`,`Hay estudios sobre este tema, pero el observatorio no tiene indicadores que lo midan.`],
+    [`La mayoría mira al país o al eje`,`${nac} estudios son nacionales; Potosí, Pando y Oruro casi no tienen estudios propios.`]
+  ];
+  document.getElementById('finds').innerHTML=finds.map(([b,p])=>`<div class="find"><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('');
+}
+function comp(){
+  const C=D.complementarios||[];
+  document.getElementById('comp').innerHTML=Object.entries(D.temas).filter(([k])=>C.some(c=>c.tema===k)).map(([k,name])=>`<div class="cg"><h3>${esc(name)}</h3>${
+    C.filter(c=>c.tema===k).map(c=>`<div class="crow" id="${esc(c.codigo)}"><div><div class="nm"><span class="cd">${esc(c.codigo)}</span>${esc(c.nombre)}</div><p>${esc(c.definicion)}</p>${c.nota?`<div class="warn">${esc(c.nota)}</div>`:''}</div>
+    <div class="vals">${c.valores.map(v=>{const e=byId[v.estudio];return `<div class="val"><b>${esc(num(v.valor,c.unidad))}</b><span>${esc(v.poblacion)} · ${esc(v.territorio)} · ${v.anio}</span><a href="#estudios" data-s="${esc(v.estudio)}">${esc(e?inst(e):'')}: ${esc(e?e.titulo:'')}</a></div>`}).join('')}</div></div>`).join('')}</div>`).join('');
+  document.getElementById('comp').onclick=ev=>{const a=ev.target.closest('a[data-s]');if(!a)return;const e=byId[a.dataset.s];if(!e)return;Object.assign(st,{t:'',n:'',z:'',i:'',q:e.titulo});sync();render()};
+}
+function opts(){
+  const sel=(id,first,items)=>{document.getElementById(id).innerHTML=`<option value="">${first}</option>`+items.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')};
+  sel('ft','Todos los temas',Object.entries(D.temas));
+  sel('fn','Toda solidez',LV.map(l=>[l,D.niveles[l]]));
+  const z=[...new Set(PUB.flatMap(e=>e.territorio))].sort((a,b)=>a==='Nacional'?-1:b==='Nacional'?1:a.localeCompare(b,'es'));
+  sel('fz','Todo el país',z.map(x=>[x,x]));
+  sel('fi','Todas',[...new Set(PUB.map(e=>e.tipo_inst))].sort().map(x=>[x,x]));
+}
+function sync(){document.getElementById('q').value=st.q;document.getElementById('ft').value=st.t;document.getElementById('fn').value=st.n;document.getElementById('fz').value=st.z;document.getElementById('fi').value=st.i}
+function card(e,queue){
+  const ind=e.indicadores.map(c=>`<a class="chip" href="${OBS}" title="Ver en el observatorio">${esc(c)} · ${esc(D.indicadores[c]||'')}</a>`).join('');
+  const cc=(D.complementarios||[]).filter(c=>c.valores.some(v=>v.estudio===e.id)).map(c=>`<a class="chip" href="#${esc(c.codigo)}">${esc(c.codigo)} · ${esc(c.nombre)}</a>`).join('');
+  const src=e.url?`<a href="${esc(e.url)}">Ver fuente original</a>`:`<span class="note">${esc(e.nota||'Sin enlace público')}</span>`;
+  const act=queue?`<div class="ai"><b>Sugerencia del sistema:</b> ${esc(e.nota)}</div><div class="chips acts"><button class="btn ok" type="button" data-a="ok">Aprobar</button><button class="btn no" type="button" data-a="no">Descartar</button><button class="btn" type="button" data-a="ed">Corregir ficha</button></div>`:'';
+  return `<article class="card" data-id="${esc(e.id)}">
+    <div class="chips"><span class="lvl l${e.nivel}">${esc(short[e.nivel])}</span><span class="chip">${esc(e.tipo)}</span></div>
+    <h3>${esc(e.titulo)}</h3><div class="meta">${esc(e.institucion)} · ${e.anio}</div>
+    <p>${esc(e.resumen)}</p><ul>${e.hallazgos.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>
+    <div class="meta"><b>Muestra:</b> ${esc(e.muestra)}</div>
+    <div class="chips">${e.territorio.map(z=>`<span class="chip">${esc(z)}</span>`).join('')}${e.temas.map(t=>`<span class="chip">${esc(D.temas[t])}</span>`).join('')}</div>
+    ${ind?`<div><div class="meta" style="margin-bottom:4px">Indicadores relacionados del observatorio</div><div class="chips">${ind}</div></div>`:''}
+    ${cc?`<div><div class="meta" style="margin-bottom:4px">Indicadores nuevos que aporta</div><div class="chips">${cc}</div></div>`:''}
+    ${act}<div class="foot">${src}<span class="note">Ingresó el ${fecha(e.ingreso)}</span></div></article>`;
+}
+function render(){
+  const q=st.q.trim().toLowerCase();
+  const r=PUB.filter(e=>(!st.t||e.temas.includes(st.t))&&(!st.n||e.nivel===st.n)&&(!st.z||e.territorio.includes(st.z))&&(!st.i||e.tipo_inst===st.i)&&(!q||[e.titulo,e.institucion,e.resumen,e.hallazgos.join(' '),e.territorio.join(' ')].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>b.ingreso.localeCompare(a.ingreso));
+  document.getElementById('count').textContent=`${r.length} de ${PUB.length} estudios, los más recientes primero`;
+  document.getElementById('cards').innerHTML=r.length?r.map(e=>card(e,false)).join(''):`<div class="empty-state">Ningún estudio coincide con estos filtros. Puede ser un vacío de evidencia.</div>`;
+}
+function queue(){
+  const q=document.getElementById('queue');q.innerHTML=REV.map(e=>card(e,true)).join('');
+  q.onclick=ev=>{const b=ev.target.closest('button[data-a]');if(!b)return;const c=b.closest('.card');
+    const msg={ok:'Aprobado: se publicará en la próxima actualización.',no:'Descartado: no se publicará.',ed:'Abierto para corregir la ficha antes de aprobarla.'}[b.dataset.a];
+    c.querySelector('.acts')?.replaceWith(Object.assign(document.createElement('p'),{textContent:msg,className:'note'}));
+    if(b.dataset.a!=='ed')c.classList.add('done')};
+}
+function tabs(){const h=location.hash.slice(1);document.querySelectorAll('.nav nav a').forEach(a=>a.classList.toggle('on',!a.classList.contains('cta')&&a.getAttribute('href')==='#'+h))}
+['q','ft','fn','fz','fi'].forEach((id,k)=>document.getElementById(id).addEventListener('input',ev=>{st[['q','t','n','z','i'][k]]=ev.target.value;render()}));
+document.getElementById('reset').onclick=()=>{Object.assign(st,{q:'',t:'',n:'',z:'',i:''});sync();render()};
+document.getElementById('form').addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;
+  if(!f.checkValidity()){f.reportValidity();return}
+  f.querySelector('.ok-msg')?.remove();
+  f.insertAdjacentHTML('beforeend','<p class="ok-msg">Gracias. En la versión publicada, el estudio pasará a la cola de revisión de la Dirección.</p>');f.reset()});
+addEventListener('hashchange',tabs);
+fetch('datos/evidencia.json').then(r=>r.json()).then(d=>{D=d;byId=Object.fromEntries(d.evidencia.map(e=>[e.id,e]));PUB=d.evidencia.filter(e=>e.estado==='publicado');REV=d.evidencia.filter(e=>e.estado==='revision');
+  stats();carousel();news();gap();comp();opts();render();queue();tabs()})
+  .catch(()=>{document.getElementById('cards').innerHTML='<div class="empty-state">No se pudo cargar evidencia.json.</div>'});
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,6 @@
-# Observatorio de la Juventud
+# Observatorio Plurinacional de la Juventud
+
+Sitio del Observatorio Plurinacional de la Juventud, de la Dirección Plurinacional de la Juventud. Reúne en un solo lugar los datos oficiales (indicadores, mapa por municipio y departamento, series 2021–2025) y la evidencia de estudios sobre la juventud.
 
 Este proyecto reúne indicadores sobre las condiciones de vida de las personas jóvenes de 16 a 28 años en Bolivia.
 
@@ -32,7 +34,8 @@ edsa.py             Lectura y armonización de la EDSA
 eh.py               Lectura y armonización de la EH
 ece.py              Lectura y armonización de la ECE
 encuestas.py        Operaciones comunes para encuestas
-vista/              Página estática para explorar los resultados
+vista/              Sitio del observatorio: inicio, datos y mapa, por departamento,
+                    evidencia, todos los indicadores y metodología
 config.example.toml Plantilla de rutas a las fuentes
 ```
 

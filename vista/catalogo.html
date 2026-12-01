@@ -8,17 +8,20 @@
   <!-- Contador de visitas: dejar vacío para no enviar visitas a ningún servicio. -->
   <meta name="contador" content="">
   <meta name="repositorio" content="https://raw.githubusercontent.com/GabrielArandiaB/juventudes/refs/heads/main/">
-  <title>Todos los indicadores · Juventud en Bolivia</title>
-  <link rel="icon" href="https://mauforonda.github.io/images/icon.svg" type="image/svg+xml">
+  <title>Todos los indicadores · Observatorio Plurinacional de la Juventud</title>
+  <link rel="icon" href="assets/red-cabeza.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" type="module"></script>
+  <link rel="stylesheet" href="tema.css">
 </head>
-<body>
+<body class="catalogo">
+<!-- cabecera -->
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html" aria-current="page">Todos los indicadores</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<!-- /cabecera -->
   <main>
     <header class="site-header">
       <div class="brand-mark" aria-hidden="true"></div>
       <h1>Todos los indicadores</h1>
-      <nav class="enlaces"><a href="index.html">Inicio</a> · <a href="index.html#mapa">Mapa</a> · <a href="panorama.html">Por departamento</a> · <a href="acerca.html">Fuentes y método</a></nav>
     </header>
     <div id="groups" aria-label="Grupos de indicadores"></div>
     <section id="catalogue" aria-label="Indicadores">

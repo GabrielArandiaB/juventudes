@@ -1,0 +1,96 @@
+/* Identidad del Observatorio Plurinacional de la Juventud.
+   Se carga al final en todas las páginas: colores del logo de la Dirección,
+   fondo oscuro, Poppins para títulos e Inter para texto, y la barra común. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap");
+
+:root,
+:root:not(.x) {
+  color-scheme: dark;
+  --bg: #0c0f12;
+  --bg2: #13171b;
+  --panel: #1a1f24;
+  --soft: #9ba5ab;
+  --red: #d7261e;
+  --yel: #f5c400;
+  --grn: #1f9a3a;
+  --grn2: #3cc463;
+  /* variables de las páginas de datos */
+  --background: #1a1f24;
+  --body-background: #0c0f12;
+  --ink: #eef1ef;
+  --muted: #9ba5ab;
+  --line: #2a3138;
+  --accent: #f5c400;
+  --hover: rgba(245, 196, 0, 0.1);
+}
+
+body { background: var(--body-background); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+body::before, body::after { display: none; }
+h1, h2, h3 { font-family: Poppins, "Century Gothic", sans-serif; letter-spacing: -0.02em; }
+
+/* Barra común */
+.obs-barra {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.obs-barra .obs-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px 22px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px max(4vw, 16px);
+}
+.obs-marca { min-width: auto; display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; flex: 0 0 auto; }
+.obs-marca img { height: 36px; width: auto; }
+.obs-marca span {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  font: 600 13px/1.15 Poppins, sans-serif;
+  max-width: 13em;
+}
+.obs-tabs { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+.obs-tabs a {
+  flex: 0 0 auto;
+  padding: 9px 11px;
+  border-radius: 6px;
+  color: var(--soft);
+  font: 500 14px Inter, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.obs-tabs a:hover { color: var(--ink); background: var(--panel); }
+.obs-tabs a[aria-current="page"] { color: #111; background: var(--yel); }
+.obs-tri { height: 4px; background: linear-gradient(90deg, var(--red) 0 33.3%, var(--yel) 33.3% 66.6%, var(--grn) 66.6%); }
+
+@media (max-width: 900px) {
+  .obs-barra .obs-wrap { flex-wrap: wrap; }
+  .obs-marca span { display: none; }
+  .obs-tabs { width: 100%; margin-left: 0; }
+}
+
+/* Ajustes de las páginas de datos al fondo oscuro */
+.nivel-confiable { background: rgba(60, 196, 99, 0.16); color: #7fe0a0; }
+.nivel-precaucion { background: rgba(245, 196, 0, 0.16); color: #ffd84d; }
+.nivel-no_confiable, .nivel-insuficiente { background: rgba(215, 38, 30, 0.2); color: #ff8a84; }
+td.cv-alto, .insignia-revisar { color: #ff8a84; }
+.peor, .sube, .clave .num.peor { color: #ff6b63 !important; }
+.mejor, .baja { color: #3cc463 !important; }
+.aviso { background: rgba(245, 196, 0, 0.08); }
+.aviso-revisar_calculo { background: rgba(215, 38, 30, 0.12); }
+.controles button[aria-pressed="true"], .chip[aria-pressed="true"] { color: #111; background: var(--yel); border-color: var(--yel); }
+select, input { color-scheme: dark; }
+.lienzo { background: radial-gradient(ellipse at 50% 40%, #1f262c, #0c0f12); }
+.tip { background: var(--ink); color: #111; }
+
+/* Catálogo: la barra común arriba y la aplicación debajo */
+body.catalogo { display: flex; flex-direction: column; height: 100vh; overflow: hidden; padding-bottom: 10px; align-items: stretch; }
+body.catalogo main { flex: 1; min-height: 0; height: auto; margin: 0 auto; }
+body.catalogo .site-header h1 { color: var(--ink); }
+.brand-mark { display: none; }
+.site-header h1 { padding-left: 0 !important; }

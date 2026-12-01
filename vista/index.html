@@ -3,98 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="La juventud de Bolivia en cifras: mapa por municipio y departamento, e indicadores explicados en lenguaje simple.">
-  <title>Juventud en Bolivia · Observatorio de la Juventud</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="portada.css">
-  <script type="importmap">
-    {"imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }}
-  </script>
-  <script src="portada.js" type="module"></script>
+  <meta name="description" content="Observatorio Plurinacional de la Juventud: datos, mapa y evidencia sobre las personas jóvenes de 16 a 28 años en Bolivia.">
+  <title>Observatorio Plurinacional de la Juventud</title>
+  <link rel="icon" href="assets/red-cabeza.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="inicio.css">
+  <script src="inicio.js" type="module"></script>
+  <link rel="stylesheet" href="tema.css">
 </head>
-<body class="portada">
-  <nav class="barra" aria-label="Secciones">
-    <a class="marca" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Juventud en Bolivia</a>
-    <div class="barra-enlaces">
-      <a href="#mapa">Mapa</a>
-      <a href="#breve">Indicadores en breve</a>
-      <a href="panorama.html">Por departamento</a>
-      <a href="catalogo.html">Todos los indicadores</a>
+<body>
+<!-- cabecera -->
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html" aria-current="page">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Todos los indicadores</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<!-- /cabecera -->
+  <section class="hero band"><div class="wrap">
+    <div class="stage anim" role="img" aria-label="Logo de la Dirección Plurinacional de la Juventud">
+      <img class="p arco r" src="assets/red-arco.svg" alt=""><img class="p arco y" src="assets/yel-arco.svg" alt=""><img class="p arco g" src="assets/grn-arco.svg" alt="">
+      <img class="p cabeza r" src="assets/red-cabeza.svg" alt=""><img class="p cabeza y" src="assets/yel-cabeza.svg" alt=""><img class="p cabeza g" src="assets/grn-cabeza.svg" alt="">
+      <img class="p guion" src="assets/guiones.svg" alt=""><img class="p t1" src="assets/texto-direccion.svg" alt=""><img class="p t2" src="assets/texto-juventud.svg" alt="">
     </div>
-  </nav>
-
-  <header class="hero">
-    <p class="eyebrow">Observatorio de la Juventud · 16 a 28 años</p>
-    <h1>La juventud de Bolivia, en cifras</h1>
-    <p class="bajada">2,6 millones de jóvenes. Qué estudian, cómo trabajan, cómo viven y dónde están las mayores brechas.</p>
-    <div class="claves" id="claves"></div>
-  </header>
-
-  <section class="bloque" id="mapa">
-    <div class="encabezado">
-      <p class="eyebrow">Mapa</p>
-      <h2>Cada municipio y departamento</h2>
-      <p class="bajada">Elige un indicador. Más alto es un valor mayor; en rojo, peor que el promedio de Bolivia, y en verde, mejor. Toca un territorio para ver su ficha.</p>
-    </div>
-    <div class="mapa-caja">
-      <div class="lienzo" id="lienzo">
-        <div class="tip" id="tip" hidden></div>
-        <div class="controles">
-          <button id="b-giro" aria-pressed="true">Girar</button>
-          <button id="b-arriba">Desde arriba</button>
-          <button id="b-menos" aria-label="Alejar">−</button>
-          <button id="b-mas" aria-label="Acercar">+</button>
-        </div>
-        <p class="sin-3d" id="sin-3d" hidden>Este equipo no puede mostrar el mapa en 3D. Usa la lista y el buscador de la derecha.</p>
+    <div class="txt">
+      <div>
+        <p class="eyebrow">Dirección Plurinacional de la Juventud</p>
+        <h1>Observatorio Plurinacional de la Juventud</h1>
+        <p class="lede">Datos oficiales, un mapa de cada municipio y los estudios sobre las personas jóvenes de 16 a 28 años en Bolivia, en un solo lugar.</p>
+        <div class="btns"><a class="btn yel" href="datos.html">Ver datos y mapa</a><a class="btn" href="evidencia.html">Explorar la evidencia</a></div>
       </div>
-      <aside class="panel">
-        <label class="eyebrow" for="ind-sel">Indicador</label>
-        <select id="ind-sel"></select>
-        <div class="niveles" role="group" aria-label="Nivel territorial">
-          <button id="n-mun" class="chip">Municipios</button>
-          <button id="n-dep" class="chip">Departamentos</button>
-        </div>
-        <p class="nota-nivel" id="nota-nivel"></p>
-        <div class="leyenda" id="leyenda"></div>
-        <p class="eyebrow" id="rank-t"></p>
-        <ol class="rank" id="rank"></ol>
-        <label class="eyebrow" for="busca">Busca tu municipio</label>
-        <input id="busca" list="lista-mun" placeholder="Escribe un nombre" autocomplete="off">
-        <datalist id="lista-mun"></datalist>
-      </aside>
+      <div class="stats" id="stats"></div>
     </div>
-    <article class="ficha" id="ficha" hidden></article>
-  </section>
+  </div></section>
+  <div class="tri"></div>
 
-  <section class="bloque" id="breve">
-    <div class="encabezado">
-      <p class="eyebrow">Indicadores en breve</p>
-      <h2>Lo que dicen los datos, tema por tema</h2>
+  <section class="band"><div class="wrap">
+    <div class="head"><div><h2>Cuatro cifras para empezar</h2><p class="lede">Datos del INE procesados por el observatorio.</p></div><a class="btn" href="datos.html#breve">Ver todos los indicadores en breve</a></div>
+    <div class="claves" id="claves"></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <div class="head"><div><h2>Qué puedes hacer aquí</h2></div></div>
+    <div class="secciones">
+      <a class="seccion" href="datos.html#mapa"><span class="ic r"></span><strong>Mapa 3D</strong><p>Los 343 municipios y los 9 departamentos. Toca un territorio para ver su ficha.</p></a>
+      <a class="seccion" href="datos.html#breve"><span class="ic y"></span><strong>Indicadores en breve</strong><p>Cada indicador explicado en una frase, con su tendencia y sus brechas.</p></a>
+      <a class="seccion" href="panorama.html"><span class="ic g"></span><strong>Por departamento</strong><p>En qué está mejor o peor cada departamento frente al promedio de Bolivia.</p></a>
+      <a class="seccion" href="evidencia.html"><span class="ic r"></span><strong>Evidencia</strong><p>Estudios del Estado, la cooperación, fundaciones, ONG y universidades, clasificados por tema.</p></a>
+      <a class="seccion" href="catalogo.html"><span class="ic y"></span><strong>Todos los indicadores</strong><p>Los 152 indicadores con gráficos, series 2021–2025, tablas y fichas técnicas.</p></a>
+      <a class="seccion" href="acerca.html"><span class="ic g"></span><strong>Metodología</strong><p>Fuentes, precisión de los datos, versión y cómo citar.</p></a>
     </div>
-    <div class="temas" id="temas" role="tablist" aria-label="Temas"></div>
-    <div class="tarjetas" id="tarjetas"></div>
-  </section>
+  </div></section>
 
-  <section class="bloque mas">
-    <a class="atajo" href="panorama.html"><strong>Por departamento</strong><span>En qué está mejor o peor cada departamento frente a Bolivia.</span></a>
-    <a class="atajo" href="catalogo.html"><strong>Todos los indicadores</strong><span>Los 152 indicadores con sus gráficos, tablas y fichas técnicas.</span></a>
-  </section>
+  <section class="band"><div class="wrap">
+    <div class="head"><div><h2>Lo último en evidencia</h2><p class="lede">Estudios sumados recientemente al observatorio.</p></div><a class="btn" href="evidencia.html#estudios">Ver todos los estudios</a></div>
+    <div class="ultimos" id="ultimos"></div>
+  </div></section>
 
-  <footer class="pie">
-    <details>
-      <summary>Sobre estos datos</summary>
-      <ul>
-        <li>Datos del Instituto Nacional de Estadística: Censo 2024, Encuesta de Hogares 2021–2025, Encuesta Continua de Empleo 2021–2025 y Encuesta de Demografía y Salud 2023.</li>
-        <li>Los datos por municipio vienen del Censo. Las encuestas solo permiten comparar departamentos.</li>
-        <li>Las cifras de encuesta tienen margen de error. Se muestran solo las que tienen precisión suficiente; las demás aparecen en gris o con guion.</li>
-        <li>En las frases, los porcentajes se redondean: “41 de cada 100” corresponde a 41,4%.</li>
-      </ul>
-      <p><a href="acerca.html">Fuentes, método, versión y cómo citar</a></p>
-    </details>
-    <p>Dirección Plurinacional de la Juventud · Observatorio de la Juventud</p>
-  </footer>
+  <footer class="band alt pie"><div class="wrap">
+    <img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud">
+    <p>Observatorio Plurinacional de la Juventud · Dirección Plurinacional de la Juventud · Ministerio de la Presidencia.<br>Datos del Instituto Nacional de Estadística. <a href="acerca.html">Fuentes, método y cómo citar</a>.</p>
+  </div></footer>
 </body>
 </html>

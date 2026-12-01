@@ -59,7 +59,7 @@ function claseCambio(ind) {
 }
 
 // ---------- Cifras clave ----------
-$("#claves").replaceChildren(...CLAVES.map(slug => porSlug.get(slug)).filter(Boolean).map(ind => {
+$("#claves")?.replaceChildren(...CLAVES.map(slug => porSlug.get(slug)).filter(Boolean).map(ind => {
   const div = document.createElement("div");
   div.className = "clave";
   div.innerHTML = `<div class="num ${ind.polaridad < 0 ? "peor" : ""}">${pct(ind.bolivia)}</div>
