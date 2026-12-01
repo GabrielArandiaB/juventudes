@@ -31,5 +31,5 @@
     "valor": "Porcentaje estimado.",
     "cv": "Error estándar dividido entre el porcentaje estimado."
   },
-  "metodo": "S09B_02A entre 1 y 6 forma el numerador; los valores 1 a 8 forman el denominador. Se usa el ponderador del módulo y un CV que considera estrato y UPM."
+  "metodo": "S09B_02A con valores 1 a 5 o 7 forma el numerador (robo, hurto, robo de vehículo, estafa, agresiones de personas ajenas a la familia u otros hechos delictivos); los valores 1 a 8 forman el denominador. La violencia familiar (código 6) se pregunta solo desde 2025 y se excluye para mantener una serie comparable. Se usa el ponderador del módulo y un CV que considera estrato y UPM. En años anteriores, los códigos se recodifican a los de 2025 (ver armonizacion_eh.py)."
 }

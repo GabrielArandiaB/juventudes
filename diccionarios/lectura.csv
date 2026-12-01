@@ -1,0 +1,117 @@
+slug,polaridad,nombre_corto,unidad
+i002_peso_juventud,0,Peso de la juventud en la población total,%
+i006_autoidentificacion_indigena_afroboliviana,0,Se identifica como indígena o afroboliviano,%
+i008_habla_lengua_indigena,0,Habla una lengua indígena,%
+i009_nacimiento_inscrito,1,Nacimiento inscrito en el registro civil,%
+i010_cedula_identidad,1,Tiene cédula de identidad,%
+i011_migracion_interna_reciente,0,Llegó de otro municipio en los últimos 5 años,%
+i013_asistencia_educativa,1,Asiste a algún centro educativo,%
+i014_asistencia_escolar_16_18,1,Asistencia escolar de 16 a 18 años,%
+i015_secundaria_concluida_18,1,Terminó la secundaria a los 18 años,%
+i016_secundaria_concluida_jovenes,1,Tiene la secundaria concluida,%
+i017_asistencia_tecnica,1,Asiste a formación técnica,%
+i018_asistencia_universitaria,1,Asiste a la universidad,%
+i019_asistencia_educacion_superior,1,Asiste a educación superior,%
+i020_educacion_superior_concluida,1,Concluyó educación superior,%
+i022_rezago_educativo,-1,Rezago escolar (atraso respecto a su edad),%
+i023_no_matriculacion_dinero,0,No se matriculó por falta de dinero (entre no matriculados),%
+i024_no_matriculacion_trabajo,0,No se matriculó por trabajo (entre no matriculados),%
+i025_no_matriculacion_cuidado,0,No se matriculó por tareas de cuidado (entre no matriculados),%
+i026_no_matriculacion_embarazo,0,No se matriculó por embarazo (entre no matriculados),%
+i028_telefono_celular_propio,1,Tiene celular propio,%
+i029_telefono_propio_internet,1,Tiene celular propio con internet,%
+i030_uso_computadora,1,Usó una computadora recientemente,%
+i031_uso_internet,1,Usó internet recientemente,%
+i032_frecuencia_uso_internet,1,Usa internet todos los días (entre usuarios),%
+i033_internet_hogar,1,Tiene internet en el hogar,%
+i034_computadora_hogar,1,Tiene computadora en el hogar,%
+i035_solo_estudian,0,Solo estudia,%
+i036_estudian_trabajan,0,Estudia y trabaja,%
+i037_solo_trabajan,0,Solo trabaja,%
+i038_no_estudian_ni_trabajan,-1,No estudia ni trabaja,%
+i039_no_estudian_trabajan_buscan,-1,"No estudia, no trabaja ni busca empleo",%
+i040_participacion_laboral,0,Participación en el mercado laboral,%
+i041_tasa_ocupacion,0,Tasa de ocupación,%
+i042_desempleo_juvenil,-1,Desempleo juvenil,%
+i043_busqueda_primer_empleo,0,Busca su primer empleo (entre desempleados),%
+i044_desempleo_con_experiencia,0,Perdió un empleo anterior (entre desempleados),%
+i045_duracion_busqueda_empleo,-1,Busca empleo hace más de 6 meses (entre desempleados),%
+i049_inactividad_cuidado,-1,Fuera del mercado laboral por tareas de cuidado (entre inactivos),%
+i050_movilidad_cotidiana_trabajo,0,Trabaja en otro municipio o país,%
+i051_empleo_asalariado,0,Trabaja como asalariado,%
+i052_trabajo_cuenta_propia,0,Trabaja por cuenta propia,%
+i053_jovenes_empleadores_socios,0,Es empleador o socio,%
+i054_trabajo_familiar_sin_remuneracion,-1,Trabajo familiar sin remuneración,%
+i055_aprendizaje_sin_remuneracion,-1,Aprendiz sin remuneración,%
+i060_contrato_indefinido,1,Tiene contrato indefinido,%
+i061_contrato_fecha_termino,0,Tiene contrato con fecha de término,%
+i062_acuerdo_laboral_verbal,-1,Trabaja solo con acuerdo verbal,%
+i063_seguro_salud_trabajo,1,Tiene seguro de salud por su trabajo,%
+i064_aporte_jubilacion,1,Aporta para su jubilación,%
+i065_vacaciones_laborales,1,Tiene vacaciones pagadas,%
+i066_aguinaldo,1,Recibe aguinaldo,%
+i067_negocio_registrado,1,Trabaja en una unidad económica registrada (con NIT),%
+i071_jornada_extensa,-1,Trabaja jornadas extensas,%
+i072_subocupacion_horas,-1,Subocupación por horas,%
+i073_mas_de_un_trabajo,0,Tiene más de un trabajo,%
+i078_pobreza_ingreso,-1,Pobreza por ingresos,%
+i079_pobreza_extrema_ingreso,-1,Pobreza extrema por ingresos,%
+i080_jovenes_jefes_hogar,0,Es jefe o jefa de hogar,%
+i081_jovenes_viven_padres,0,Vive con sus padres,%
+i082_jovenes_unidos,0,Vive en pareja (casado o conviviente),%
+i083_jovenes_viven_solos,0,Vive solo,%
+i086_hacinamiento,-1,Vive en hacinamiento,%
+i087_acceso_agua_red,1,Tiene agua por red en la vivienda,%
+i089_saneamiento_adecuado,1,Tiene saneamiento adecuado,%
+i090_electricidad_vivienda,1,Tiene electricidad en la vivienda,%
+i091_combustible_limpio_cocinar,1,Cocina con combustible limpio,%
+i092_inseguridad_alimentaria,-1,Inseguridad alimentaria en el hogar,%
+i093_hambre_hogar,-1,Hambre en el hogar,%
+i094_recepcion_remesas,0,Recibe remesas,%
+i095_cobertura_seguro_salud,1,Tiene seguro de salud,%
+i096_uso_servicios_salud,0,Acudió a un servicio de salud en el último año,%
+i098_automedicacion,-1,Se automedica,%
+i099_problema_salud_reciente,0,Tuvo un problema de salud reciente,%
+i100_enfermedad_cronica_diagnosticada,0,Tiene una enfermedad crónica diagnosticada,%
+i101_falta_atencion_problema_salud,-1,No buscó atención ante un problema de salud,%
+i104_dificultad_funcional,0,Tiene una dificultad funcional (discapacidad),%
+i105_anemia_mujeres_jovenes,-1,Anemia en mujeres jóvenes,%
+i106_sobrepeso_obesidad,-1,Sobrepeso u obesidad,%
+i108_consumo_comida_rapida,-1,Consumió comida rápida recientemente,%
+i109_consumo_bebidas_azucaradas,-1,Consumió bebidas azucaradas recientemente,%
+i110_malestar_emocional_frecuente,-1,Malestar emocional frecuente,%
+i111_malestar_interfiere_vida,-1,Malestar emocional que afecta su vida diaria,%
+i112_tristeza_llanto_frecuente,-1,Tristeza o llanto frecuente,%
+i113_perdida_interes,-1,Pérdida de interés en sus actividades,%
+i114_pensamientos_dano_muerte,-1,Pensamientos de hacerse daño o de muerte,%
+i115_consumo_alcohol,-1,Consume alcohol,%
+i117_alcohol_afecta_vida,-1,El alcohol afecta su vida diaria,%
+i118_consumo_cigarrillos,-1,Fuma cigarrillos,%
+i119_inicio_sexual_antes_18,-1,Inició su vida sexual antes de los 18 años,%
+i120_primera_relacion_sin_consentimiento,-1,Primera relación sexual sin consentimiento (mujeres),%
+i121_condon_primera_relacion,1,Usó condón en su primera relación sexual,%
+i122_capacidad_conseguir_condon,1,Puede conseguir un condón (mujeres),%
+i123_capacidad_rechazar_relacion,1,Puede rechazar una relación sexual (mujeres),%
+i124_conocimiento_anticonceptivos_modernos,1,Conoce métodos anticonceptivos modernos,%
+i125_uso_anticonceptivos_modernos,0,Usa anticonceptivos modernos (mujeres),%
+i126_necesidad_anticoncepcion_no_cubierta,-1,Necesidad de anticoncepción no cubierta (mujeres),%
+i128_embarazo_adolescencia,-1,Embarazo en la adolescencia,%
+i130_embarazo_no_planeado_forzado,-1,Embarazo no planeado o forzado,%
+i131_interrupcion_educativa_embarazo,-1,Dejó los estudios por un embarazo,%
+i133_maternidad_paternidad,0,Es madre o padre,%
+i134_atencion_calificada_parto,1,Parto atendido por personal calificado,%
+i135_discriminacion_ultimo_anio,-1,Sufrió discriminación en el último año,%
+i137_denuncia_discriminacion,1,Denunció la discriminación sufrida,%
+i138_sancion_discriminacion,1,La discriminación denunciada fue sancionada,%
+i139_seguridad_noche,-1,Se siente inseguro de noche en su barrio,%
+i140_victimizacion_delictiva,-1,Fue víctima de un delito,%
+i141_denuncia_delitos,1,Denunció el delito sufrido,%
+i142_confianza_policia,-1,Desconfía de la Policía,%
+i143_violencia_psicologica_pareja,-1,Violencia psicológica de pareja,%
+i144_violencia_fisica_pareja,-1,Violencia física de pareja,%
+i145_violencia_sexual_pareja,-1,Violencia sexual de pareja,%
+i146_violencia_fuera_pareja,-1,Violencia fuera de la pareja,%
+i148_violencia_sexual_antes_18,-1,Violencia sexual antes de los 18 años,%
+i149_busqueda_ayuda_agresion,1,Buscó ayuda tras una agresión,%
+i150_denuncia_violencia,1,Denunció la violencia sufrida,%
+i152_conocimiento_leyes_proteccion,1,Conoce las leyes de protección contra la violencia,%

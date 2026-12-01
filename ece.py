@@ -1,23 +1,37 @@
-"""Lectura y armonización común para la ECE del cuarto trimestre de 2025."""
+"""Lectura y armonización común para la ECE del cuarto trimestre.
 
+La gestión se elige con OBSERVATORIO_GESTION_ECE (2025 por omisión). Las
+equivalencias con años anteriores están en `armonizacion_ece.py`.
+"""
+
+import os
 from collections.abc import Iterable
 
 import pandas as pd
 
+from armonizacion_ece import ANIOS
 from comun import cargar_configuracion, ruta_fuente
 
 
-GESTION = 2025
+GESTION = int(os.environ.get("OBSERVATORIO_GESTION_ECE", "2025"))
+_EQUIVALENCIAS = ANIOS[GESTION]
 MAPA_AREA = {1: "urbana", 2: "rural"}
 MAPA_SEXO = {1: "hombre", 2: "mujer"}
-DIMENSIONES_JOVENES = ["codigo_departamento", "area", "edad", "sexo"]
+DIMENSIONES_JOVENES = os.environ.get(
+    "OBSERVATORIO_DIMENSIONES", "codigo_departamento,area,edad,sexo"
+).split(",")
+# OBSERVATORIO_DIMENSIONES permite estimar agregados (por ejemplo "bolivia" o
+# "codigo_departamento") con el coeficiente de variación exacto del diseño.
 
 
 def cargar_personas(columnas: Iterable[str] = ()) -> pd.DataFrame:
     """Lee jóvenes de la ECE y armoniza territorio, edad, sexo y diseño."""
 
     configuracion = cargar_configuracion()
-    ruta = ruta_fuente(configuracion, "ece_4t2025", "ECE_4T2025.parquet")
+    ruta = ruta_fuente(configuracion, f"ece_4t{GESTION}", f"ECE_4T{GESTION}.parquet")
+    for columna in columnas:
+        if _EQUIVALENCIAS["variables"].get(columna, columna) is None:
+            raise KeyError(f"{columna} no es comparable en {GESTION}.")
     columnas_base = [
         "depto",
         "area",
@@ -32,8 +46,10 @@ def cargar_personas(columnas: Iterable[str] = ()) -> pd.DataFrame:
             ruta,
             columns=list(dict.fromkeys([*columnas_base, *columnas])),
         )
+        .replace(_EQUIVALENCIAS["recodificar"])
         .loc[lambda datos: datos["s1_03a"].between(16, 28)]
         .assign(
+            bolivia="bolivia",
             codigo_departamento=lambda datos: datos["depto"]
             .astype("int64")
             .astype("string"),

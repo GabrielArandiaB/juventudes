@@ -7,7 +7,7 @@ geojson.features.forEach(feature => {
   feature.properties.codigo = feature.properties.departamento;
   feature.properties.centroid = Geo.geoCentroid(feature);
 });
-const nombres = await fetch("https://raw.githubusercontent.com/mauforonda/juventudes/refs/heads/main/diccionarios/municipios.csv")
+const nombres = await fetch(`${document.querySelector('meta[name="repositorio"]')?.content ?? "https://raw.githubusercontent.com/mauforonda/juventudes/refs/heads/main/"}diccionarios/municipios.csv`)
   .then(response => response.text()).then(texto => {
     const [cabecera, ...filas] = texto.trim().split(/\r?\n/);
     const columnas = cabecera.split(",");

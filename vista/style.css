@@ -571,3 +571,150 @@ th {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Edad, calidad y avisos */
+.tramo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tramo select {
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--ink);
+  font: 12px/1.4 Inter, sans-serif;
+}
+
+.site-header .enlaces {
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.site-header .enlaces a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.metodo {
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.metodo summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.metodo p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.calidad-section {
+  padding: 0 16px 16px;
+}
+
+.calidad-section h3 {
+  margin: 4px 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nota {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tramo-nota {
+  padding: 0 16px;
+}
+
+.aviso {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid #d9a400;
+  background: color-mix(in srgb, #d9a400 10%, transparent);
+  font-size: 12px;
+}
+
+.aviso-revisar_calculo {
+  border-left-color: #d64541;
+  background: color-mix(in srgb, #d64541 10%, transparent);
+}
+
+.tabla-calidad td:nth-child(n + 2) {
+  text-align: right;
+}
+
+.tabla-calidad td:last-child {
+  text-align: left;
+}
+
+.tabla-calidad tr.debil td {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent);
+}
+
+.tabla-calidad tr.debil td:last-child {
+  text-decoration: none;
+}
+
+.nivel {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.nivel-confiable { background: color-mix(in srgb, #2e9e5b 15%, transparent); color: #1f7a43; }
+.nivel-precaucion { background: color-mix(in srgb, #d9a400 18%, transparent); color: #8a6a00; }
+.nivel-no_confiable, .nivel-insuficiente { background: color-mix(in srgb, #d64541 15%, transparent); color: #b0312d; }
+.nivel-sin_cv { background: var(--hover); color: var(--muted); }
+
+td.cv-alto {
+  color: #b0312d;
+}
+
+.insignia {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: var(--hover);
+  color: var(--muted);
+}
+
+.insignia-revisar {
+  background: color-mix(in srgb, #d64541 15%, transparent);
+  color: #b0312d;
+}
+
+@media (max-width: 640px) {
+  .tramo span { display: none; }
+  .site-header .enlaces { display: none; }
+}
+
+.grafico-serie svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 6px 0 10px;
+}
+
+.tabla-calidad td.gris {
+  color: var(--muted);
+  font-style: italic;
+}

@@ -4,7 +4,7 @@ const normalizar = codigo => String(codigo ?? "").replace(/^0+/, "");
 const topojson = await fetch("./datos/municipios_mini.topo.json").then(response => response.json());
 const geojson = TopoJSON.feature(topojson, topojson.objects.municipios);
 geojson.features.forEach(feature => { feature.properties.centroid = Geo.geoCentroid(feature); });
-const nombres = await fetch("https://raw.githubusercontent.com/mauforonda/juventudes/refs/heads/main/diccionarios/municipios.csv")
+const nombres = await fetch(`${document.querySelector('meta[name="repositorio"]')?.content ?? "https://raw.githubusercontent.com/mauforonda/juventudes/refs/heads/main/"}diccionarios/municipios.csv`)
   .then(response => response.text()).then(texto => {
     const [cabecera, ...filas] = texto.trim().split(/\r?\n/);
     const columnas = cabecera.split(",");

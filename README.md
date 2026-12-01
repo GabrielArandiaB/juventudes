@@ -10,8 +10,12 @@ Los indicadores utilizan cuatro fuentes:
 
 - Censo de Población y Vivienda 2024.
 - Encuesta de Demografía y Salud 2023.
-- Encuesta de Hogares 2025.
-- Encuesta Continua de Empleo del cuarto trimestre de 2025.
+- Encuesta de Hogares 2021 a 2025.
+- Encuesta Continua de Empleo del cuarto trimestre de 2021 a 2025.
+
+Los indicadores de la Encuesta de Hogares y de la Encuesta Continua de Empleo tienen series de 2021 a 2025 cuando la pregunta es comparable entre años. `docs/series.md` explica la armonización, la validación y los años que faltan. `docs/fuentes_y_bases.md` explica cómo combinar las fuentes. `CHANGELOG.md` registra cada versión y `CITATION.cff` dice cómo citar los datos.
+
+Los microdatos del INE no se incluyen en este repositorio: sus términos de uso prohíben redistribuirlos. Solo se publican resultados agregados.
 
 ## Estructura
 
@@ -19,6 +23,10 @@ Los indicadores utilizan cuatro fuentes:
 indicadores/        Indicadores, fichas y resultados
 diccionarios/       Definiciones compartidas
 comun.py            Operaciones generales
+armonizacion_eh.py  Equivalencias entre años de la EH
+armonizacion_ece.py Equivalencias entre años de la ECE
+series.py           Cálculo y validación de series de tiempo
+docs/               Fuentes, bases de población y series
 cpv.py              Lectura y armonización del censo
 edsa.py             Lectura y armonización de la EDSA
 eh.py               Lectura y armonización de la EH

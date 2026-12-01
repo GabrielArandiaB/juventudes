@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panorama de indicadores de juventud por departamento para priorizar decisiones">
+  <title>Panorama para decidir · Juventud en Bolivia</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { height: auto; overflow: auto; }
+    .pagina { position: relative; z-index: 1; width: calc(100% - 20px); max-width: 1100px; padding: 18px 0 40px; }
+    .pagina header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pagina h1 { margin: 0; text-align: left; }
+    .pagina header a { color: var(--accent); text-decoration: none; font-size: 12px; }
+    .intro { color: var(--muted); max-width: 760px; margin: 8px 0 14px; }
+    .controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .controles label { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 12px; }
+    .controles select { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--background); color: var(--ink); font: 12px Inter, sans-serif; }
+    .caja { border: 1px solid var(--line); border-radius: 8px; background: var(--background); overflow: auto; }
+    table.panorama { white-space: normal; }
+    table.panorama th { position: sticky; top: 0; background: var(--background); text-align: left; font-weight: 500; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    table.panorama td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.panorama td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .peor { color: #b0312d; }
+    .mejor { color: #1f7a43; }
+    .gris { color: var(--muted); }
+    .fuente { color: var(--muted); font-size: 11px; }
+    .resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .resumen > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--background); }
+    .resumen h2 { margin: 0 0 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .resumen ol { margin: 0; padding-left: 18px; }
+    .resumen li { margin: 3px 0; }
+    .leyenda { margin-top: 10px; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <header>
+      <h1>Panorama para decidir</h1>
+      <a href="index.html">← Volver al catálogo de indicadores</a>
+    </header>
+    <p class="intro">Elige un departamento para ver en qué indicadores está peor o mejor que el promedio de Bolivia, ordenados por la distancia. Solo se comparan valores con precisión suficiente: las cifras de encuesta poco confiables aparecen en gris y no cuentan para el orden.</p>
+    <div class="controles">
+      <label>Departamento
+        <select id="depto"></select>
+      </label>
+      <label>Tema
+        <select id="tema"><option value="">Todos</option></select>
+      </label>
+      <label>Mostrar
+        <select id="mostrar">
+          <option value="problemas">Indicadores con dirección (mejor/peor)</option>
+          <option value="todos">Todos, incluidos los descriptivos</option>
+        </select>
+      </label>
+    </div>
+    <div class="resumen" id="resumen"></div>
+    <div class="caja">
+      <table class="panorama">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>Bolivia</th>
+            <th id="col-depto">Departamento</th>
+            <th>Diferencia con Bolivia</th>
+            <th>Departamento con peor valor</th>
+            <th>Cambio en el departamento</th>
+            <th>Rural menos urbana</th>
+            <th>Mujeres menos hombres</th>
+          </tr>
+        </thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+    <p class="leyenda">Diferencias en puntos porcentuales. Rojo: situación peor que el promedio de Bolivia; verde: mejor. Los indicadores descriptivos (por ejemplo, autoidentificación o lengua) no se juzgan como mejores o peores. Las brechas entre grupos solo se muestran si los dos valores son confiables. El cambio compara el primer y el último año disponibles de la serie de encuestas; "dentro del margen" significa que no se puede afirmar que haya cambiado.</p>
+  </div>
+  <script type="module">
+    const DEPARTAMENTOS = {
+      1: "Chuquisaca", 2: "La Paz", 3: "Cochabamba", 4: "Oruro", 5: "Potosí",
+      6: "Tarija", 7: "Santa Cruz", 8: "Beni", 9: "Pando",
+    };
+    const fmt = (valor, decimales = 1) => valor == null ? "—"
+      : valor.toLocaleString("es-BO", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
+    const signo = valor => (valor > 0 ? "+" : "") + fmt(valor);
+    const usable = dato => dato && dato.valor != null && (!dato.nivel || ["confiable", "precaucion"].includes(dato.nivel));
+
+    const [panorama, indice] = await Promise.all([
+      fetch("datos/panorama.json").then(r => r.json()),
+      fetch("indice.json").then(r => r.json()),
+    ]);
+    const temas = Object.fromEntries(indice.temas.map(tema => [tema.id, tema.nombre]));
+    const deptoSelect = document.querySelector("#depto");
+    const temaSelect = document.querySelector("#tema");
+    const mostrarSelect = document.querySelector("#mostrar");
+    Object.entries(DEPARTAMENTOS).forEach(([codigo, nombre]) => deptoSelect.add(new Option(nombre, codigo)));
+    const usados = new Set(panorama.indicadores.flatMap(i => i.temas));
+    indice.temas.filter(t => usados.has(t.id)).forEach(t => temaSelect.add(new Option(t.nombre, t.id)));
+
+    const celda = (texto, clase = "") => {
+      const td = document.createElement("td");
+      td.textContent = texto;
+      if (clase) td.className = clase;
+      return td;
+    };
+
+    function peorDepartamento(indicador) {
+      if (!indicador.polaridad) return null;
+      const validos = Object.entries(indicador.departamentos).filter(([, dato]) => usable(dato));
+      if (!validos.length) return null;
+      validos.sort((a, b) => indicador.polaridad * (a[1].valor - b[1].valor));
+      return validos[0];
+    }
+
+    function render() {
+      const codigo = deptoSelect.value;
+      document.querySelector("#col-depto").textContent = DEPARTAMENTOS[codigo];
+      const filas = panorama.indicadores
+        .filter(i => !i.avisos.includes("revisar_calculo"))
+        .filter(i => !temaSelect.value || i.temas.includes(temaSelect.value))
+        .filter(i => mostrarSelect.value === "todos" || i.polaridad !== 0)
+        .map(i => {
+          const dato = i.departamentos[codigo];
+          const diferencia = dato?.valor != null && i.bolivia != null ? dato.valor - i.bolivia : null;
+          const desventaja = usable(dato) && i.polaridad && diferencia != null ? -i.polaridad * diferencia : null;
+          return { i, dato, diferencia, desventaja };
+        })
+        .sort((a, b) => (b.desventaja ?? -Infinity) - (a.desventaja ?? -Infinity));
+
+      const cuerpo = document.querySelector("#filas");
+      cuerpo.replaceChildren();
+      filas.forEach(({ i, dato, diferencia, desventaja }) => {
+        const tr = document.createElement("tr");
+        const nombre = document.createElement("td");
+        const enlace = document.createElement("a");
+        enlace.href = `index.html#${i.slug}`;
+        enlace.textContent = i.nombre;
+        enlace.style.color = "inherit";
+        nombre.append(enlace, document.createElement("br"));
+        const fuente = document.createElement("span");
+        fuente.className = "fuente";
+        fuente.textContent = `${i.fuente.split(".")[0]}${i.avisos.includes("techo") || i.avisos.includes("piso") ? " · varía poco entre territorios" : ""}`;
+        nombre.append(fuente);
+        tr.append(nombre);
+        tr.append(celda(`${fmt(i.bolivia)}%`, "num"));
+        const confiable = usable(dato);
+        tr.append(celda(dato?.valor != null ? `${fmt(dato.valor)}%${confiable ? "" : " *"}` : "—", `num ${confiable ? "" : "gris"}`));
+        let clase = "num gris";
+        if (desventaja != null && Math.abs(diferencia) >= 1) clase = `num ${desventaja > 0 ? "peor" : "mejor"}`;
+        tr.append(celda(diferencia != null && confiable ? signo(diferencia) : "—", clase));
+        const peor = peorDepartamento(i);
+        tr.append(celda(peor ? `${DEPARTAMENTOS[peor[0]]} (${fmt(peor[1].valor)}%)` : "—"));
+        const c = dato?.cambio;
+        let textoCambio = "—", claseCambio = "num gris";
+        if (c) {
+          textoCambio = `${signo(c.diferencia)} (${c.desde}–${c.hasta})${c.significativo ? "" : " ·  dentro del margen"}`;
+          if (c.significativo && i.polaridad) claseCambio = `num ${-i.polaridad * c.diferencia > 0 ? "peor" : "mejor"}`;
+          else claseCambio = "num";
+        } else if (i.encuesta) {
+          textoCambio = "Solo un año";
+        }
+        tr.append(celda(textoCambio, claseCambio));
+        ["area", "sexo"].forEach(dim => {
+          const b = i.brechas[dim];
+          tr.append(celda(b && b.confiable ? signo(b.diferencia) : "—", "num"));
+        });
+        cuerpo.append(tr);
+      });
+
+      const peores = filas.filter(f => f.desventaja != null && f.desventaja >= 1).slice(0, 5);
+      const mejores = filas.filter(f => f.desventaja != null && f.desventaja <= -1)
+        .sort((a, b) => a.desventaja - b.desventaja).slice(0, 5);
+      const lista = (titulo, items) => {
+        const caja = document.createElement("div");
+        caja.innerHTML = `<h2>${titulo}</h2>`;
+        const ol = document.createElement("ol");
+        items.forEach(({ i, dato, diferencia }) => {
+          const li = document.createElement("li");
+          li.textContent = `${i.nombre}: ${fmt(dato.valor)}% frente a ${fmt(i.bolivia)}% (${signo(diferencia)})`;
+          ol.append(li);
+        });
+        if (!items.length) ol.innerHTML = "<li>Sin diferencias de al menos 1 punto.</li>";
+        caja.append(ol);
+        return caja;
+      };
+      document.querySelector("#resumen").replaceChildren(
+        lista(`Donde ${DEPARTAMENTOS[codigo]} está más lejos del promedio, para mal`, peores),
+        lista(`Donde ${DEPARTAMENTOS[codigo]} está mejor que el promedio`, mejores),
+      );
+    }
+
+    [deptoSelect, temaSelect, mostrarSelect].forEach(control => control.addEventListener("change", render));
+    deptoSelect.value = "2";
+    render();
+  </script>
+</body>
+</html>

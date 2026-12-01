@@ -1,0 +1,214 @@
+{
+  "i045_duracion_busqueda_empleo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i046_tiempo_ultimo_trabajo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i047_razon_salida_ultimo_trabajo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i048_razones_no_buscar_trabajo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i055_aprendizaje_sin_remuneracion": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i060_contrato_indefinido": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i061_contrato_fecha_termino": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i062_acuerdo_laboral_verbal": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i063_seguro_salud_trabajo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: KeyError: 's2_36a no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i064_aporte_jubilacion": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: KeyError: 's2_64a no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i065_vacaciones_laborales": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: KeyError: 's2_36b no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i066_aguinaldo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: KeyError: 's2_36c no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i067_negocio_registrado": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i068_lugar_trabajo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i069_tamano_establecimiento": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i070_horas_semanales_trabajadas": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i071_jornada_extensa": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i072_subocupacion_horas": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i073_mas_de_un_trabajo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i074_ingreso_laboral_mensual": {
+    "estado": "solo_vigente",
+    "detalle": "Montos en bolivianos corrientes: la serie requiere deflactar por el IPC. Pendiente."
+  },
+  "i075_ingreso_hora_trabajada": {
+    "estado": "solo_vigente",
+    "detalle": "Montos en bolivianos corrientes: la serie requiere deflactar por el IPC. Pendiente."
+  },
+  "i076_brecha_ingreso_sexo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i077_ingreso_segun_educacion": {
+    "estado": "solo_vigente",
+    "detalle": "Montos en bolivianos corrientes: la serie requiere deflactar por el IPC. Pendiente."
+  }
+}

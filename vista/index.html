@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Indicadores del Observatorio de la Juventud de Bolivia">
+  <!-- Repositorio de donde se leen fichas y resultados. Cambiar al publicar una copia institucional. -->
+  <meta name="repositorio" content="https://raw.githubusercontent.com/mauforonda/juventudes/refs/heads/main/">
   <title>Juventud en Bolivia</title>
   <link rel="icon" href="https://mauforonda.github.io/images/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -14,6 +16,7 @@
     <header class="site-header">
       <div class="brand-mark" aria-hidden="true"></div>
       <h1>Juventud en Bolivia</h1>
+      <nav class="enlaces"><a href="panorama.html">Panorama para decidir</a> · <a href="acerca.html">Fuentes, versión y cita</a></nav>
     </header>
     <div id="groups" aria-label="Grupos de indicadores"></div>
     <section id="catalogue" aria-label="Indicadores">
@@ -23,6 +26,16 @@
         <button type="button" aria-label="Limpiar búsqueda">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"></path></svg>
         </button>
+        <label class="tramo" title="Rango de edad para los gráficos">
+          <span>Edad</span>
+          <select id="tramo">
+            <option value="16-28">16 a 28</option>
+            <option value="16-24">16 a 24</option>
+            <option value="25-28">25 a 28</option>
+            <option value="16-18">16 a 18</option>
+            <option value="19-24">19 a 24</option>
+          </select>
+        </label>
       </div>
       <div id="datasets"></div>
       <div id="empty" hidden>No se encontraron indicadores.</div>

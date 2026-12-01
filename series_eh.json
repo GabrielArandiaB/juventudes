@@ -1,0 +1,276 @@
+{
+  "i023_no_matriculacion_dinero": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2021.'",
+      "2022": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2022.'",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i024_no_matriculacion_trabajo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2021.'",
+      "2022": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2022.'",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i025_no_matriculacion_cuidado": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2021.'",
+      "2022": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2022.'",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i026_no_matriculacion_embarazo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2021.'",
+      "2022": "omitido: eh.VariableNoComparable: 's03a_05 no es comparable en 2022.'",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i027_interrupcion_anio_educativo": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's03b_11 no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i028_telefono_celular_propio": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i029_telefono_propio_internet": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i030_uso_computadora": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i031_uso_internet": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i032_frecuencia_uso_internet": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's03c_16b no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i058_antiguedad_empresa": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i059_antiguedad_ocupacion": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i078_pobreza_ingreso": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i079_pobreza_extrema_ingreso": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i085_carga_mensual_alquiler": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 'El módulo Vivienda_1 no es comparable en 2021.'",
+      "2022": "omitido: eh.VariableNoComparable: 's06a_02b no es comparable en 2022.'",
+      "2023": "omitido: eh.VariableNoComparable: 's06a_02b no es comparable en 2023.'",
+      "2024": "omitido: eh.VariableNoComparable: 's06a_02b no es comparable en 2024.'"
+    }
+  },
+  "i088_continuidad_servicio_agua": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 'El módulo Vivienda_1 no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i092_inseguridad_alimentaria": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 'El módulo Seguridad_Alimentaria no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i093_hambre_hogar": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 'El módulo Seguridad_Alimentaria no es comparable en 2021.'",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i094_recepcion_remesas": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's05c_09aa no es comparable en 2021.'",
+      "2022": "omitido: eh.VariableNoComparable: 's05c_09aa no es comparable en 2022.'",
+      "2023": "omitido: eh.VariableNoComparable: 's05c_09aa no es comparable en 2023.'",
+      "2024": "omitido: eh.VariableNoComparable: 's05c_09aa no es comparable en 2024.'"
+    }
+  },
+  "i103_gasto_directo_salud": {
+    "estado": "solo_vigente",
+    "detalle": "Montos en bolivianos corrientes: la serie requiere deflactar por el IPC. Pendiente."
+  },
+  "i135_discriminacion_ultimo_anio": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i136_motivo_discriminacion": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i137_denuncia_discriminacion": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i138_sancion_discriminacion": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "omitido: eh.VariableNoComparable: 's09a_04 no es comparable en 2022.'",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i139_seguridad_noche": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i140_victimizacion_delictiva": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "omitido: eh.VariableNoComparable: 's09b_02a no es comparable en 2021.'",
+      "2022": "omitido: lista de delitos de 2022 sin categoría de agresiones; no comparable",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i141_denuncia_delitos": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "omitido: eh.VariableNoComparable: 's09b_03 no es comparable en 2022.'",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  },
+  "i142_confianza_policia": {
+    "estado": "serie",
+    "gestiones": {
+      "2025": "publicado",
+      "2021": "agregado",
+      "2022": "agregado",
+      "2023": "agregado",
+      "2024": "agregado"
+    }
+  }
+}

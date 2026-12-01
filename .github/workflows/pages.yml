@@ -7,6 +7,8 @@ on:
       - main
     paths:
       - "vista/**"
+      - "indicadores/**"
+      - "diccionarios/**"
 
 permissions:
   actions: read
@@ -28,8 +30,19 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v6
 
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install "pandas>=2.2" numpy
+
       - name: Construir índice
         run: python vista/construir_indice.py
+
+      - name: Construir precisión, avisos y panorama
+        run: python vista/construir_calidad.py
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

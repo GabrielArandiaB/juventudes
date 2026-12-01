@@ -1,7 +1,25 @@
 import { cargarComponente } from "./componentes/registro.js";
 
-const RAW_ROOT = "https://raw.githubusercontent.com/mauforonda/juventudes/refs/heads/main/";
+// El repositorio de datos se declara en index.html (<meta name="repositorio">)
+// para que una copia institucional apunte a sus propios archivos.
+export const RAW_ROOT = document.querySelector('meta[name="repositorio"]')?.content
+  ?? "https://raw.githubusercontent.com/mauforonda/juventudes/refs/heads/main/";
 const INDEX_URL = "indice.json";
+const CALIDAD_URL = "datos/calidad.json";
+const TRAMOS = {
+  "16-28": [16, 28],
+  "16-24": [16, 24],
+  "25-28": [25, 28],
+  "16-18": [16, 18],
+  "19-24": [19, 24],
+};
+const NIVELES = {
+  confiable: ["Confiable", "cv de hasta 15%"],
+  precaucion: ["Usar con cautela", "cv entre 15% y 30%"],
+  no_confiable: ["No confiable", "cv mayor a 30%"],
+  insuficiente: ["Muestra insuficiente", "menos de 30 casos"],
+  sin_cv: ["Sin dato de precisión", ""],
+};
 const MUNICIPALITIES_URL = `${RAW_ROOT}diccionarios/municipios.csv`;
 const COUNTER_URL = "https://juventudes-counter.josemauricioforonda.workers.dev/e";
 const BATCH_SIZE = 30;
@@ -40,6 +58,9 @@ let shown = 0;
 let municipalityMaps = { municipalities: new Map(), departments: new Map() };
 let datasetActivo = null;
 let grupoActivo = null;
+let calidad = { indicadores: {} };
+let tramoActivo = "16-28";
+const tramoSelect = document.querySelector("#tramo");
 
 const normalize = value => String(value ?? "")
   .normalize("NFD")
@@ -115,12 +136,15 @@ async function loadMunicipalityMaps() {
   municipalityMaps = { municipalities, departments };
 }
 
-function metadataMarkup(ficha) {
+function metadataMarkup(ficha, slug) {
+  const gestiones = calidad.indicadores[slug]?.gestiones ?? [];
   const fields = [
     ["Objetivo", ficha.objetivo],
     ["Población objetivo", ficha.poblacion_objetivo],
     ["Descripción operativa", ficha.descripcion_operativa],
     ["Unidad de medida", ficha.unidad_medida],
+    ["Fuente", ficha.fuente],
+    ["Años disponibles", gestiones.join(", ")],
   ];
   const dl = document.createElement("dl");
   dl.className = "metadata-grid";
@@ -133,7 +157,191 @@ function metadataMarkup(ficha) {
     item.append(dt, dd);
     dl.append(item);
   });
-  return dl;
+  const metodo = document.createElement("details");
+  metodo.className = "metodo";
+  metodo.innerHTML = "<summary>Cómo se calcula</summary><p></p><p class=\"desag\"></p>";
+  metodo.querySelector("p").textContent = ficha.metodo || "—";
+  metodo.querySelector(".desag").textContent = ficha.desagregaciones
+    ? `Desagregaciones: ${[].concat(ficha.desagregaciones).join(", ")}` : "";
+  const fragmento = document.createDocumentFragment();
+  fragmento.append(dl, metodo);
+  return fragmento;
+}
+
+const pct = valor => valor == null ? "—" : `${valor.toLocaleString("es-BO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
+
+function intervalo(dato) {
+  if (dato?.valor == null || dato.cv == null) return "";
+  const margen = 1.96 * dato.cv * dato.valor;
+  const fmt = valor => valor.toLocaleString("es-BO", { maximumFractionDigits: 1 });
+  return `entre ${fmt(Math.max(0, dato.valor - margen))} y ${fmt(Math.min(100, dato.valor + margen))}`;
+}
+
+function etiquetaNivel(nivel) {
+  const [texto, detalle] = NIVELES[nivel] ?? [nivel, ""];
+  const span = document.createElement("span");
+  span.className = `nivel nivel-${nivel}`;
+  span.textContent = texto;
+  if (detalle) span.title = detalle;
+  return span;
+}
+
+function calidadMarkup(slug) {
+  const info = calidad.indicadores[slug];
+  if (!info) return null;
+  const section = document.createElement("section");
+  section.className = "calidad-section";
+  info.avisos?.forEach(aviso => {
+    const p = document.createElement("p");
+    p.className = `aviso aviso-${aviso.tipo}`;
+    p.textContent = aviso.texto;
+    section.append(p);
+  });
+  const encuesta = info.encuesta;
+  const grupo = encuesta?.grupos?._;
+  if (grupo) {
+    const titulo = document.createElement("h3");
+    titulo.textContent = "Precisión del dato";
+    const intro = document.createElement("p");
+    intro.className = "nota";
+    const bolivia = grupo.bolivia;
+    intro.textContent = `Es una encuesta: cada cifra es una estimación con margen de error. `
+      + `En Bolivia el valor es ${pct(bolivia.valor)}; con 95% de confianza está ${intervalo(bolivia)}. `
+      + `Los valores marcados como no confiables no deben usarse para comparar ni para decidir.`;
+    const tabla = document.createElement("table");
+    tabla.className = "tabla-calidad";
+    tabla.innerHTML = "<thead><tr><th>Territorio o grupo</th><th>Valor</th><th>Rango probable (95%)</th><th>Casos</th><th>Confiabilidad</th></tr></thead><tbody></tbody>";
+    const cuerpo = tabla.querySelector("tbody");
+    const fila = (nombre, dato) => {
+      const tr = document.createElement("tr");
+      [nombre, pct(dato.valor), intervalo(dato).replace("entre ", "").replace(" y ", " – ") || "—", dato.n.toLocaleString("es-BO")].forEach(texto => {
+        const td = document.createElement("td");
+        td.textContent = texto;
+        tr.append(td);
+      });
+      const td = document.createElement("td");
+      td.append(etiquetaNivel(dato.nivel));
+      tr.append(td);
+      if (dato.nivel === "no_confiable" || dato.nivel === "insuficiente") tr.className = "debil";
+      cuerpo.append(tr);
+    };
+    fila("Bolivia", bolivia);
+    Object.entries(grupo.departamento)
+      .sort((a, b) => Number(a[0]) - Number(b[0]))
+      .forEach(([codigo, dato]) => fila(municipalityMaps.departments.get(codigo) ?? codigo, dato));
+    Object.entries(grupo.area).forEach(([clave, dato]) => fila(`Área ${clave}`, dato));
+    Object.entries(grupo.sexo).forEach(([clave, dato]) => fila(clave === "mujer" ? "Mujeres" : "Hombres", dato));
+    Object.entries(grupo.edad).forEach(([clave, dato]) => fila(`${clave.replace("-", " a ")} años`, dato));
+    const pie = document.createElement("p");
+    pie.className = "nota";
+    pie.textContent = encuesta.exacto
+      ? "La precisión de Bolivia, los departamentos, el área y el sexo se calculó con los microdatos y el diseño muestral (estratos y conglomerados). La de los tramos de edad es aproximada."
+      : `La precisión de cada agregado es aproximada (efecto de diseño ${String(encuesta.deff).replace(".", ",")}), a partir de la precisión publicada por celda. Será exacta cuando el cálculo se rehaga con los microdatos.`;
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    wrap.append(tabla);
+    section.append(titulo, intro, wrap, pie);
+  } else if (encuesta) {
+    const p = document.createElement("p");
+    p.className = "nota";
+    p.textContent = "Es una encuesta con resultados por categoría. Revisa la columna cv de la tabla: por encima de 0,30 el valor no es confiable.";
+    section.append(p);
+  }
+  return section.childElementCount ? section : null;
+}
+
+function graficoSerie(puntos) {
+  const ancho = 520, alto = 180, margen = { izq: 40, der: 16, arr: 14, aba: 26 };
+  const validos = puntos.filter(p => p.valor != null && p.nivel !== "insuficiente");
+  if (validos.length < 2) return null;
+  const bajos = validos.map(p => p.valor - 1.96 * (p.cv ?? 0) * p.valor);
+  const altos = validos.map(p => p.valor + 1.96 * (p.cv ?? 0) * p.valor);
+  let min = Math.max(0, Math.min(...bajos)), max = Math.min(100, Math.max(...altos));
+  if (max - min < 4) { min = Math.max(0, min - 2); max = Math.min(100, max + 2); }
+  const anios = validos.map(p => p.anio);
+  const x = anio => margen.izq + (anio - anios[0]) / Math.max(1, anios.at(-1) - anios[0]) * (ancho - margen.izq - margen.der);
+  const y = valor => margen.arr + (1 - (valor - min) / (max - min)) * (alto - margen.arr - margen.aba);
+  const banda = validos.map((p, i) => `${x(p.anio)},${y(altos[i])}`).join(" ")
+    + " " + validos.map((p, i) => `${x(p.anio)},${y(bajos[i])}`).reverse().join(" ");
+  const linea = validos.map(p => `${x(p.anio)},${y(p.valor)}`).join(" ");
+  const fmt = v => v.toLocaleString("es-BO", { maximumFractionDigits: 1 });
+  const svg = `<svg viewBox="0 0 ${ancho} ${alto}" role="img" aria-label="Evolución del valor de Bolivia">
+    <polygon points="${banda}" fill="var(--accent)" opacity="0.12"></polygon>
+    <polyline points="${linea}" fill="none" stroke="var(--accent)" stroke-width="2"></polyline>
+    ${validos.map(p => `<circle cx="${x(p.anio)}" cy="${y(p.valor)}" r="3.5" fill="${p.nivel === "no_confiable" ? "var(--background)" : "var(--accent)"}" stroke="var(--accent)"></circle>
+      <text x="${x(p.anio)}" y="${y(p.valor) - 8}" text-anchor="middle" font-size="11" fill="var(--ink)">${fmt(p.valor)}%</text>
+      <text x="${x(p.anio)}" y="${alto - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${p.anio}</text>`).join("")}
+    <text x="4" y="${y(max) + 4}" font-size="10" fill="var(--muted)">${fmt(max)}%</text>
+    <text x="4" y="${y(min) + 4}" font-size="10" fill="var(--muted)">${fmt(min)}%</text>
+  </svg>`;
+  const div = document.createElement("div");
+  div.className = "grafico-serie";
+  div.innerHTML = svg;
+  return div;
+}
+
+function serieMarkup(slug) {
+  const serie = calidad.indicadores[slug]?.serie?._;
+  if (!serie || Object.keys(serie).length < 2) return null;
+  const anios = Object.keys(serie).map(Number).sort((a, b) => a - b);
+  const section = document.createElement("section");
+  section.className = "calidad-section serie-section";
+  const titulo = document.createElement("h3");
+  titulo.textContent = `Evolución ${anios[0]}–${anios.at(-1)}`;
+  const usables = anios.filter(a => serie[a].bolivia && serie[a].bolivia.nivel !== "insuficiente");
+  if (usables.length < 2) return null;
+  const primero = serie[usables[0]].bolivia, ultimo = serie[usables.at(-1)].bolivia;
+  const diferencia = ultimo.valor - primero.valor;
+  const se = Math.sqrt((primero.cv * primero.valor) ** 2 + (ultimo.cv * ultimo.valor) ** 2);
+  const significativo = se && Math.abs(diferencia) > 1.96 * se;
+  const nota = document.createElement("p");
+  nota.className = "nota";
+  const fmt = v => v.toLocaleString("es-BO", { maximumFractionDigits: 1 });
+  nota.textContent = `En Bolivia pasó de ${fmt(primero.valor)}% en ${usables[0]} a ${fmt(ultimo.valor)}% en ${usables.at(-1)} `
+    + `(${diferencia > 0 ? "+" : ""}${fmt(diferencia)} puntos). `
+    + (significativo ? "El cambio es mayor que el margen de error." : "El cambio está dentro del margen de error: no se puede afirmar que haya cambiado.")
+    + " La banda sombreada es el rango probable al 95%. Faltan años cuando la pregunta no era comparable o la muestra era insuficiente; un punto vacío indica un valor poco confiable.";
+  section.append(titulo, nota);
+  const grafico = graficoSerie(anios.map(anio => ({ anio, ...serie[anio].bolivia })));
+  if (grafico) section.append(grafico);
+  const tabla = document.createElement("table");
+  tabla.className = "tabla-calidad";
+  tabla.innerHTML = `<thead><tr><th>Departamento</th>${anios.map(a => `<th>${a}</th>`).join("")}</tr></thead><tbody></tbody>`;
+  const cuerpo = tabla.querySelector("tbody");
+  const codigos = [...new Set(anios.flatMap(a => Object.keys(serie[a].departamento)))].sort((a, b) => a - b);
+  const filas = [["Bolivia", anios.map(a => serie[a].bolivia)],
+    ...codigos.map(c => [municipalityMaps.departments.get(c) ?? c, anios.map(a => serie[a].departamento[c])])];
+  filas.forEach(([nombre, datos]) => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("td");
+    th.textContent = nombre;
+    tr.append(th);
+    datos.forEach(dato => {
+      const td = document.createElement("td");
+      td.textContent = dato?.valor == null ? "—" : `${fmt(dato.valor)}%`;
+      if (dato && ["no_confiable", "insuficiente"].includes(dato.nivel)) {
+        td.className = "gris";
+        td.title = "Valor poco confiable";
+      }
+      tr.append(td);
+    });
+    cuerpo.append(tr);
+  });
+  const wrap = document.createElement("div");
+  wrap.className = "table-wrap";
+  wrap.append(tabla);
+  section.append(wrap);
+  return section;
+}
+
+function filtrarTramo(objects) {
+  const [desde, hasta] = TRAMOS[tramoActivo];
+  if (tramoActivo === "16-28") return objects;
+  return objects.filter(row => {
+    if (row.edad === undefined || row.edad === "") return true;
+    const edad = Number(row.edad);
+    return edad >= desde && edad <= hasta;
+  });
 }
 
 function descargarCsv(rows, slug) {
@@ -195,6 +403,10 @@ function resultsTable(rows, fieldDescriptions = {}, slug) {
       headers.forEach((header, columnIndex) => {
         const td = document.createElement("td");
         td.textContent = formatValue(row[columnIndex], header);
+        if (header === "cv" && Number(row[columnIndex]) > 0.3) {
+          td.className = "cv-alto";
+          td.title = "Coeficiente de variación mayor a 30%: valor no confiable";
+        }
         tr.append(td);
       });
       fragment.append(tr);
@@ -232,7 +444,12 @@ async function visualizations(config, rows, version = "") {
 
 async function actualizarVisualizaciones(version = "") {
   if (!datasetActivo?.article.classList.contains("open")) return;
-  const section = await visualizations(datasetActivo.config, datasetActivo.rows, version);
+  const section = await visualizations(datasetActivo.config, filtrarTramo(datasetActivo.rows), version);
+  const nota = datasetActivo.article.querySelector(".tramo-nota");
+  if (nota) {
+    nota.hidden = tramoActivo === "16-28" || !datasetActivo.rows.some(row => row.edad !== undefined);
+    nota.textContent = `Gráficos para jóvenes de ${tramoActivo.replace("-", " a ")} años.`;
+  }
   const anterior = datasetActivo.article.querySelector(".visualizations");
   if (section?.childElementCount) {
     if (anterior) anterior.replaceWith(section);
@@ -275,15 +492,32 @@ async function openDataset(article, indicator) {
     ]);
     const rows = parseCsv(csvText);
     const [headers = [], ...values] = rows;
-    const objects = values.map(row => Object.fromEntries(headers.map((header, index) => [header, row[index]])));
+    const todas = values.map(row => Object.fromEntries(headers.map((header, index) => [header, row[index]])));
+    // Los gráficos muestran la última gestión; la evolución va aparte.
+    const ultima = Math.max(...todas.map(row => Number(row.gestion)).filter(Number.isFinite));
+    const objects = Number.isFinite(ultima) ? todas.filter(row => Number(row.gestion) === ultima) : todas;
     const metadata = document.createElement("section");
     metadata.className = "metadata-section";
-    metadata.append(metadataMarkup(ficha));
-    const visualizationSection = await visualizations(config, objects);
+    metadata.append(metadataMarkup(ficha, indicator.slug));
+    let visualizationSection = null;
+    try {
+      visualizationSection = await visualizations(config, filtrarTramo(objects));
+    } catch (error) {
+      console.error(error);
+    }
     content.replaceChildren(metadata);
+    const avisoTramo = document.createElement("p");
+    avisoTramo.className = "nota tramo-nota";
+    avisoTramo.hidden = tramoActivo === "16-28" || !objects.some(row => row.edad !== undefined);
+    avisoTramo.textContent = `Gráficos para jóvenes de ${tramoActivo.replace("-", " a ")} años.`;
+    content.append(avisoTramo);
     if (visualizationSection && visualizationSection.childElementCount) {
       content.append(visualizationSection);
     }
+    const seccionSerie = serieMarkup(indicator.slug);
+    if (seccionSerie) content.append(seccionSerie);
+    const seccionCalidad = calidadMarkup(indicator.slug);
+    if (seccionCalidad) content.append(seccionCalidad);
     content.append(resultsTable(rows, ficha.campos, indicator.slug));
     datasetActivo = { article, config, ficha, indicator, rows: objects };
     article.dataset.loaded = "true";
@@ -316,6 +550,17 @@ function createDataset(indicator) {
   article.querySelector(".name").textContent = indicator.nombre;
   article.querySelector(".page").textContent = indicator.definicion_conceptual;
   article.querySelector(".meta").textContent = indicator.fuente;
+  const avisos = calidad.indicadores[indicator.slug]?.avisos ?? [];
+  const insignias = [];
+  if (avisos.some(aviso => aviso.tipo === "revisar_calculo")) insignias.push(["revisar", "Revisar cálculo"]);
+  if (avisos.some(aviso => aviso.tipo === "techo" || aviso.tipo === "piso")) insignias.push(["techo", "Varía poco"]);
+  if (avisos.some(aviso => aviso.tipo === "redundante")) insignias.push(["redundante", "Similar a otro"]);
+  insignias.forEach(([clase, texto]) => {
+    const span = document.createElement("span");
+    span.className = `insignia insignia-${clase}`;
+    span.textContent = texto;
+    article.querySelector(".meta").append(" ", span);
+  });
   article.querySelector(".dataset-summary").addEventListener("click", () => openDataset(article, indicator));
   return article;
 }
@@ -392,14 +637,33 @@ if (["localhost", "127.0.0.1", "::1"].includes(location.hostname)) {
   });
 }
 
+function abrirDesdeHash() {
+  const slug = decodeURIComponent(location.hash.slice(1));
+  const indicador = indicators.find(item => item.slug === slug);
+  if (!indicador) return;
+  input.value = indicador.nombre;
+  search();
+  const article = list.querySelector(".dataset");
+  if (article) openDataset(article, indicador);
+}
+
+window.addEventListener("hashchange", abrirDesdeHash);
+
+tramoSelect?.addEventListener("change", async () => {
+  tramoActivo = tramoSelect.value;
+  await actualizarVisualizaciones();
+});
+
 Promise.all([
   fetchChecked(INDEX_URL, "json"),
   loadMunicipalityMaps(),
+  fetchChecked(CALIDAD_URL, "json").then(datos => { calidad = datos; }).catch(() => {}),
 ]).then(([data]) => {
   indicators = Object.values(data.indicadores).sort((a, b) =>
     a.slug.localeCompare(b.slug, "es", { numeric: true }));
   renderGroups(data);
   search();
+  abrirDesdeHash();
 }).catch(error => {
   empty.hidden = false;
   empty.textContent = "No fue posible cargar el catálogo. Recarga la página para intentarlo nuevamente.";

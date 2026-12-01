@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuentes, versión y cita · Juventud en Bolivia</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { height: auto; overflow: auto; }
+    .pagina { position: relative; z-index: 1; width: calc(100% - 20px); max-width: 820px; padding: 18px 0 40px; }
+    .pagina header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pagina h1 { margin: 0; text-align: left; }
+    .pagina h2 { font-size: 14px; font-weight: 500; margin: 26px 0 8px; }
+    .pagina a { color: var(--accent); }
+    .pagina p, .pagina li { color: color-mix(in srgb, var(--ink) 85%, transparent); }
+    .caja { border: 1px solid var(--line); border-radius: 8px; background: var(--background); overflow: auto; }
+    .caja table { white-space: normal; }
+    .caja th, .caja td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .caja th { color: var(--muted); font-weight: 500; }
+    pre { white-space: pre-wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <header>
+      <h1>Fuentes, versión y cita</h1>
+      <a href="index.html">← Volver al catálogo</a>
+    </header>
+
+    <h2>Versión</h2>
+    <p>Versión de datos <strong>2026.11.0</strong>, publicada el 30 de noviembre de 2026. Cada versión congela las cifras: si una cambia, cambia la versión y se explica en el <a href="https://github.com/mauforonda/juventudes/blob/main/CHANGELOG.md" id="enlace-cambios">registro de cambios</a>.</p>
+
+    <h2>Cómo citar</h2>
+    <pre>Foronda, M. y Dirección Plurinacional de la Juventud (2026). Observatorio de la Juventud de Bolivia: indicadores de personas de 16 a 28 años (versión 2026.11.0). Datos del INE: Censo 2024, EDSA 2023, EH 2021–2025 y ECE 4T 2021–2025. Consultado el [fecha].</pre>
+
+    <h2>Fuentes</h2>
+    <div class="caja">
+      <table>
+        <thead><tr><th>Fuente</th><th>Periodo</th><th>Nivel más fino</th><th>Jóvenes 16–28 que suma la fuente</th></tr></thead>
+        <tbody>
+          <tr><td>Censo de Población y Vivienda 2024</td><td>Marzo de 2024</td><td>Municipio</td><td>2.627.109</td></tr>
+          <tr><td>Encuesta de Demografía y Salud 2023</td><td>2023</td><td>Departamento</td><td>2.536.565 (−3,4%)</td></tr>
+          <tr><td>Encuesta de Hogares 2021 a 2025</td><td>Segundo semestre de cada año</td><td>Departamento</td><td>2.402.222 en 2025 (−8,6%)</td></tr>
+          <tr><td>Encuesta Continua de Empleo 4T, 2021 a 2025</td><td>Octubre a diciembre de cada año</td><td>Departamento</td><td>Ocupados y desocupados</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Cómo combinar las fuentes</h2>
+    <ol>
+      <li><strong>De las encuestas, usar porcentajes, no totales.</strong> Para estimar cuántas personas están en una situación, multiplicar el porcentaje por la población del censo 2024 del mismo territorio.</li>
+      <li><strong>No sumar ni restar indicadores de fuentes distintas:</strong> no describen a las mismas personas ni el mismo momento.</li>
+      <li><strong>Las encuestas no tienen dato municipal.</strong> Un municipio solo puede citar el valor de su departamento, y debe decirlo.</li>
+      <li><strong>Revisar la precisión antes de comparar.</strong> Un valor con cv mayor a 30% o con menos de 30 casos no sirve para comparar territorios ni para decidir.</li>
+      <li><strong>Indicar el año de cada cifra</strong> cuando se presentan juntas.</li>
+    </ol>
+
+    <h2>Criterios de precisión</h2>
+    <div class="caja">
+      <table>
+        <thead><tr><th>Etiqueta</th><th>Criterio</th></tr></thead>
+        <tbody>
+          <tr><td><span class="nivel nivel-confiable">Confiable</span></td><td>cv de hasta 15% y al menos 30 casos</td></tr>
+          <tr><td><span class="nivel nivel-precaucion">Usar con cautela</span></td><td>cv entre 15% y 30%</td></tr>
+          <tr><td><span class="nivel nivel-no_confiable">No confiable</span></td><td>cv mayor a 30%</td></tr>
+          <tr><td><span class="nivel nivel-insuficiente">Muestra insuficiente</span></td><td>Menos de 30 casos</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Para la Encuesta de Hogares y la ECE, la precisión de Bolivia, cada departamento, el área y el sexo se calculó con los microdatos y el diseño muestral. Para la EDSA y para los tramos de edad, es una aproximación.</p>
+
+    <h2>Series de tiempo</h2>
+    <p>Los indicadores de la Encuesta de Hogares y de la Encuesta Continua de Empleo tienen datos de 2021 a 2025. Todos los años usan los factores de expansión que el INE reajustó a las proyecciones de población de 2025, para que sean comparables; por eso algunas cifras de años anteriores difieren en décimas de las publicadas originalmente. Antes de agregar un año, el código recalcula 2025 y comprueba que da exactamente la cifra publicada. Cuando una pregunta cambió y no es comparable, ese año no aparece.</p>
+
+    <h2>Rango de edad</h2>
+    <p>Los indicadores cubren de 16 a 28 años, según la Ley 342 de la Juventud. Para comparar con estadísticas internacionales (15 a 24 años), el selector de edad permite ver el tramo de 16 a 24.</p>
+  </div>
+</body>
+</html>

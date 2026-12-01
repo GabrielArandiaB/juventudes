@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Si usas estos datos, cítalos así. Indica la versión y la fecha de consulta."
+title: "Observatorio de la Juventud de Bolivia: indicadores de personas de 16 a 28 años"
+type: dataset
+version: "2026.11.0"
+date-released: "2026-11-30"
+authors:
+  - family-names: Foronda
+    given-names: Mauricio
+  - name: "Dirección Plurinacional de la Juventud, Viceministerio de Igualdad de Oportunidades y Derechos Humanos"
+repository-code: "https://github.com/mauforonda/juventudes"
+keywords:
+  - juventud
+  - Bolivia
+  - indicadores
+  - políticas públicas
+references:
+  - type: data
+    title: "Censo de Población y Vivienda 2024"
+    authors:
+      - name: "Instituto Nacional de Estadística (INE)"
+  - type: data
+    title: "Encuesta de Demografía y Salud 2023"
+    authors:
+      - name: "Instituto Nacional de Estadística (INE)"
+  - type: data
+    title: "Encuesta de Hogares 2025"
+    authors:
+      - name: "Instituto Nacional de Estadística (INE)"
+  - type: data
+    title: "Encuesta Continua de Empleo, cuarto trimestre de 2025"
+    authors:
+      - name: "Instituto Nacional de Estadística (INE)"
