@@ -94,3 +94,47 @@ body.catalogo main { flex: 1; min-height: 0; height: auto; margin: 0 auto; }
 body.catalogo .site-header h1 { color: var(--ink); }
 .brand-mark { display: none; }
 .site-header h1 { padding-left: 0 !important; }
+
+/* Modo claro: se activa con <html data-tema="claro"> (ver tema.js) */
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --bg: #f4f5f2;
+  --bg2: #eceee9;
+  --panel: #ffffff;
+  --soft: #5b656b;
+  --background: #ffffff;
+  --body-background: #f4f5f2;
+  --ink: #15191c;
+  --muted: #5b656b;
+  --line: #dde1e3;
+  --accent: #8a6a00;
+  --hover: rgba(138, 106, 0, 0.08);
+}
+:root[data-tema="claro"] select,
+:root[data-tema="claro"] input { color-scheme: light; }
+:root[data-tema="claro"] .nivel-confiable { background: rgba(31, 154, 58, 0.12); color: #1f7a43; }
+:root[data-tema="claro"] .nivel-precaucion { background: rgba(245, 196, 0, 0.2); color: #7a5d00; }
+:root[data-tema="claro"] .nivel-no_confiable,
+:root[data-tema="claro"] .nivel-insuficiente { background: rgba(215, 38, 30, 0.1); color: #b0312d; }
+:root[data-tema="claro"] td.cv-alto,
+:root[data-tema="claro"] .insignia-revisar { color: #b0312d; }
+:root[data-tema="claro"] .peor,
+:root[data-tema="claro"] .sube,
+:root[data-tema="claro"] .clave .num.peor { color: #b0312d !important; }
+:root[data-tema="claro"] .mejor,
+:root[data-tema="claro"] .baja { color: #1f7a43 !important; }
+:root[data-tema="claro"] .lienzo { background: radial-gradient(ellipse at 50% 40%, #ffffff, #eceee9); }
+:root[data-tema="claro"] .tip { background: #15191c; color: #fff; }
+
+/* Botones de modo claro y nocturno */
+.selector-tema { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); }
+.selector-tema button {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--muted);
+  font: 500 12px Inter, sans-serif; cursor: pointer;
+}
+.selector-tema button:hover { color: var(--ink); background: var(--hover); }
+.selector-tema button[aria-pressed="true"] { color: #111; background: var(--yel); }
+.selector-tema button:focus-visible { outline: 2px solid var(--yel); outline-offset: 1px; }
+.selector-tema svg { width: 14px; height: 14px; }
