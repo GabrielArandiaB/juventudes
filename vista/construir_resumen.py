@@ -24,6 +24,10 @@ CONFIABLES = {"confiable", "precaucion", None}
 
 
 def fuente_corta(texto: str) -> str:
+    if texto.startswith("Censos de Población y Vivienda 2012 y 2024"):
+        return "Censos 2012 y 2024 (INE, ODS)"
+    if texto.startswith("Ministerio de Educación"):
+        return "Ministerio de Educación, SIE 2026 (preliminar)"
     texto = texto.split(".")[0]
     reemplazos = {
         "Censo de Población y Vivienda": "Censo",
