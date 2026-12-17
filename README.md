@@ -8,12 +8,15 @@ Su objetivo es facilitar el análisis de la situación de las juventudes y aport
 
 ## Alcance actual
 
-Los indicadores utilizan cinco fuentes:
+Los indicadores utilizan estas fuentes:
 
 - Censo de Población y Vivienda 2024.
 - Encuesta de Demografía y Salud 2023.
 - Encuesta de Hogares 2021 a 2025.
 - Encuesta Continua de Empleo del cuarto trimestre de 2021 a 2025.
+- Indicadores ODS de los Censos 2012 y 2024 publicados por el INE, recopilados en [mauforonda/ods-cpv](https://github.com/mauforonda/ods-cpv).
+- Registro de Unidades Educativas y Sistema de Información Educativa del Ministerio de Educación, recopilados en [mauforonda/unidades_educativas_bolivia](https://github.com/mauforonda/unidades_educativas_bolivia).
+- Candidaturas y resultados electorales del Órgano Electoral Plurinacional, recopilados en [mauforonda/elecciones2025](https://github.com/mauforonda/elecciones2025).
 - Registros del Sistema Nacional de Información en Salud (SNIS) de 2015 a 2025, ordenados por Mauricio Foronda en [mauforonda/snis](https://github.com/mauforonda/snis) y leídos con `snis.py`. Son registros administrativos de atenciones, no encuestas.
 
 Los indicadores de la Encuesta de Hogares y de la Encuesta Continua de Empleo tienen series de 2021 a 2025 cuando la pregunta es comparable entre años. `docs/series.md` explica la armonización, la validación y los años que faltan. `docs/fuentes_y_bases.md` explica cómo combinar las fuentes. `CHANGELOG.md` registra cada versión y `CITATION.cff` dice cómo citar los datos.
@@ -35,6 +38,8 @@ edsa.py             Lectura y armonización de la EDSA
 eh.py               Lectura y armonización de la EH
 ece.py              Lectura y armonización de la ECE
 snis.py             Lectura de los registros del SNIS (salud)
+ods_cpv.py          Indicadores ODS de los Censos 2012 y 2024 por municipio
+rue.py              Unidades educativas, matrícula y abandono (Ministerio de Educación)
 encuestas.py        Operaciones comunes para encuestas
 vista/              Sitio del observatorio: inicio, datos y mapa, por departamento,
                     evidencia, todos los indicadores y metodología
@@ -134,3 +139,7 @@ python herramientas/graficos.py i038 --tipos mapa    # solo uno de los tipos: de
 ```
 
 Necesita pandas y matplotlib. Usa la letra Lato si está instalada. En cada publicación se generan todos los gráficos y se ofrecen en la página de Datos abiertos.
+
+## Aviso de publicaciones del INE
+
+El workflow «Vigilar publicaciones del INE» (`.github/workflows/vigilar_ine.yml`) corre cada lunes. `herramientas/vigilar_ine.py` revisa el catálogo de documentos del INE y su Archivo Nacional de Datos, y si hay algo nuevo sobre la Encuesta de Hogares, la Encuesta Continua de Empleo, la EDSA, los censos o la pobreza, abre un issue en el repositorio. Lo ya visto queda en `herramientas/ine_visto.json`. También se puede correr a mano desde la pestaña Actions.

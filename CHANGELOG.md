@@ -2,6 +2,17 @@
 
 Las versiones usan el formato `AAAA.MM.n`. Cada versión congela los resultados publicados: si una cifra cambia, cambia la versión y se explica aquí.
 
+## 2026.12.2 (17 de diciembre de 2026)
+
+Ninguna cifra de los indicadores anteriores cambia. Se agregan 2 indicadores y datos de participación política.
+
+### Agregado
+
+- `i159_primaria_completa_15_24_censos`: personas de 15 a 24 años con primaria completa en los Censos 2012 y 2024, por municipio. Es la primera comparación entre censos del Observatorio. Fuente: indicadores ODS del INE recopilados por M. Foronda ([mauforonda/ods-cpv](https://github.com/mauforonda/ods-cpv)); `ods_cpv.py` los lee. Del mismo repositorio se descartó «mujeres de 20 a 24 años con su primer hijo antes de los 20»: vale 0 en todos los municipios en 2012 y tiene valores inverosímiles en 2024.
+- `i160_abandono_secundaria_unidades`: abandono escolar en colegios de secundaria por municipio, gestión 2026 (preliminar), con datos del Ministerio de Educación recopilados por M. Foronda ([mauforonda/unidades_educativas_bolivia](https://github.com/mauforonda/unidades_educativas_bolivia)). `rue.py` ubica cada colegio en su municipio por sus coordenadas.
+- `herramientas/participacion.py` y `vista/datos/participacion.json`: edad de las candidaturas titulares a la Asamblea Legislativa en 2014, 2019 y 2025 y de los electos en 2025 ([mauforonda/elecciones2025](https://github.com/mauforonda/elecciones2025)). La prioridad «Participación que decide» usa estas cifras: 6,7% de las candidaturas de 2025 tenían de 18 a 28 años (9,9% en 2019) y 8 de 163 legisladores titulares electos.
+- `herramientas/vigilar_ine.py` y el workflow «Vigilar publicaciones del INE»: cada lunes revisan el catálogo de documentos del INE ([mauforonda/catalogo-ine](https://github.com/mauforonda/catalogo-ine)) y el Archivo Nacional de Datos (ANDA), y abren un issue en GitHub si hay datos nuevos de la Encuesta de Hogares, la Encuesta Continua de Empleo, la EDSA, los censos o la pobreza.
+
 ## 2026.12.1 (17 de diciembre de 2026)
 
 Ninguna cifra de los 152 indicadores anteriores cambia. Se agregan 6 indicadores de una fuente nueva.

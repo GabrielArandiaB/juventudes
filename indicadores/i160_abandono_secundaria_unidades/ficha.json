@@ -1,0 +1,28 @@
+{
+  "codigo": "I160",
+  "nombre": "Abandono escolar en colegios de secundaria",
+  "objetivo": "Mostrar en qué municipios más estudiantes dejan el colegio durante el año escolar.",
+  "definicion_conceptual": "Porcentaje de los estudiantes inscritos en unidades educativas de secundaria que abandonaron durante la gestión.",
+  "poblacion_objetivo": "Estudiantes inscritos en unidades educativas de Educación Regular donde al menos 90% de los estudiantes cursa secundaria, gestión 2026.",
+  "descripcion_operativa": "Se suman los estudiantes en abandono y los inscritos que el Sistema de Información Educativa registra en cada unidad. El SIE no separa el flujo por nivel, así que se usan solo las unidades donde casi todos los estudiantes son de secundaria: cubren alrededor de la mitad de los estudiantes de secundaria del país, sobre todo en ciudades. Las unidades que combinan primaria y secundaria, frecuentes en el área rural, no entran. Los datos de la gestión vigente son preliminares y cambian durante el año escolar.",
+  "unidad_medida": "Porcentaje",
+  "fuente": "Ministerio de Educación, Registro de Unidades Educativas y Sistema de Información Educativa. Datos descargados por M. Foronda (github.com/mauforonda/unidades_educativas_bolivia).",
+  "desagregaciones": [
+    "código de municipio",
+    "gestión"
+  ],
+  "temas": [
+    "educacion_formacion"
+  ],
+  "espacios_politica": [
+    "permanencia_conclusion_educativa"
+  ],
+  "campos": {
+    "gestion": "Gestión escolar.",
+    "codigo_municipio": "Código de cinco dígitos del municipio donde está el local de la unidad.",
+    "numerador": "Estudiantes en abandono.",
+    "denominador": "Estudiantes inscritos.",
+    "valor": "Estudiantes en abandono por cada cien inscritos."
+  },
+  "metodo": "Definición del Ministerio de Educación: abandono = estudiantes que se inscribieron, asistieron y dejaron de asistir. Cada unidad se ubica en su municipio por las coordenadas de su local; las que caen fuera de los límites simplificados se asignan al municipio más cercano. Se descartan las unidades sin coordenadas."
+}

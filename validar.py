@@ -248,6 +248,13 @@ def revisar_sitio(r: Revision, slugs: set[str]) -> None:
             if k not in claves_ipj:
                 r.error("datos/prioridades.json", f"«{p['t']}» usa un indicador del índice inexistente: {k}")
 
+    participacion = DATOS_SITIO / "participacion.json"
+    if participacion.exists():
+        part = json.loads(participacion.read_text(encoding="utf-8"))
+        for anio, x in part["candidaturas"].items():
+            if not 0 <= x["jovenes_18_28"] <= x["total"]:
+                r.error("datos/participacion.json", f"candidaturas {anio}: jóvenes fuera de rango")
+
     calendario = json.loads((DATOS_SITIO / "calendario.json").read_text(encoding="utf-8"))
     for f in calendario["fuentes"]:
         if not all(f.get(c) for c in ["fuente", "ultimo_dato", "nivel", "frecuencia", "proxima"]):

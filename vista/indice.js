@@ -5,10 +5,11 @@ const num = (v, d = 1) => v == null ? "—" : v.toLocaleString("es-BO", { minimu
 const sg = v => (v > 0 ? "+" : v < 0 ? "−" : "") + num(Math.abs(v));
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-const [I, PR, indice] = await Promise.all([
+const [I, PR, indice, PART] = await Promise.all([
   fetch("datos/ipj.json").then(r => r.json()),
   fetch("datos/prioridades.json").then(r => r.json()),
   fetch("indice.json").then(r => r.json()).catch(() => null),
+  fetch("datos/participacion.json").then(r => r.json()).catch(() => null),
 ]);
 const DEP = I.departamentos, N = I.nac;
 const nombreInd = slug => indice?.indicadores?.[slug]?.nombre ?? indice?.[slug]?.nombre ?? slug.replace(/^i\d+_/, "").replaceAll("_", " ");
@@ -78,6 +79,11 @@ $("#prios").innerHTML = PR.map((p, i) => {
     const c = N.comp[p.ipj_comp];
     tend.unshift(`<li>Puntaje de ${esc(I.comp[p.ipj_comp])} en el índice: ${num(c[0])} (2020) → ${num(c[1])} (2024)<span class="tag ${c[1] - c[0] >= 1.5 ? "up" : c[1] - c[0] <= -1.5 ? "dn" : "eq"}">${c[1] - c[0] >= 1.5 ? "Mejoró" : c[1] - c[0] <= -1.5 ? "Empeoró" : "Similar"}</span></li>`);
   }
+  if (p.participacion && PART) {
+    const c = PART.candidaturas, e = PART.electos_2025;
+    tend.push(...Object.entries(c).map(([anio, x]) => `<li>Candidaturas titulares a la Asamblea ${anio}: ${num(x.pct_18_28)}% tenían de 18 a 28 años (${x.jovenes_18_28} de ${x.total})</li>`));
+    tend.push(`<li>Electos en 2025: ${e.jovenes_18_28} de ${e.total} titulares (${num(e.pct_18_28)}%) tienen de 18 a 28 años; ${num(e.mujeres_pct_entre_jovenes, 0)}% de ellos son mujeres</li>`);
+  }
   const enlaces = p.ind.map(s => `<a href="catalogo.html#${s}">${esc(nombreInd(s))}</a>`).join(" · ");
   return `<article class="prio" id="p${i + 1}">
     <p class="eyebrow">Prioridad ${i + 1} de ${PR.length}</p>
@@ -92,7 +98,7 @@ $("#prios").innerHTML = PR.map((p, i) => {
       <div>
         <h4>A quién le toca</h4>
         <dl>${p.toca.map(t => `<div><dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd></div>`).join("")}</dl>
-        ${tend.length ? `<h4>Cómo cambió (Índice de Progreso de la Juventud)</h4><ul>${tend.join("")}</ul>` : ""}
+        ${tend.length ? `<h4>${p.participacion ? "Cómo cambió" : "Cómo cambió (Índice de Progreso de la Juventud)"}</h4><ul>${tend.join("")}</ul>` : ""}
       </div>
     </div>
     ${enlaces ? `<p class="nota">Ver los indicadores: ${enlaces}</p>` : ""}

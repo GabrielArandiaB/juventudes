@@ -1,0 +1,38 @@
+name: Vigilar publicaciones del INE
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # lunes, 9:17 en Bolivia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Revisar el catálogo del INE y el ANDA
+        run: python herramientas/vigilar_ine.py
+
+      - name: Abrir un issue si hay novedades
+        if: hashFiles('avisos_ine.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Novedades del INE ($(date +%F))" --body-file avisos_ine.md
+
+      - name: Guardar lo revisado
+        run: |
+          git config user.name "Observatorio Plurinacional de la Juventud"
+          git config user.email "observatorio@users.noreply.github.com"
+          git add herramientas/ine_visto.json
+          git diff --cached --quiet || git commit -m "Vigilancia del INE: estado al $(date +%F)"
+          git push

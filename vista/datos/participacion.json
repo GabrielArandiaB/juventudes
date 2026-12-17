@@ -1,0 +1,38 @@
+{
+ "fuente": "Órgano Electoral Plurinacional, listas de candidaturas 2014, 2019 y 2025 y resultados 2025. Datos recopilados por M. Foronda (github.com/mauforonda/elecciones2025).",
+ "nota": "Asamblea Legislativa Plurinacional (diputaciones y senadurías), solo titulares. Edad el día de la elección.",
+ "candidaturas": {
+  "2014": {
+   "total": 523,
+   "jovenes_18_28": 45,
+   "pct_18_28": 8.6,
+   "pct_menos_35": 23.3,
+   "edad_mediana": 43.0,
+   "mujeres_pct_entre_jovenes": 80.0
+  },
+  "2019": {
+   "total": 945,
+   "jovenes_18_28": 94,
+   "pct_18_28": 9.9,
+   "pct_menos_35": 25.1,
+   "edad_mediana": 42.0,
+   "mujeres_pct_entre_jovenes": 63.8
+  },
+  "2025": {
+   "total": 1035,
+   "jovenes_18_28": 69,
+   "pct_18_28": 6.7,
+   "pct_menos_35": 19.0,
+   "edad_mediana": 43.0,
+   "mujeres_pct_entre_jovenes": 65.2
+  }
+ },
+ "electos_2025": {
+  "total": 163,
+  "jovenes_18_28": 8,
+  "pct_18_28": 4.9,
+  "pct_menos_35": 14.7,
+  "edad_mediana": 45.0,
+  "mujeres_pct_entre_jovenes": 87.5
+ }
+}

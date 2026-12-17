@@ -38,6 +38,13 @@
       "proxima": "Datos de 2026: primer trimestre de 2027, cuando el año esté completo en el SNIS"
     },
     {
+      "fuente": "Ministerio de Educación (RUE y SIE), vía mauforonda/unidades_educativas_bolivia",
+      "ultimo_dato": "Gestión 2026, preliminar",
+      "nivel": "Municipio del colegio",
+      "frecuencia": "Semanal durante la gestión escolar",
+      "proxima": "Se puede recalcular cada semana: el repositorio de origen se actualiza mientras el SIE publica la gestión vigente"
+    },
+    {
       "fuente": "Índice de Progreso de la Juventud (Save the Children e IISEC-UCB)",
       "ultimo_dato": "2024",
       "nivel": "Departamento",

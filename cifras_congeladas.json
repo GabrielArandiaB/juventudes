@@ -1,5 +1,5 @@
 {
- "version": "2026.12.1",
+ "version": "2026.12.2",
  "huellas": {
   "i001_poblacion_joven": "b73d6987e30e0ca690a5c5b101c6efe38dc023d82fb757b09ea56d88afe591f3",
   "i002_peso_juventud": "21798302ff6820149b78ac5523e0b250f96fa2444a543febd68c58c2a7e58660",
@@ -158,6 +158,8 @@
   "i155_depresion_adolescentes": "6f38c2da62bfa0a1051f8133be7d80532e38769828380a535b0eeb47c5089406",
   "i156_ansiedad_adolescentes": "69d68c42db19949d9b28518b16ee87c6b20d8ae4b757e936e1adcc17184f1ef6",
   "i157_lesiones_autoinfligidas_adolescentes": "821ff76c314c4496bb78777244ea4c87e6417140933e9b9e001029c698eba886",
-  "i158_consumo_sustancias_adolescentes": "8bd4d4d084db4a9f09e3d8326639e26c9133f3b6f80d6ae796c92aca08a0019d"
+  "i158_consumo_sustancias_adolescentes": "8bd4d4d084db4a9f09e3d8326639e26c9133f3b6f80d6ae796c92aca08a0019d",
+  "i159_primaria_completa_15_24_censos": "f0c99e0df6a5fb1fd56eb45b465c56b3d6548dca9539381036cf511d088cd1a5",
+  "i160_abandono_secundaria_unidades": "9540a161c4acb65caa03e9125ff51935a3d583204110d0e6361301a0e93740bc"
  }
 }

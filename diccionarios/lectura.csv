@@ -121,3 +121,5 @@ i155_depresion_adolescentes,0,"Atenciones por depresión (15 a 19 años, por 10.
 i156_ansiedad_adolescentes,0,"Atenciones por ansiedad (15 a 19 años, por 10.000)",por 10.000
 i157_lesiones_autoinfligidas_adolescentes,0,"Atenciones por lesiones autoinfligidas (15 a 19 años, por 10.000)",por 10.000
 i158_consumo_sustancias_adolescentes,0,"Atenciones por consumo de sustancias (15 a 19 años, por 10.000)",por 10.000
+i159_primaria_completa_15_24_censos,1,Primaria completa a los 15 a 24 años (censos 2012 y 2024),%
+i160_abandono_secundaria_unidades,-1,Abandono escolar en colegios de secundaria,%

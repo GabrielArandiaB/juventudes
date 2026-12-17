@@ -1,0 +1,28 @@
+{
+  "codigo": "I159",
+  "nombre": "Primaria completa a los 15 a 24 años: Censo 2012 y 2024",
+  "objetivo": "Comparar, municipio por municipio, cuánto avanzó la conclusión de la primaria entre los dos últimos censos.",
+  "definicion_conceptual": "Porcentaje de personas de 15 a 24 años que completaron la primaria, en el Censo 2012 y en el Censo 2024.",
+  "poblacion_objetivo": "Personas de 15 a 24 años censadas en 2012 y en 2024.",
+  "descripcion_operativa": "Valores municipales del indicador 4.1 de los Objetivos de Desarrollo Sostenible que publica el INE. El INE publica solo el porcentaje. Para calcular los valores de cada departamento y de Bolivia, cada municipio pesa según su población de 15 a 24 años del Censo 2024 (la de 15 años se aproxima con la de 16); por eso el valor agregado de 2012 es aproximado.",
+  "unidad_medida": "Porcentaje",
+  "fuente": "Censos de Población y Vivienda 2012 y 2024, indicadores ODS del INE (fichas.ine.gob.bo). Recopilados por M. Foronda (github.com/mauforonda/ods-cpv).",
+  "desagregaciones": [
+    "código de municipio",
+    "año censal"
+  ],
+  "temas": [
+    "educacion_formacion"
+  ],
+  "espacios_politica": [
+    "permanencia_conclusion_educativa"
+  ],
+  "campos": {
+    "gestion": "Año del censo (2012 o 2024).",
+    "codigo_municipio": "Código de cinco dígitos del municipio.",
+    "numerador": "Personas de 15 a 24 años con primaria completa, estimadas como valor × denominador / 100.",
+    "denominador": "Población de 15 a 24 años del Censo 2024, usada como peso para sumar municipios.",
+    "valor": "Porcentaje con primaria completa publicado por el INE."
+  },
+  "metodo": "Fuente: fichas ODS del Censo 2012 y 2024 del INE (indicador «Porcentaje de población de 15 a 24 años de edad que completó primaria»). El rango de edad (15 a 24) es el de Naciones Unidas, no el de la Ley 342 (16 a 28)."
+}

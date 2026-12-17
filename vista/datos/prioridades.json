@@ -351,15 +351,15 @@
  },
  {
   "t": "Participación que decide",
-  "b": "La juventud pesa en las urnas, pero no en los cargos donde se decide. No existen datos públicos de cuántos jóvenes votan.",
+  "b": "La juventud pesa en las urnas, pero no en los cargos donde se decide. Y las candidaturas jóvenes a la Asamblea bajaron en 2025. No existen datos públicos de cuántos jóvenes votan.",
   "s": [
    [
     "44%",
     "del electorado de 2025 tenía entre 18 y 35 años"
    ],
    [
-    "15%",
-    "de la Asamblea Legislativa elegida en 2025 tiene menos de 35 años"
+    "8 de 163",
+    "legisladores titulares elegidos en 2025 tienen entre 18 y 28 años (4,9%); con menos de 35 años, 14,7%"
    ],
    [
     "7 de 336",
@@ -399,7 +399,8 @@
     "Convocar y sostener sus instancias de juventud (Ley N° 342, Art. 22)."
    ]
   ],
-  "f": "padrón electoral 2025; Misión de Observación Electoral de la Unión Europea (2025); Órgano Electoral Plurinacional, revista Tejedoras N° 3; KAS y Fundación ARU (2026), jóvenes de 18 a 29 años de La Paz, El Alto, Cochabamba y Santa Cruz"
+  "f": "padrón electoral 2025; Órgano Electoral Plurinacional, candidaturas 2014, 2019 y 2025 y resultados 2025 (datos recopilados por M. Foronda, github.com/mauforonda/elecciones2025); Misión de Observación Electoral de la Unión Europea (2025); Órgano Electoral Plurinacional, revista Tejedoras N° 3; KAS y Fundación ARU (2026), jóvenes de 18 a 29 años de La Paz, El Alto, Cochabamba y Santa Cruz",
+  "participacion": true
  },
  {
   "t": "Servicios básicos y brecha digital en el área rural",
