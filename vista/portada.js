@@ -30,7 +30,7 @@ const MIN_JOVENES_RANKING = 2000;
 
 const $ = selector => document.querySelector(selector);
 const fmt = (v, d = 1) => v == null ? "—" : v.toLocaleString("es-BO", { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = v => `${fmt(v)}%`;
+const pct = (v, ind) => v == null ? "—" : `${fmt(v)}${ind?.u ?? "%"}`;
 const frase = (ind, v) => ind.frase.replace("{n}", Math.round(v));
 const esc = texto => String(texto).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -62,7 +62,7 @@ function claseCambio(ind) {
 $("#claves")?.replaceChildren(...CLAVES.map(slug => porSlug.get(slug)).filter(Boolean).map(ind => {
   const div = document.createElement("div");
   div.className = "clave";
-  div.innerHTML = `<div class="num ${ind.polaridad < 0 ? "peor" : ""}">${pct(ind.bolivia)}</div>
+  div.innerHTML = `<div class="num ${ind.polaridad < 0 ? "peor" : ""}">${pct(ind.bolivia, ind)}</div>
     <div class="txt">${esc(frase(ind, ind.bolivia))}</div>
     <div class="ten ${claseCambio(ind)}">${esc(textoCambio(ind) || `${ind.fuente}`)}</div>`;
   return div;
@@ -106,10 +106,13 @@ function actualizarMapa() {
   $("#n-mun").disabled = !ind.mun;
   $("#n-mun").setAttribute("aria-pressed", String(estado.nivel === "municipio"));
   $("#n-dep").setAttribute("aria-pressed", String(estado.nivel === "departamento"));
-  $("#nota-nivel").textContent = ind.mun
+  $("#nota-nivel").textContent = (ind.mun
     ? `${ind.fuente}.`
-    : `${ind.fuente}. Las encuestas solo permiten comparar departamentos.`;
+    : `${ind.fuente}. Las encuestas solo permiten comparar departamentos.`)
+    + (ind.registro ? " Registro de atenciones en salud: el municipio es el del establecimiento; no mide cuántos adolescentes viven la situación." : "")
+    + (ind.u && ind.u !== "%" ? " Valores por cada 10.000 adolescentes de 15 a 19 años." : "");
   const valores = valoresActuales(ind, estado.nivel);
+  const corto = v => ind.u && ind.u !== "%" ? fmt(v) : pct(v, ind);
   const rango = mapa?.pintar({ valores, referencia: ind.bolivia, polaridad: ind.polaridad, nivel: estado.nivel });
   const numeros = Object.values(valores).filter(v => v != null);
   const minimo = rango?.minimo ?? Math.min(...numeros), maximo = rango?.maximo ?? Math.max(...numeros);
@@ -117,12 +120,12 @@ function actualizarMapa() {
     ? (ind.polaridad < 0 ? "linear-gradient(90deg,#2a9d8f,#e9e4d8,#d1495b)" : "linear-gradient(90deg,#d1495b,#e9e4d8,#2a9d8f)")
     : "linear-gradient(90deg,#cfe3f5,#1d5fa8)";
   $("#leyenda").innerHTML = `<div class="barra-color" style="background:${degradado}"></div>
-    <div class="extremos"><span>${pct(minimo)}</span><span>Bolivia ${pct(ind.bolivia)}</span><span>${pct(maximo)}</span></div>`;
+    <div class="extremos"><span>${corto(minimo)}</span><span>Bolivia ${corto(ind.bolivia)}</span><span>${corto(maximo)}</span></div>`;
   const titulo = ind.polaridad ? "Situación más difícil" : "Valores más altos";
   $("#rank-t").textContent = `${titulo}${estado.nivel === "municipio" ? " (municipios con 2.000 jóvenes o más)" : ""}`;
   $("#rank").replaceChildren(...peores(ind, estado.nivel).map(([codigo, v]) => {
     const li = document.createElement("li");
-    li.innerHTML = `${esc(nombreTerritorio(codigo, estado.nivel))} <span class="v">${pct(v)}</span>`;
+    li.innerHTML = `${esc(nombreTerritorio(codigo, estado.nivel))} <span class="v">${pct(v, ind)}</span>`;
     li.addEventListener("click", () => elegir(codigo));
     return li;
   }));
@@ -134,7 +137,7 @@ function filaOtro(slug, codigo, nivel) {
   if (!ind) return "";
   const v = nivel === "municipio" ? ind.mun?.[codigo] : (ind.dep[codigo]?.ok ? ind.dep[codigo].v : null);
   if (v == null) return "";
-  return `<div class="otro"><b>${pct(v)}</b>${esc(ind.nombre)} <span class="v">(Bolivia ${pct(ind.bolivia)})</span></div>`;
+  return `<div class="otro"><b>${pct(v, ind)}</b>${esc(ind.nombre)} <span class="v">(Bolivia ${pct(ind.bolivia, ind)})</span></div>`;
 }
 
 function mostrarFicha(codigo) {
@@ -150,10 +153,10 @@ function mostrarFicha(codigo) {
   if (v != null) {
     const dif = v - ind.bolivia;
     comparacion = Math.abs(dif) < 0.5 ? "Casi igual que el promedio de Bolivia" :
-      `${fmt(Math.abs(dif))} puntos ${dif > 0 ? "más" : "menos"} que el promedio de Bolivia (${pct(ind.bolivia)})`;
+      `${fmt(Math.abs(dif))} ${ind.u && ind.u !== "%" ? "por 10.000" : "puntos"} ${dif > 0 ? "más" : "menos"} que el promedio de Bolivia (${pct(ind.bolivia, ind)})`;
     if (nivel === "municipio") {
       const dep = ind.dep[MUN[codigo]?.[1]];
-      if (dep?.ok) comparacion += ` y ${v > dep.v ? "más alto" : v < dep.v ? "más bajo" : "igual"} que ${DEP[MUN[codigo][1]]} (${pct(dep.v)})`;
+      if (dep?.ok) comparacion += ` y ${v > dep.v ? "más alto" : v < dep.v ? "más bajo" : "igual"} que ${DEP[MUN[codigo][1]]} (${pct(dep.v, ind)})`;
     }
     comparacion += ".";
   }
@@ -161,7 +164,7 @@ function mostrarFicha(codigo) {
     .filter(s => s !== ind.slug).map(s => filaOtro(s, codigo, nivel)).join("");
   ficha.innerHTML = `<h3>${esc(nombre ?? codigo)}</h3><p class="sub">${esc(sub)}</p>
     ${v == null ? `<p class="frase">Sin dato suficiente para este indicador.</p>` : `
-      <div class="grande">${pct(v)}</div>
+      <div class="grande">${pct(v, ind)}</div>
       <p class="frase">${esc(`En ${nombre}: ${frase(ind, v).charAt(0).toLowerCase()}${frase(ind, v).slice(1)}`)}</p>
       <p class="compara">${esc(comparacion)}</p>`}
     ${otros ? `<p class="eyebrow" style="margin-top:18px">Otros datos de ${esc(nombre)}</p><div class="otros">${otros}</div>` : ""}
@@ -187,7 +190,7 @@ try {
       const ind = porSlug.get(estado.slug);
       const v = valoresActuales(ind, estado.nivel)[codigo];
       const rect = $("#lienzo").getBoundingClientRect();
-      tip.textContent = `${nombreTerritorio(codigo, estado.nivel)}: ${v == null ? "sin dato" : pct(v)}`;
+      tip.textContent = `${nombreTerritorio(codigo, estado.nivel)}: ${v == null ? "sin dato" : pct(v, ind)}`;
       tip.style.left = `${Math.min(evento.clientX - rect.left + 12, rect.width - 180)}px`;
       tip.style.top = `${evento.clientY - rect.top + 12}px`;
       tip.hidden = false;
@@ -266,10 +269,10 @@ function tarjeta(ind) {
   const [peor] = peores(ind, "departamento", 1);
   const etiquetaPeor = ind.polaridad ? "Situación más difícil" : "Valor más alto";
   art.innerHTML = `
-    <div class="fila"><span class="num">${pct(ind.bolivia)}</span><span class="nombre">${esc(ind.nombre)}</span></div>
+    <div class="fila"><span class="num">${pct(ind.bolivia, ind)}</span><span class="nombre">${esc(ind.nombre)}</span></div>
     <p class="frase">${esc(frase(ind, ind.bolivia))}</p>
     <ul>
-      ${peor ? `<li><b>${etiquetaPeor}:</b> ${esc(DEP[peor[0]])} (${pct(peor[1])})</li>` : ""}
+      ${peor ? `<li><b>${etiquetaPeor}:</b> ${esc(DEP[peor[0]])} (${pct(peor[1], ind)})</li>` : ""}
       ${textoBrecha(ind)}
       ${ind.cambio ? `<li class="${claseCambio(ind)}"><b>Tendencia:</b> ${esc(textoCambio(ind))}</li>` : ""}
     </ul>

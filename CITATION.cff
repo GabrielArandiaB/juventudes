@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Si usas estos datos, cítalos así. Indica la versión y la fecha de consulta."
 title: "Observatorio Plurinacional de la Juventud: indicadores de personas de 16 a 28 años"
 type: dataset
-version: "2026.12.0"
+version: "2026.12.1"
 date-released: "2026-12-17"
 authors:
   - family-names: Foronda
@@ -23,6 +23,12 @@ references:
     title: "Encuesta de Demografía y Salud 2023"
     authors:
       - name: "Instituto Nacional de Estadística (INE)"
+  - type: data
+    title: "Sistema Nacional de Información en Salud (SNIS), 2015-2025"
+    authors:
+      - name: "Ministerio de Salud y Deportes de Bolivia"
+      - family-names: Foronda
+        given-names: Mauricio
   - type: data
     title: "Encuesta de Hogares 2025"
     authors:

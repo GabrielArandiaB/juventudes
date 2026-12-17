@@ -43,7 +43,7 @@ const mezclar = (fondo, tinta, proporcion) => {
     Math.round(valor + (rgbTinta[indice] - valor) * proporcion));
   return `rgb(${rgb.join(", ")})`;
 };
-const agrupar = (rows, campoCodigo, normalizar, numerador, denominador, observaciones, estadistico, filtroCampo, filtroValor, modo) => {
+const agrupar = (rows, campoCodigo, normalizar, numerador, denominador, observaciones, estadistico, filtroCampo, filtroValor, modo, escala = 100) => {
   const totales = new Map();
   rows.forEach((row) => {
     const filtro = filtroValor ?? estadistico;
@@ -63,7 +63,7 @@ const agrupar = (rows, campoCodigo, normalizar, numerador, denominador, observac
     [...totales].map(([codigo, total]) => [
       codigo,
       total.denominador
-        ? modo === "media" ? total.numerador / total.denominador : (100 * total.numerador) / total.denominador
+        ? modo === "media" ? total.numerador / total.denominador : (escala * total.numerador) / total.denominador
         : 0,
     ]),
   );
@@ -86,6 +86,7 @@ export function render({
   clase,
   modo = "porcentaje",
   formatear: formatearExterno,
+  escala = 100,
 }) {
   cargarEstilo();
   const valores = agrupar(
@@ -99,6 +100,7 @@ export function render({
     filtroCampo,
     filtroValor,
     modo,
+    escala,
   );
   const extremos = [...valores.values()];
   const minimo = extremos.length ? Math.min(...extremos) : 0;
@@ -128,7 +130,7 @@ export function render({
   const tinta = estilos.getPropertyValue("--ink").trim();
   const acento = estilos.getPropertyValue("--accent").trim();
   const rango = [mezclar(fondo, acento, 0.12), mezclar(fondo, acento, 0.65)];
-  const formatearValor = formatearExterno ?? (modo === "media" ? formatearMedia : formatear);
+  const formatearValor = formatearExterno ?? (modo === "media" ? formatearMedia : escala !== 100 ? (v => v.toLocaleString("es-BO", { maximumFractionDigits: 1 })) : formatear);
   cabecera.querySelector(".minimo").textContent = formatearValor(minimo);
   cabecera.querySelector(".maximo").textContent = formatearValor(maximo);
   cabecera.querySelector(".barra").style.background =

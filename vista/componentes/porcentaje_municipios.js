@@ -13,7 +13,7 @@ const nombres = await fetch(`${document.querySelector('meta[name="repositorio"]'
     return new Map(filas.map(fila => { const valores = fila.split(","); return [normalizar(valores[codigo]), valores[nombre]]; }));
   });
 export const layout = { minWidth: 360, minHeight: 310 };
-export async function render({ rows, numerador, denominador, version = "" }) {
+export async function render({ rows, numerador, denominador, escala = 100, version = "" }) {
   const { render: crearMapa } = await import(`./comun/porcentaje_territorios.js${version ? `?v=${version}` : ""}`);
-  return crearMapa({ rows, numerador, denominador, geojson, nombres, campoCodigo: "codigo_municipio", normalizar, etiqueta: "por municipio", clase: "porcentaje_municipios" });
+  return crearMapa({ rows, numerador, denominador, escala, geojson, nombres, campoCodigo: "codigo_municipio", normalizar, etiqueta: (escala === 100 ? "" : `por cada ${escala.toLocaleString("es-BO")} · `) + "por municipio", clase: "porcentaje_municipios" });
 }

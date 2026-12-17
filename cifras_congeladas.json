@@ -1,5 +1,5 @@
 {
- "version": "2026.12.0",
+ "version": "2026.12.1",
  "huellas": {
   "i001_poblacion_joven": "b73d6987e30e0ca690a5c5b101c6efe38dc023d82fb757b09ea56d88afe591f3",
   "i002_peso_juventud": "21798302ff6820149b78ac5523e0b250f96fa2444a543febd68c58c2a7e58660",
@@ -152,6 +152,12 @@
   "i149_busqueda_ayuda_agresion": "839ed4194883a0ac1acd3977f5dc817f548c1a3de98ace978ce12428af4f04e0",
   "i150_denuncia_violencia": "137390522f753c37abf7e9cddf4dfc27cc22e7efce5736ec1d4602be1777c4b4",
   "i151_razones_no_denunciar_violencia": "a27a9fac970708e3cc71f3af7ed0833fef765a15bc3ddafbe399a286a5a3389c",
-  "i152_conocimiento_leyes_proteccion": "1f862634ae5180690715d2cad7972d5e15c04501b8045fa1ea9a6c80941b2da2"
+  "i152_conocimiento_leyes_proteccion": "1f862634ae5180690715d2cad7972d5e15c04501b8045fa1ea9a6c80941b2da2",
+  "i153_embarazo_adolescente_control_prenatal": "2fef86d525b7681cbe0c4ee760ec42bdd2638a496ca10c241d0846f2061ae4e0",
+  "i154_partos_adolescentes": "99b4b3a293b259802e8b1528f6dab7a2cb53a5a4a80169a754adf873e30109c0",
+  "i155_depresion_adolescentes": "6f38c2da62bfa0a1051f8133be7d80532e38769828380a535b0eeb47c5089406",
+  "i156_ansiedad_adolescentes": "69d68c42db19949d9b28518b16ee87c6b20d8ae4b757e936e1adcc17184f1ef6",
+  "i157_lesiones_autoinfligidas_adolescentes": "821ff76c314c4496bb78777244ea4c87e6417140933e9b9e001029c698eba886",
+  "i158_consumo_sustancias_adolescentes": "8bd4d4d084db4a9f09e3d8326639e26c9133f3b6f80d6ae796c92aca08a0019d"
  }
 }

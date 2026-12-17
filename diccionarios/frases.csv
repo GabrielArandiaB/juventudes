@@ -103,8 +103,14 @@ i141_denuncia_delitos,"De cada 100 jóvenes víctimas de un delito, {n} lo denun
 i143_violencia_psicologica_pareja,"De cada 100 jóvenes con pareja, {n} sufrieron violencia psicológica o control de su pareja."
 i144_violencia_fisica_pareja,"De cada 100 jóvenes con pareja, {n} sufrieron violencia física de su pareja."
 i145_violencia_sexual_pareja,"De cada 100 jóvenes con pareja, {n} sufrieron violencia sexual de su pareja."
-i146_violencia_fuera_pareja,"{n} de cada 100 jóvenes sufrieron agresiones de alguien que no es su pareja."
+i146_violencia_fuera_pareja,{n} de cada 100 jóvenes sufrieron agresiones de alguien que no es su pareja.
 i148_violencia_sexual_antes_18,{n} de cada 100 jóvenes fueron forzados a tener relaciones sexuales antes de los 18 años.
 i149_busqueda_ayuda_agresion,"De cada 100 jóvenes agredidos por su pareja, {n} buscaron ayuda."
 i150_denuncia_violencia,"De cada 100 jóvenes agredidos por su pareja, {n} lo denunciaron."
 i152_conocimiento_leyes_proteccion,{n} de cada 100 jóvenes conocen alguna ley de protección contra la violencia.
+i153_embarazo_adolescente_control_prenatal,{n} de cada 100 mujeres que iniciaron control prenatal tenían menos de 20 años.
+i154_partos_adolescentes,{n} de cada 100 partos atendidos fueron de madres menores de 20 años.
+i155_depresion_adolescentes,{n} de cada 10.000 adolescentes de 15 a 19 años fueron atendidos por primera vez por depresión en el año.
+i156_ansiedad_adolescentes,{n} de cada 10.000 adolescentes de 15 a 19 años fueron atendidos por primera vez por ansiedad en el año.
+i157_lesiones_autoinfligidas_adolescentes,{n} de cada 10.000 adolescentes de 15 a 19 años fueron atendidos por lesiones autoinfligidas en el año.
+i158_consumo_sustancias_adolescentes,{n} de cada 10.000 adolescentes de 15 a 19 años fueron atendidos por primera vez por consumo de sustancias en el año.

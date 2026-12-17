@@ -1,0 +1,29 @@
+{
+  "codigo": "I154",
+  "nombre": "Partos de madres adolescentes",
+  "objetivo": "Medir qué parte de los nacimientos atendidos son de madres menores de 20 años, por municipio.",
+  "definicion_conceptual": "Porcentaje de los partos registrados en el año cuya madre tenía menos de 20 años.",
+  "poblacion_objetivo": "Partos atendidos en establecimientos de salud o en domicilio y registrados en el SNIS, 2024 y 2025.",
+  "descripcion_operativa": "Se suman los partos vaginales y por cesárea de madres menores de 20 años y se dividen entre todos los partos con edad registrada. Es un registro administrativo: cuenta atenciones en establecimientos de salud, no cuántas personas viven la situación. Depende de la cobertura de los servicios y de la calidad del registro de cada establecimiento.",
+  "unidad_medida": "Porcentaje",
+  "fuente": "Sistema Nacional de Información en Salud (SNIS), Ministerio de Salud y Deportes. Datos ordenados por M. Foronda (github.com/mauforonda/snis).",
+  "desagregaciones": [
+    "código de municipio",
+    "año"
+  ],
+  "temas": [
+    "sexualidad_reproduccion_familia"
+  ],
+  "espacios_politica": [
+    "autonomia_sexual_reproductiva",
+    "cuidados_maternidad_proyectos_vida"
+  ],
+  "campos": {
+    "gestion": "Año calendario.",
+    "codigo_municipio": "Código de cinco dígitos del municipio.",
+    "numerador": "Partos de madres menores de 20 años.",
+    "denominador": "Partos con edad de la madre registrada.",
+    "valor": "Partos de madres menores de 20 años por cada cien partos."
+  },
+  "metodo": "SNIS, formulario 301a (partos). El SNIS registra la edad de la madre solo desde 2024. El municipio es el del establecimiento que atendió el parto, que puede no ser el de residencia."
+}

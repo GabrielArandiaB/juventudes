@@ -253,14 +253,15 @@ function calidadMarkup(slug) {
   return section.childElementCount ? section : null;
 }
 
-function graficoSerie(puntos) {
+function graficoSerie(puntos, u = "%") {
   const ancho = 520, alto = 180, margen = { izq: 40, der: 16, arr: 14, aba: 26 };
   const validos = puntos.filter(p => p.valor != null && p.nivel !== "insuficiente");
   if (validos.length < 2) return null;
   const bajos = validos.map(p => p.valor - 1.96 * (p.cv ?? 0) * p.valor);
   const altos = validos.map(p => p.valor + 1.96 * (p.cv ?? 0) * p.valor);
-  let min = Math.max(0, Math.min(...bajos)), max = Math.min(100, Math.max(...altos));
-  if (max - min < 4) { min = Math.max(0, min - 2); max = Math.min(100, max + 2); }
+  const tope = u === "%" ? 100 : Infinity;
+  let min = Math.max(0, Math.min(...bajos)), max = Math.min(tope, Math.max(...altos));
+  if (max - min < 4) { min = Math.max(0, min - 2); max = Math.min(tope, max + 2); }
   const anios = validos.map(p => p.anio);
   const x = anio => margen.izq + (anio - anios[0]) / Math.max(1, anios.at(-1) - anios[0]) * (ancho - margen.izq - margen.der);
   const y = valor => margen.arr + (1 - (valor - min) / (max - min)) * (alto - margen.arr - margen.aba);
@@ -272,10 +273,10 @@ function graficoSerie(puntos) {
     <polygon points="${banda}" fill="var(--accent)" opacity="0.12"></polygon>
     <polyline points="${linea}" fill="none" stroke="var(--accent)" stroke-width="2"></polyline>
     ${validos.map(p => `<circle cx="${x(p.anio)}" cy="${y(p.valor)}" r="3.5" fill="${p.nivel === "no_confiable" ? "var(--background)" : "var(--accent)"}" stroke="var(--accent)"></circle>
-      <text x="${x(p.anio)}" y="${y(p.valor) - 8}" text-anchor="middle" font-size="11" fill="var(--ink)">${fmt(p.valor)}%</text>
+      <text x="${x(p.anio)}" y="${y(p.valor) - 8}" text-anchor="middle" font-size="11" fill="var(--ink)">${fmt(p.valor)}${u === "%" ? "%" : ""}</text>
       <text x="${x(p.anio)}" y="${alto - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${p.anio}</text>`).join("")}
-    <text x="4" y="${y(max) + 4}" font-size="10" fill="var(--muted)">${fmt(max)}%</text>
-    <text x="4" y="${y(min) + 4}" font-size="10" fill="var(--muted)">${fmt(min)}%</text>
+    <text x="4" y="${y(max) + 4}" font-size="10" fill="var(--muted)">${fmt(max)}${u === "%" ? "%" : ""}</text>
+    <text x="4" y="${y(min) + 4}" font-size="10" fill="var(--muted)">${fmt(min)}${u === "%" ? "%" : ""}</text>
   </svg>`;
   const div = document.createElement("div");
   div.className = "grafico-serie";
@@ -294,18 +295,20 @@ function serieMarkup(slug) {
   const usables = anios.filter(a => serie[a].bolivia && serie[a].bolivia.nivel !== "insuficiente");
   if (usables.length < 2) return null;
   const primero = serie[usables[0]].bolivia, ultimo = serie[usables.at(-1)].bolivia;
+  const registro = primero.cv == null;
+  const u = (calidad.indicadores[slug]?.escala ?? 100) === 100 ? "%" : " por 10.000";
   const diferencia = ultimo.valor - primero.valor;
-  const se = Math.sqrt((primero.cv * primero.valor) ** 2 + (ultimo.cv * ultimo.valor) ** 2);
-  const significativo = se && Math.abs(diferencia) > 1.96 * se;
+  const se = Math.sqrt(((primero.cv ?? 0) * primero.valor) ** 2 + ((ultimo.cv ?? 0) * ultimo.valor) ** 2);
+  const significativo = registro || (se && Math.abs(diferencia) > 1.96 * se);
   const nota = document.createElement("p");
   nota.className = "nota";
   const fmt = v => v.toLocaleString("es-BO", { maximumFractionDigits: 1 });
-  nota.textContent = `En Bolivia pasó de ${fmt(primero.valor)}% en ${usables[0]} a ${fmt(ultimo.valor)}% en ${usables.at(-1)} `
-    + `(${diferencia > 0 ? "+" : ""}${fmt(diferencia)} puntos). `
-    + (significativo ? "" : "La diferencia es pequeña y puede deberse al margen de error.");
+  nota.textContent = `En Bolivia pasó de ${fmt(primero.valor)}${u} en ${usables[0]} a ${fmt(ultimo.valor)}${u} en ${usables.at(-1)} `
+    + `(${diferencia > 0 ? "+" : ""}${fmt(diferencia)} ${u === "%" ? "puntos" : "por 10.000"}). `
+    + (registro ? "Es un registro administrativo: no tiene margen de error de muestra, pero depende de la cobertura y del registro de los servicios." : significativo ? "" : "La diferencia es pequeña y puede deberse al margen de error.");
   nota.title = "La banda sombreada es el rango probable al 95%. Faltan años cuando la pregunta no era comparable o la muestra era insuficiente; un punto vacío indica un valor poco confiable.";
   section.append(titulo, nota);
-  const grafico = graficoSerie(anios.map(anio => ({ anio, ...serie[anio].bolivia })));
+  const grafico = graficoSerie(anios.map(anio => ({ anio, ...serie[anio].bolivia })), u);
   if (grafico) section.append(grafico);
   const tabla = document.createElement("table");
   tabla.className = "tabla-calidad";
@@ -321,7 +324,7 @@ function serieMarkup(slug) {
     tr.append(th);
     datos.forEach(dato => {
       const td = document.createElement("td");
-      td.textContent = dato?.valor == null ? "—" : `${fmt(dato.valor)}%`;
+      td.textContent = dato?.valor == null ? "—" : `${fmt(dato.valor)}${u === "%" ? "%" : ""}`;
       if (dato && ["no_confiable", "insuficiente"].includes(dato.nivel)) {
         td.className = "gris";
         td.title = "Valor poco confiable";

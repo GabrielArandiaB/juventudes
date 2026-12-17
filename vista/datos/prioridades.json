@@ -196,7 +196,11 @@
    "i110_malestar_emocional_frecuente",
    "i111_malestar_interfiere_vida",
    "i112_tristeza_llanto_frecuente",
-   "i114_pensamientos_dano_muerte"
+   "i114_pensamientos_dano_muerte",
+   "i155_depresion_adolescentes",
+   "i156_ansiedad_adolescentes",
+   "i157_lesiones_autoinfligidas_adolescentes",
+   "i158_consumo_sustancias_adolescentes"
   ],
   "ipj": [],
   "ley": [
@@ -223,7 +227,7 @@
     "Centros de salud de primer nivel."
    ]
   ],
-  "f": "EDSA 2023"
+  "f": "EDSA 2023; registros de salud del SNIS 2025 para las atenciones de adolescentes"
  },
  {
   "t": "Salud sexual y reproductiva y embarazo adolescente",
@@ -251,7 +255,9 @@
    "i119_inicio_sexual_antes_18",
    "i124_conocimiento_anticonceptivos_modernos",
    "i128_embarazo_adolescencia",
-   "i134_atencion_calificada_parto"
+   "i134_atencion_calificada_parto",
+   "i153_embarazo_adolescente_control_prenatal",
+   "i154_partos_adolescentes"
   ],
   "ipj": [
    "vih"

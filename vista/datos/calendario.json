@@ -31,6 +31,13 @@
       "proxima": "Sin fecha anunciada"
     },
     {
+      "fuente": "Registros del SNIS (Ministerio de Salud y Deportes), vía mauforonda/snis",
+      "ultimo_dato": "2025 (año completo)",
+      "nivel": "Municipio del establecimiento",
+      "frecuencia": "Mensual o semanal; el Observatorio usa años completos",
+      "proxima": "Datos de 2026: primer trimestre de 2027, cuando el año esté completo en el SNIS"
+    },
+    {
       "fuente": "Índice de Progreso de la Juventud (Save the Children e IISEC-UCB)",
       "ultimo_dato": "2024",
       "nivel": "Departamento",

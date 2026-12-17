@@ -106,6 +106,14 @@ class Indicador:
     sexo: dict[str, tuple[float, bool]] = field(default_factory=dict)
     area: dict[str, tuple[float, bool]] = field(default_factory=dict)
     serie: list[tuple[int, float, float | None, bool]] = field(default_factory=list)
+    u: str = "%"
+
+    def v(self, x: float, d: int = 1) -> str:
+        return f"{fmt(x, d)}%" if self.u == "%" else f"{fmt(x, d)}"
+
+    @property
+    def medida(self) -> str:
+        return "Porcentaje" if self.u == "%" else "Atenciones por cada 10.000 adolescentes de 15 a 19 años"
 
 
 class Datos:
@@ -128,7 +136,7 @@ class Datos:
         ind = Indicador(
             slug=slug, nombre=r["nombre"], polaridad=int(r["polaridad"] or 0), fuente=r["fuente"], anio=int(r["anio"]),
             encuesta=bool(r["encuesta"]), bolivia=r["bolivia"],
-            dep={c: (d["v"], d["ok"]) for c, d in r["dep"].items()}, mun=r.get("mun"),
+            dep={c: (d["v"], d["ok"]) for c, d in r["dep"].items()}, mun=r.get("mun"), u=r.get("u", "%").strip() or "%",
         )
         cal = self.calidad.get(slug, {})
         grupos = (cal.get("encuesta") or {}).get("grupos", {}).get("_", {})
@@ -151,10 +159,11 @@ class Datos:
         if not {"numerador", "denominador"} <= set(tabla.columns):
             return
         tabla = tabla[tabla["gestion"] == tabla["gestion"].max()]
+        factor = 100 if ind.u == "%" else 10_000
         for dim in ("sexo", "area"):
             if dim in tabla:
                 g = tabla.groupby(dim)[["numerador", "denominador"]].sum()
-                getattr(ind, dim).update({k: (100 * f.numerador / f.denominador, True) for k, f in g.iterrows() if f.denominador > 0})
+                getattr(ind, dim).update({k: (factor * f.numerador / f.denominador, True) for k, f in g.iterrows() if f.denominador > 0})
 
 
 # ---------------------------------------------------------------- piezas comunes
@@ -183,7 +192,8 @@ def encabezado(fig, ind: Indicador, subtitulo: str, titulo: bool) -> None:
 def pie(fig, ind: Indicador, titulo: bool, extra: str = "") -> None:
     if not titulo:
         return
-    texto = f"Fuente: Observatorio Plurinacional de la Juventud, con datos del INE ({ind.fuente}).{(' ' + extra) if extra else ''}"
+    origen = "del Ministerio de Salud y Deportes" if ind.fuente.startswith("SNIS") else "del INE"
+    texto = f"Fuente: Observatorio Plurinacional de la Juventud, con datos {origen} ({ind.fuente}).{(' ' + extra) if extra else ''}"
     fig.text(0.01, -0.02, envolver(texto, 120), ha="left", va="top", fontsize=7.5, color=SUAVE, style="italic")
     for k, c in enumerate(TRICOLOR):
         fig.add_artist(plt.Line2D([0.01 + k * 0.06, 0.07 + k * 0.06], [-0.005, -0.005], color=c, lw=3,
@@ -209,21 +219,21 @@ def grafico_departamentos(d: Datos, ind: Indicador, ruta: Path, titulo: bool = T
     maximo = max(max(v for _, v, _ in filas), ind.bolivia)
     for k, (nombre, v, ok) in enumerate(filas):
         ax.barh(k, v, color=color_de(ind, v, ok), height=0.68, hatch=None if ok else "////", edgecolor="white" if ok else "#8d929c", lw=0)
-        ax.text(v + maximo * 0.012, k, f"{fmt(v)}%" + ("" if ok else " *"), va="center", fontsize=8.5,
+        ax.text(v + maximo * 0.012, k, ind.v(v) + ("" if ok else " *"), va="center", fontsize=8.5,
                 color=TEXTO, fontweight="bold" if ok else "normal")
     ax.axvline(ind.bolivia, color=TEXTO, lw=1, ls=(0, (4, 3)))
-    ax.text(ind.bolivia, len(filas) - 0.35, f" Bolivia {fmt(ind.bolivia)}%", fontsize=8.5, color=TEXTO, va="bottom")
+    ax.text(ind.bolivia, len(filas) - 0.35, f" Bolivia {ind.v(ind.bolivia)}", fontsize=8.5, color=TEXTO, va="bottom")
     ax.set_yticks(range(len(filas)), [f[0] for f in filas], fontsize=9)
     ax.set_xlim(0, maximo * 1.16)
     ax.set_ylim(-0.6, len(filas) + 0.2)
     ax.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
-    ax.xaxis.set_major_formatter(lambda x, _: f"{fmt(x, 0)}%")
+    ax.xaxis.set_major_formatter(lambda x, _: ind.v(x, 0))
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     leyenda = ("Verde: mejor que Bolivia; rojo: peor; azul: casi igual (menos de medio punto)."
                if ind.polaridad else "Indicador descriptivo.")
     nota = " * Cifra de encuesta poco precisa: usar con cautela o no usar." if any(not ok for *_, ok in filas) else ""
-    encabezado(fig, ind, f"Porcentaje por departamento, {ind.anio}. {leyenda}", titulo)
+    encabezado(fig, ind, f"{ind.medida} por departamento, {ind.anio}. {leyenda}", titulo)
     pie(fig, ind, titulo, nota.strip())
     fig.savefig(ruta)
     plt.close(fig)
@@ -246,25 +256,25 @@ def grafico_brechas(d: Datos, ind: Indicador, ruta: Path, titulo: bool = True) -
     for gi, (g, items) in enumerate(grupos):
         for n, v, ok, c in items:
             ax.barh(pos, v, color=c if ok else GRIS, height=0.62)
-            ax.text(v + maximo * 0.012, pos, f"{fmt(v)}%" + ("" if ok else " *"), va="center", fontsize=8.5,
+            ax.text(v + maximo * 0.012, pos, ind.v(v) + ("" if ok else " *"), va="center", fontsize=8.5,
                     color=TEXTO, fontweight="bold")
             y.append((pos, n))
             pos += 1
         pos += 0.6
     ax.axvline(ind.bolivia, color=TEXTO, lw=1, ls=(0, (4, 3)))
-    ax.text(ind.bolivia, -0.75, f" Bolivia {fmt(ind.bolivia)}%", fontsize=8.5, color=TEXTO, va="center")
+    ax.text(ind.bolivia, -0.75, f" Bolivia {ind.v(ind.bolivia)}", fontsize=8.5, color=TEXTO, va="center")
     ax.set_yticks([p for p, _ in y], [n for _, n in y], fontsize=9)
     ax.invert_yaxis()
     ax.set_xlim(0, maximo * 1.18)
     ax.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
-    ax.xaxis.set_major_formatter(lambda x, _: f"{fmt(x, 0)}%")
+    ax.xaxis.set_major_formatter(lambda x, _: ind.v(x, 0))
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     textos = []
     for g, items in grupos:
         a, b = items[0], items[1]
         if a[2] and b[2]:
-            textos.append(f"{a[0].lower()} {fmt(abs(a[1] - b[1]))} puntos {'más' if a[1] > b[1] else 'menos'} que {b[0].lower()}")
+            textos.append(f"{a[0].lower()} {fmt(abs(a[1] - b[1]))} {'puntos' if ind.u == '%' else 'por 10.000'} {'más' if a[1] > b[1] else 'menos'} que {b[0].lower()}")
     encabezado(fig, ind, f"Brechas por sexo y área, {ind.anio}" + (f": {'; '.join(textos)}." if textos else "."), titulo)
     pie(fig, ind, titulo, "* Cifra de encuesta poco precisa." if any(not f[3] for f in filas) else "")
     fig.savefig(ruta)
@@ -284,19 +294,20 @@ def grafico_serie(d: Datos, ind: Indicador, ruta: Path, titulo: bool = True) -> 
         ax.fill_between(anios, vals - err, vals + err, color=TINTA, alpha=0.12, lw=0, label="Rango probable (95%)")
     ax.plot(anios, vals, color=TINTA, lw=2.2, marker="o", ms=6, zorder=3, label="Bolivia")
     for a, v, _, ok in ind.serie:
-        ax.text(a, v + (vals.max() - vals.min() + 1) * 0.06, f"{fmt(v)}%", ha="center", fontsize=8.5, color=TEXTO,
+        ax.text(a, v + (vals.max() - vals.min() + 1) * 0.06, ind.v(v), ha="center", fontsize=8.5, color=TEXTO,
                 fontweight="bold" if ok else "normal")
     ax.set_xticks(anios, [str(a) for a in anios])
     bajo, alto = vals.min(), vals.max()
     margen = max((alto - bajo) * 0.6, 3)
-    ax.set_ylim(max(0, bajo - margen), min(100, alto + margen))
+    ax.set_ylim(max(0, bajo - margen), min(100, alto + margen) if ind.u == "%" else alto + margen)
     ax.yaxis.set_major_locator(MaxNLocator(nbins=5, steps=[1, 2, 5, 10]))
-    ax.yaxis.set_major_formatter(lambda x, _: f"{fmt(x, 0)}%")
+    ax.yaxis.set_major_formatter(lambda x, _: ind.v(x, 0))
     ax.grid(axis="y", color=FONDO_PISTA, lw=0.8)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     cambio = vals[-1] - vals[0]
-    encabezado(fig, ind, f"Bolivia, {anios[0]}–{anios[-1]}: {'subió' if cambio > 0 else 'bajó'} {fmt(abs(cambio))} puntos.", titulo)
-    pie(fig, ind, titulo, "El rango probable muestra el margen de error de la encuesta.")
+    encabezado(fig, ind, f"{ind.medida}. Bolivia, {anios[0]}–{anios[-1]}: {'subió' if cambio > 0 else 'bajó'} {fmt(abs(cambio))} {'puntos' if ind.u == '%' else 'por 10.000'}.", titulo)
+    pie(fig, ind, titulo, "El rango probable muestra el margen de error de la encuesta." if not np.isnan(cvs).all()
+        else "Registro administrativo: cuenta atenciones en establecimientos de salud.")
     fig.savefig(ruta)
     plt.close(fig)
     return ruta
@@ -357,15 +368,16 @@ def grafico_mapa(d: Datos, ind: Indicador, ruta: Path, titulo: bool = True) -> P
                          fraction=0.035, pad=0.02, shrink=0.7)
     marcas = [norma.vmin, ind.bolivia, norma.vmax] if ind.polaridad else list(np.linspace(norma.vmin, norma.vmax, 4))
     barra.set_ticks(marcas)
-    barra.ax.xaxis.set_major_formatter(lambda x, _: f"{fmt(x, 1 if abs(x - ind.bolivia) < 1e-6 else 0)}%")
+    barra.ax.xaxis.set_major_formatter(lambda x, _: ind.v(x, 1 if abs(x - ind.bolivia) < 1e-6 else 0))
     barra.ax.tick_params(labelsize=8)
     barra.outline.set_visible(False)
     if ind.polaridad:
         barra.ax.axvline(ind.bolivia, color=TEXTO, lw=1.2)
     leyenda = ("En verde, municipios mejor que Bolivia; en rojo, peor. " if ind.polaridad else "") + \
-              f"Bolivia: {fmt(ind.bolivia)}%. En gris, sin dato suficiente."
-    encabezado(fig, ind, f"Porcentaje por municipio, Censo 2024. {leyenda}", titulo)
-    pie(fig, ind, titulo, "Municipios con al menos 50 personas en el denominador.")
+              f"Bolivia: {ind.v(ind.bolivia)}. En gris, sin dato suficiente."
+    encabezado(fig, ind, f"{ind.medida} por municipio, {'Censo 2024' if not ind.fuente.startswith('SNIS') else ind.fuente}. {leyenda}", titulo)
+    pie(fig, ind, titulo, "Municipios con al menos 50 casos o personas en el denominador."
+        + (" El municipio es el del establecimiento que atendió." if ind.fuente.startswith("SNIS") else ""))
     fig.savefig(ruta)
     plt.close(fig)
     return ruta

@@ -1,0 +1,31 @@
+{
+  "codigo": "I157",
+  "nombre": "Atenciones por lesiones autoinfligidas en adolescentes",
+  "objetivo": "Conocer cuántos adolescentes de 15 a 19 años llegan a los servicios de salud por lesiones autoinfligidas, en cada municipio.",
+  "definicion_conceptual": "Adolescentes de 15 a 19 años atendidos por primera vez por lesiones autoinfligidas en el año, por cada 10.000 adolescentes de esa edad.",
+  "poblacion_objetivo": "Personas de 15 a 19 años, 2024 y 2025 (antes se registraban junto con la violencia colectiva).",
+  "descripcion_operativa": "Se suman los casos nuevos de 15 a 19 años registrados en el año y se dividen entre la población de 15 a 19 años del Censo 2024 del mismo municipio y sexo. La población de 15 años se aproxima con la de 16. Todos los años usan la población de 2024. Es un registro administrativo: cuenta atenciones en establecimientos de salud, no cuántas personas viven la situación. Depende de la cobertura de los servicios y de la calidad del registro de cada establecimiento. Una tasa más alta puede indicar más casos o mejor acceso y registro: no se debe leer como prevalencia.",
+  "unidad_medida": "Tasa por 10.000 adolescentes",
+  "escala": 10000,
+  "fuente": "Sistema Nacional de Información en Salud (SNIS), Ministerio de Salud y Deportes. Datos ordenados por M. Foronda (github.com/mauforonda/snis).",
+  "desagregaciones": [
+    "código de municipio",
+    "sexo",
+    "año"
+  ],
+  "temas": [
+    "salud_nutricion_bienestar"
+  ],
+  "espacios_politica": [
+    "salud_mental_consumos"
+  ],
+  "campos": {
+    "gestion": "Año calendario.",
+    "codigo_municipio": "Código de cinco dígitos del municipio.",
+    "sexo": "Sexo registrado.",
+    "numerador": "Casos nuevos de 15 a 19 años registrados en el año.",
+    "denominador": "Población de 15 a 19 años (Censo 2024; 15 años aproximado con 16).",
+    "valor": "Casos nuevos por cada 10.000 adolescentes de 15 a 19 años."
+  },
+  "metodo": "SNIS, vigilancia epidemiológica. Banda de edad 15-19 del formulario; no hay datos para las edades de 20 a 28 por separado (la banda siguiente es 20-39). 2024 y 2025 (antes se registraban junto con la violencia colectiva). El municipio es el del establecimiento de salud que atendió, que puede no ser el de residencia."
+}

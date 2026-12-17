@@ -158,14 +158,15 @@
         fuente.textContent = `${i.fuente.split(".")[0]}${i.avisos.includes("techo") || i.avisos.includes("piso") ? " · varía poco entre territorios" : ""}`;
         nombre.append(fuente);
         tr.append(nombre);
-        tr.append(celda(`${fmt(i.bolivia)}%`, "num"));
+        const u = i.escala && i.escala !== 100 ? " por 10.000" : "%";
+        tr.append(celda(`${fmt(i.bolivia)}${u}`, "num"));
         const confiable = usable(dato);
-        tr.append(celda(dato?.valor != null ? `${fmt(dato.valor)}%${confiable ? "" : " *"}` : "—", `num ${confiable ? "" : "gris"}`));
+        tr.append(celda(dato?.valor != null ? `${fmt(dato.valor)}${u}${confiable ? "" : " *"}` : "—", `num ${confiable ? "" : "gris"}`));
         let clase = "num gris";
         if (desventaja != null && Math.abs(diferencia) >= 1) clase = `num ${desventaja > 0 ? "peor" : "mejor"}`;
         tr.append(celda(diferencia != null && confiable ? signo(diferencia) : "—", clase));
         const peor = peorDepartamento(i);
-        tr.append(celda(peor ? `${DEPARTAMENTOS[peor[0]]} (${fmt(peor[1].valor)}%)` : "—"));
+        tr.append(celda(peor ? `${DEPARTAMENTOS[peor[0]]} (${fmt(peor[1].valor)}${u})` : "—"));
         const c = dato?.cambio;
         let textoCambio = "—", claseCambio = "num gris";
         if (c) {
@@ -192,7 +193,8 @@
         const ol = document.createElement("ol");
         items.forEach(({ i, dato, diferencia }) => {
           const li = document.createElement("li");
-          li.textContent = `${i.nombre}: ${fmt(dato.valor)}% frente a ${fmt(i.bolivia)}% (${signo(diferencia)})`;
+          const u2 = i.escala && i.escala !== 100 ? " por 10.000" : "%";
+          li.textContent = `${i.nombre}: ${fmt(dato.valor)}${u2} frente a ${fmt(i.bolivia)}${u2} (${signo(diferencia)})`;
           ol.append(li);
         });
         if (!items.length) ol.innerHTML = "<li>Sin diferencias de al menos 1 punto.</li>";

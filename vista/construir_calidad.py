@@ -188,14 +188,35 @@ def cambio(serie: dict, clave=None) -> dict | None:
     }
 
 
-def valor_nacional_censo(datos: pd.DataFrame) -> float | None:
+def escala(ficha: dict) -> int:
+    """100 para porcentajes; 10.000 para tasas por 10.000 (registros administrativos)."""
+    return int(ficha.get("escala", 100))
+
+
+def valor_nacional_censo(datos: pd.DataFrame, factor: int = 100) -> float | None:
     if {"numerador", "denominador"} <= set(datos.columns) and len(datos.columns) <= 9:
         den = datos["denominador"].sum()
-        return round(100 * datos["numerador"].sum() / den, 2) if den else None
+        return round(factor * datos["numerador"].sum() / den, 2) if den else None
     return None
 
 
-def perfil_departamental(datos: pd.DataFrame) -> pd.Series | None:
+def serie_registro(todos: pd.DataFrame, factor: int) -> dict:
+    """Serie anual de Bolivia y cada departamento para registros administrativos (sin margen de error)."""
+    serie = {}
+    for gestion, datos in todos.groupby("gestion"):
+        dep = datos["codigo_municipio"].astype(int) // 10000
+        g = datos.assign(_d=dep).groupby("_d")[["numerador", "denominador"]].sum()
+        den = datos["denominador"].sum()
+        serie[str(int(gestion))] = {
+            "bolivia": {"valor": round(factor * datos["numerador"].sum() / den, 2) if den else None,
+                        "n": int(datos["numerador"].sum()), "nivel": None},
+            "departamento": {str(int(c)): {"valor": round(factor * f.numerador / f.denominador, 2), "n": int(f.numerador), "nivel": None}
+                             for c, f in g.iterrows() if f.denominador > 0},
+        }
+    return {"_": serie}
+
+
+def perfil_departamental(datos: pd.DataFrame, factor: int = 100) -> pd.Series | None:
     if not {"numerador", "denominador"} <= set(datos.columns):
         return None
     if [c for c in datos.columns if c not in CATEGORICAS_EXCLUIDAS]:
@@ -207,7 +228,7 @@ def perfil_departamental(datos: pd.DataFrame) -> pd.Series | None:
     else:
         return None
     g = datos.assign(_d=clave).groupby("_d")[["numerador", "denominador"]].sum()
-    return 100 * g["numerador"] / g["denominador"]
+    return factor * g["numerador"] / g["denominador"]
 
 
 def tabla_simple(datos: pd.DataFrame) -> bool:
@@ -236,10 +257,11 @@ def construir_panorama(calidad: dict, nombres: dict) -> dict:
         else:
             datos["_d"] = datos["codigo_municipio"].astype(int) // 10000
         encuesta = calidad[slug].get("encuesta", {}).get("grupos", {}).get("_")
+        factor = escala(ficha)
 
         def valor(sub: pd.DataFrame) -> float | None:
             den = sub["denominador"].sum()
-            return round(100 * sub["numerador"].sum() / den, 2) if den else None
+            return round(factor * sub["numerador"].sum() / den, 2) if den else None
 
         departamentos = {}
         for codigo, g in datos.groupby("_d"):
@@ -251,6 +273,8 @@ def construir_panorama(calidad: dict, nombres: dict) -> dict:
             departamentos[str(codigo)] = dato
         brechas = {}
         for dim, (a, b) in {"area": ("rural", "urbana"), "sexo": ("mujer", "hombre")}.items():
+            if dim not in datos:
+                continue
             va, vb = valor(datos[datos[dim] == a]), valor(datos[datos[dim] == b])
             if va is not None and vb is not None:
                 nivel_a = encuesta[dim].get(a, {}).get("nivel") if encuesta else "confiable"
@@ -267,6 +291,8 @@ def construir_panorama(calidad: dict, nombres: dict) -> dict:
             "fuente": ficha["fuente"],
             "gestion": int(datos["gestion"].max()),
             "encuesta": bool(encuesta),
+            "escala": factor,
+            "registro": "SNIS" in ficha["fuente"],
             "bolivia": valor(datos),
             "personas": None if encuesta else int(datos["numerador"].sum()),
             "departamentos": departamentos,
@@ -290,6 +316,8 @@ def main() -> None:
         nombres[slug] = ficha["nombre"]
         temas[slug] = set(ficha.get("temas", []))
         entrada: dict = {"gestiones": sorted(int(g) for g in todos["gestion"].unique())}
+        if escala(ficha) != 100:
+            entrada["escala"] = escala(ficha)
         es_encuesta = {"observaciones", "numerador", "denominador", "cv"} <= set(datos.columns)
         if es_encuesta:
             extras = [c for c in datos.columns if c not in CATEGORICAS_EXCLUIDAS]
@@ -325,12 +353,15 @@ def main() -> None:
                 "sin_cv": int(datos["cv"].isna().sum()),
             }
         else:
-            nacional = valor_nacional_censo(datos)
+            nacional = valor_nacional_censo(datos, escala(ficha))
+            if todos["gestion"].nunique() > 1 and tabla_simple(todos) and "codigo_municipio" in todos:
+                entrada["serie"] = serie_registro(todos, escala(ficha))
         avisos = []
-        perfil = perfil_departamental(datos)
+        perfil = perfil_departamental(datos, escala(ficha))
         rango = None if perfil is None else float(perfil.max() - perfil.min())
         if (
             nacional is not None
+            and escala(ficha) == 100
             and rango is not None
             and ((nacional >= 95 and rango < 5) or (nacional <= 5 and rango < 2))
         ):

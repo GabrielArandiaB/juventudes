@@ -8,12 +8,13 @@ Su objetivo es facilitar el análisis de la situación de las juventudes y aport
 
 ## Alcance actual
 
-Los indicadores utilizan cuatro fuentes:
+Los indicadores utilizan cinco fuentes:
 
 - Censo de Población y Vivienda 2024.
 - Encuesta de Demografía y Salud 2023.
 - Encuesta de Hogares 2021 a 2025.
 - Encuesta Continua de Empleo del cuarto trimestre de 2021 a 2025.
+- Registros del Sistema Nacional de Información en Salud (SNIS) de 2015 a 2025, ordenados por Mauricio Foronda en [mauforonda/snis](https://github.com/mauforonda/snis) y leídos con `snis.py`. Son registros administrativos de atenciones, no encuestas.
 
 Los indicadores de la Encuesta de Hogares y de la Encuesta Continua de Empleo tienen series de 2021 a 2025 cuando la pregunta es comparable entre años. `docs/series.md` explica la armonización, la validación y los años que faltan. `docs/fuentes_y_bases.md` explica cómo combinar las fuentes. `CHANGELOG.md` registra cada versión y `CITATION.cff` dice cómo citar los datos.
 
@@ -33,6 +34,7 @@ cpv.py              Lectura y armonización del censo
 edsa.py             Lectura y armonización de la EDSA
 eh.py               Lectura y armonización de la EH
 ece.py              Lectura y armonización de la ECE
+snis.py             Lectura de los registros del SNIS (salud)
 encuestas.py        Operaciones comunes para encuestas
 vista/              Sitio del observatorio: inicio, datos y mapa, por departamento,
                     evidencia, todos los indicadores y metodología

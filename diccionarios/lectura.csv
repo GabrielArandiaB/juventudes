@@ -115,3 +115,9 @@ i148_violencia_sexual_antes_18,-1,Violencia sexual antes de los 18 años,%
 i149_busqueda_ayuda_agresion,1,Buscó ayuda tras una agresión,%
 i150_denuncia_violencia,1,Denunció la violencia sufrida,%
 i152_conocimiento_leyes_proteccion,1,Conoce las leyes de protección contra la violencia,%
+i153_embarazo_adolescente_control_prenatal,-1,Embarazadas que inician control prenatal y son adolescentes,%
+i154_partos_adolescentes,-1,Partos de madres adolescentes,%
+i155_depresion_adolescentes,0,"Atenciones por depresión (15 a 19 años, por 10.000)",por 10.000
+i156_ansiedad_adolescentes,0,"Atenciones por ansiedad (15 a 19 años, por 10.000)",por 10.000
+i157_lesiones_autoinfligidas_adolescentes,0,"Atenciones por lesiones autoinfligidas (15 a 19 años, por 10.000)",por 10.000
+i158_consumo_sustancias_adolescentes,0,"Atenciones por consumo de sustancias (15 a 19 años, por 10.000)",por 10.000

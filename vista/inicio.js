@@ -16,7 +16,7 @@ const publicados = (evidencia?.evidencia ?? []).filter(e => e.estado === "public
 
 document.getElementById("stats").innerHTML = [
   ["2,6 M", "jóvenes de 16 a 28 años"],
-  ["152", "indicadores"],
+  ["158", "indicadores"],
   [String(publicados.length), "estudios revisados"],
 ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
 

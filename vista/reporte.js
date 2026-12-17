@@ -3,7 +3,7 @@
 // departamentos, el Índice de Progreso de la Juventud (datos/ipj.json).
 const $ = s => document.querySelector(s);
 const fmt = (v, d = 1) => v == null ? "—" : v.toLocaleString("es-BO", { minimumFractionDigits: d, maximumFractionDigits: d });
-const pct = v => v == null ? "—" : `${fmt(v)}%`;
+const pct = (v, ind) => v == null ? "—" : `${fmt(v)}${ind?.u ?? "%"}`;
 const miles = v => Math.round(v).toLocaleString("es-BO");
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const sinTilde = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -101,7 +101,7 @@ function generar(nv, c) {
     }).filter(Boolean);
   const mejores = comparables.filter(f => f.z > 0.25).sort((a, b) => b.z - a.z).slice(0, 6);
   const peores = comparables.filter(f => f.z < -0.25).sort((a, b) => a.z - b.z).slice(0, 6);
-  const itemRes = f => `<li><span>${esc(f.ind.nombre)} <small>· ${esc(f.ind.fuente)}</small></span><span><b>${pct(f.v)}</b> <small>Bolivia ${pct(f.ind.bolivia)}</small></span></li>`;
+  const itemRes = f => `<li><span>${esc(f.ind.nombre)} <small>· ${esc(f.ind.fuente)}</small></span><span><b>${pct(f.v, f.ind)}</b> <small>Bolivia ${pct(f.ind.bolivia, f.ind)}</small></span></li>`;
   $("#r-resumen").innerHTML = `
     <div class="tarjeta2"><h2 class="peor-t">Dónde necesita más atención</h2>${peores.length ? `<ul class="lista-res">${peores.map(itemRes).join("")}</ul>` : `<p class="nota">No hay indicadores claramente peores que el promedio de Bolivia.</p>`}</div>
     <div class="tarjeta2"><h2 class="mejor-t">Dónde está mejor que Bolivia</h2>${mejores.length ? `<ul class="lista-res">${mejores.map(itemRes).join("")}</ul>` : `<p class="nota">No hay indicadores claramente mejores que el promedio de Bolivia.</p>`}</div>`;
@@ -112,7 +112,7 @@ function generar(nv, c) {
     .filter(ind => !(esMun && ind.encuesta))
     .map(ind => ({ ind, v: valorTerritorio(ind, nv, c) }))
     .filter(x => x.v != null).slice(0, 5);
-  $("#r-claves").innerHTML = `<div class="claves">${claves.map(x => `<div><b>${pct(x.v)}</b><span>${esc(x.ind.nombre)} · Bolivia ${pct(x.ind.bolivia)}</span></div>`).join("")}</div>`;
+  $("#r-claves").innerHTML = `<div class="claves">${claves.map(x => `<div><b>${pct(x.v, x.ind)}</b><span>${esc(x.ind.nombre)} · Bolivia ${pct(x.ind.bolivia, x.ind)}</span></div>`).join("")}</div>`;
 
   // Índice de Progreso de la Juventud (solo departamentos)
   if (!esMun && ipj) {
@@ -145,11 +145,11 @@ function generar(nv, c) {
     let h = `<h2>${titulo}</h2>${nota ? `<p class="nota" style="margin:0 0 8px">${nota}</p>` : ""}<div class="caja"><table class="tabla2"><thead><tr><th>Indicador</th><th class="n">${esc(nombre)}</th>${conDep ? `<th class="n">${esc(DEP[depC])}</th>` : ""}<th class="n">Bolivia</th><th class="n">Frente a Bolivia</th></tr></thead><tbody>`;
     for (const [t, fs] of porTema(filas)) {
       h += `<tr class="tema"><td colspan="${cols}">${esc(nombreTema[t] ?? t)}</td></tr>`;
-      h += fs.map(f => `<tr><td>${esc(f.ind.nombre)}<small>${esc(f.ind.fuente)}</small></td><td class="n">${pct(f.v)}</td>${conDep ? `<td class="n">${pct(f.dep)}</td>` : ""}<td class="n">${pct(f.ind.bolivia)}</td>${celdaDif(f.ind, f.v)}</tr>`).join("");
+      h += fs.map(f => `<tr><td>${esc(f.ind.nombre)}<small>${esc(f.ind.fuente)}</small></td><td class="n">${pct(f.v, f.ind)}</td>${conDep ? `<td class="n">${pct(f.dep, f.ind)}</td>` : ""}<td class="n">${pct(f.ind.bolivia, f.ind)}</td>${celdaDif(f.ind, f.v)}</tr>`).join("");
     }
     return h + "</tbody></table></div>";
   };
-  $("#r-censo").innerHTML = tabla(filasCenso, esMun, esMun ? "Indicadores del municipio (Censo 2024)" : "Indicadores del Censo 2024", esMun ? "Diferencia con Bolivia en puntos porcentuales." : "");
+  $("#r-censo").innerHTML = tabla(filasCenso, esMun, esMun ? "Indicadores del municipio" : "Indicadores del Censo 2024 y de los registros de salud", esMun ? "Censo 2024 y registros de salud (SNIS). En «Frente a Bolivia», diferencia en puntos porcentuales o, en las tasas, en atenciones por 10.000." : "Los registros de salud (SNIS) cuentan atenciones en establecimientos, no casos totales.");
   $("#r-encuestas").innerHTML = tabla(filasEnc, false, esMun ? `Indicadores de encuesta: valor del departamento de ${DEP[depC]}` : "Indicadores de encuesta",
     esMun ? "Las encuestas del INE no permiten estimar valores por municipio. Estas cifras son del departamento y sirven como referencia." : "Encuesta de Hogares, Encuesta Continua de Empleo y EDSA. Solo se muestran las cifras con precisión suficiente.");
 

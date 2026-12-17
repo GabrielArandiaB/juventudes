@@ -1,0 +1,29 @@
+{
+  "codigo": "I153",
+  "nombre": "Embarazadas adolescentes que inician control prenatal",
+  "objetivo": "Seguir cada año y en cada municipio qué parte de los embarazos que llegan a los servicios de salud son de adolescentes.",
+  "definicion_conceptual": "Porcentaje de las mujeres que hicieron su primera consulta prenatal en el año que tenían menos de 20 años.",
+  "poblacion_objetivo": "Mujeres embarazadas que iniciaron control prenatal en establecimientos de salud, 2015 a 2025.",
+  "descripcion_operativa": "Se suman las primeras consultas prenatales (antes y después del quinto mes, o en cualquier trimestre desde 2024) de mujeres menores de 20 años y se dividen entre todas las primeras consultas del año. Es un registro administrativo: cuenta atenciones en establecimientos de salud, no cuántas personas viven la situación. Depende de la cobertura de los servicios y de la calidad del registro de cada establecimiento.",
+  "unidad_medida": "Porcentaje",
+  "fuente": "Sistema Nacional de Información en Salud (SNIS), Ministerio de Salud y Deportes. Datos ordenados por M. Foronda (github.com/mauforonda/snis).",
+  "desagregaciones": [
+    "código de municipio",
+    "año"
+  ],
+  "temas": [
+    "sexualidad_reproduccion_familia"
+  ],
+  "espacios_politica": [
+    "autonomia_sexual_reproductiva",
+    "cuidados_maternidad_proyectos_vida"
+  ],
+  "campos": {
+    "gestion": "Año calendario.",
+    "codigo_municipio": "Código de cinco dígitos del municipio.",
+    "numerador": "Primeras consultas prenatales de mujeres menores de 20 años.",
+    "denominador": "Primeras consultas prenatales de mujeres de todas las edades.",
+    "valor": "Embarazadas menores de 20 años por cada cien que iniciaron control prenatal."
+  },
+  "metodo": "SNIS, formulario 301a (consulta prenatal). Bandas de edad <15 y 15-19 (2015-2023) y <10, 10-14 y 15-19 (2024-2025). No incluye embarazos que no llegan a control prenatal. Los municipios usan los códigos de 2024 (Humanata y el TIOC Territorio Indígena Multiétnico se ajustan). El municipio es el del establecimiento de salud que atendió, que puede no ser el de residencia."
+}

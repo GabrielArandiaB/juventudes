@@ -2,6 +2,21 @@
 
 Las versiones usan el formato `AAAA.MM.n`. Cada versión congela los resultados publicados: si una cifra cambia, cambia la versión y se explica aquí.
 
+## 2026.12.1 (17 de diciembre de 2026)
+
+Ninguna cifra de los 152 indicadores anteriores cambia. Se agregan 6 indicadores de una fuente nueva.
+
+### Agregado
+
+- **Nueva fuente: registros del Sistema Nacional de Información en Salud (SNIS)** del Ministerio de Salud y Deportes, ordenados por Mauricio Foronda en [mauforonda/snis](https://github.com/mauforonda/snis). `snis.py` los lee desde una copia local o los descarga de ese repositorio. Son registros administrativos: cuentan atenciones en establecimientos de salud, no prevalencias, y el municipio es el del establecimiento.
+- **Embarazo adolescente, por municipio:**
+  - `i153_embarazo_adolescente_control_prenatal`: embarazadas menores de 20 años entre las que inician control prenatal, 2015 a 2025. Bajó de 21,3% a 12,7%.
+  - `i154_partos_adolescentes`: partos de madres menores de 20 años, 2024 y 2025 (12,6% en 2025).
+- **Salud mental de adolescentes de 15 a 19 años, tasas por 10.000, por municipio y sexo:**
+  - `i155_depresion_adolescentes` e `i156_ansiedad_adolescentes`: casos nuevos atendidos, 2020 a 2025. Los años 2015 a 2018 del SNIS tienen saltos inverosímiles en esta edad y no se usan.
+  - `i157_lesiones_autoinfligidas_adolescentes` e `i158_consumo_sustancias_adolescentes`: 2024 y 2025.
+- El sitio, los reportes, los gráficos y el catálogo aceptan tasas por 10.000 (`"escala": 10000` en la ficha) y series anuales de registros administrativos.
+
 ## 2026.12.0 (17 de diciembre de 2026)
 
 Ninguna cifra de los indicadores cambia respecto de 2026.11.0.

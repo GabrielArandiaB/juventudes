@@ -62,7 +62,8 @@ const plantilla = () => `
 
 export const layout = { minWidth: 300, minHeight: 100 };
 
-export function render({ rows, dimension, numerador, denominador, formatear = porcentaje, regla }) {
+export function render({ rows, dimension, numerador, denominador, formatear, regla, escala = 100 }) {
+  formatear = formatear ?? (escala === 100 ? porcentaje : v => v.toLocaleString("es-BO", { maximumFractionDigits: 1 }));
   cargarEstilo();
   const tarjeta = html(plantilla());
   tarjeta.querySelector(".etiqueta").textContent = `por ${String(dimension)
@@ -89,7 +90,7 @@ export function render({ rows, dimension, numerador, denominador, formatear = po
   const datos = [...datosPorCategoria].map(([categoria, total]) => ({
     categoria,
     etiqueta: categoria.replaceAll("_", " "),
-    valor: total.denominador ? (100 * total.numerador) / total.denominador : 0,
+    valor: total.denominador ? (escala * total.numerador) / total.denominador : 0,
   }));
 
   const dibujar = (ancho) => {

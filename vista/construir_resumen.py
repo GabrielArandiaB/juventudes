@@ -57,13 +57,14 @@ def main() -> None:
             if dato["valor"] is not None
         }
         municipal = None
+        factor = item.get("escala", 100)
         if not item["encuesta"]:
             datos = pd.read_csv(INDICADORES / slug / "resultados.csv")
             if "codigo_municipio" in datos:
                 datos = datos[datos["gestion"] == datos["gestion"].max()]
                 g = datos.groupby("codigo_municipio")[["numerador", "denominador"]].sum()
                 g = g[g["denominador"] >= MIN_DENOMINADOR_MUNICIPAL]
-                municipal = {str(int(c)): round(100 * f.numerador / f.denominador, 1) for c, f in g.iterrows()}
+                municipal = {str(int(c)): round(factor * f.numerador / f.denominador, 1) for c, f in g.iterrows()}
         serie = None
         bloque = calidad.get(slug, {}).get("serie", {}).get("_")
         if bloque:
@@ -78,7 +79,9 @@ def main() -> None:
             "frase": frases[slug],
             "temas": item["temas"],
             "polaridad": item["polaridad"],
-            "fuente": fuente_corta(item["fuente"]),
+            "u": "%" if factor == 100 else " por 10.000",
+            "registro": item.get("registro", False),
+            "fuente": f"SNIS {item['gestion']}" if item.get("registro") else fuente_corta(item["fuente"]),
             "anio": item["gestion"],
             "encuesta": item["encuesta"],
             "bolivia": item["bolivia"],

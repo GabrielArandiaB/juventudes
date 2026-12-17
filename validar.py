@@ -13,7 +13,7 @@ Controles:
 3. Los porcentajes están entre 0 y 100, el numerador no supera al denominador
    y el valor es igual a numerador / denominador × 100.
 4. Los recuentos, la población estimada y los coeficientes de variación no son
-   negativos.
+   negativos, y las tasas por 10.000 son numerador / denominador × 10.000.
 5. La población joven del Censo 2024 suma 2.627.109 personas en 343 municipios
    y 9 departamentos.
 6. Ninguna tabla de resultados cambió sin subir la versión en CHANGELOG.md
@@ -47,7 +47,7 @@ CONGELADAS = BASE / "cifras_congeladas.json"
 INFORME = DATOS_SITIO / "validacion.json"
 
 POBLACION_CENSO = 2_627_109
-GESTIONES = set(range(2016, 2027))
+GESTIONES = set(range(2001, 2027))
 EDADES = set(range(15, 30))
 CAMPOS_FICHA = ["codigo", "nombre", "definicion_conceptual", "poblacion_objetivo", "unidad_medida", "fuente", "campos"]
 NO_NEGATIVOS = ["numerador", "denominador", "observaciones", "poblacion_estimada", "hogares_estimados",
@@ -160,6 +160,17 @@ def revisar_indicador(carpeta: Path, r: Revision, municipios: set[int], areas: s
                               f"(diferencia máxima {dif.max():.3f} puntos)")
             if (ok & (den == 0)).any():
                 r.error(slug, "hay valores calculados con denominador cero")
+
+    # 3b. Tasas por 10.000 (registros administrativos): valor = numerador / denominador × escala
+    if ficha.get("escala") and ficha["escala"] != 100 and {"numerador", "denominador", "valor"} <= set(tabla.columns):
+        r.control("tasas coherentes")
+        num, den, v = (pd.to_numeric(tabla[c], errors="coerce") for c in ("numerador", "denominador", "valor"))
+        ok = den > 0
+        dif = (v[ok] - ficha["escala"] * num[ok] / den[ok]).abs()
+        if (dif > TOLERANCIA).any():
+            r.error(slug, f"{int((dif > TOLERANCIA).sum())} filas donde el valor no es numerador / denominador × {ficha['escala']}")
+        if (den <= 0).any():
+            r.error(slug, "hay tasas con población cero o negativa")
 
     # 4. Recuentos y coeficientes de variación no negativos
     r.control("recuentos y cv no negativos")
