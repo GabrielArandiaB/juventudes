@@ -36,7 +36,7 @@ def cabecera(actual: str) -> str:
         f'<nav class="obs-tabs" aria-label="Secciones del observatorio">{enlaces}</nav>'
         '</div><div class="obs-tri"></div></header>\n'
         '<p class="obs-actualizado" id="obs-actualizado"></p>'
-        '<script src="actualizacion.js?v=20261217" defer></script>\n'
+        '<script src="actualizacion.js?v=20261217b" defer></script>\n'
         "<!-- /cabecera -->"
     )
 

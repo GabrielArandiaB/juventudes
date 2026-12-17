@@ -358,10 +358,11 @@ function resumenMarkup(slug) {
   const fmt = x => x.toLocaleString("es-BO", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const peor = Object.entries(ind.dep).filter(([, d]) => d.ok)
     .sort((a, b) => (ind.polaridad === 1 ? 1 : -1) * (a[1].v - b[1].v))[0];
-  section.innerHTML = `<div class="cifra">${fmt(v)}%</div><p class="frase"></p><p class="nota"></p>`;
+  const u = ind.u && ind.u.trim() !== "%" ? ind.u : "%";
+  section.innerHTML = `<div class="cifra">${fmt(v)}${u}</div><p class="frase"></p><p class="nota"></p>`;
   section.querySelector(".frase").textContent = ind.frase.replace("{n}", Math.round(v));
   const partes = [`Bolivia, ${ind.fuente}.`];
-  if (peor) partes.push(`${ind.polaridad ? "Situación más difícil" : "Valor más alto"}: ${municipalityMaps.departments.get(peor[0]) ?? peor[0]} (${fmt(peor[1].v)}%).`);
+  if (peor) partes.push(`${ind.polaridad ? "Situación más difícil" : "Valor más alto"}: ${municipalityMaps.departments.get(peor[0]) ?? peor[0]} (${fmt(peor[1].v)}${u}).`);
   section.querySelector(".nota").textContent = partes.join(" ");
   return section;
 }
