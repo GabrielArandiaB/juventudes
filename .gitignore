@@ -4,3 +4,4 @@ __pycache__/
 vista/indice.json
 vista/datos/abiertos/
 vista/datos/version.json
+vista/datos/validacion.json

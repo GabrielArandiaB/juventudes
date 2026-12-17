@@ -33,6 +33,25 @@
 
     <h2>Versión</h2>
     <p>Versión de datos <strong>2026.12.0</strong>, publicada el 17 de diciembre de 2026. Cada versión congela las cifras: si una cambia, cambia la versión y se explica en el <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/CHANGELOG.md" id="enlace-cambios">registro de cambios</a>. Todos los datos se pueden descargar en <a href="descargas.html">Datos abiertos</a>, con licencia CC BY 4.0.</p>
+    <h2 id="calidad">Controles de calidad</h2>
+    <p id="calidad-texto">Antes de cada publicación, un programa revisa automáticamente todos los indicadores. Si un control falla, la publicación se detiene y el sitio sigue mostrando la versión anterior.</p>
+    <ul>
+      <li>Cada indicador tiene su ficha técnica completa y la ficha describe todas las columnas de sus resultados.</li>
+      <li>Los códigos de año, municipio, departamento, área, sexo y edad existen, y no hay filas repetidas.</li>
+      <li>Los porcentajes están entre 0 y 100, el numerador nunca supera al denominador y el valor es igual a numerador / denominador × 100.</li>
+      <li>Los recuentos, las poblaciones estimadas y los coeficientes de variación no son negativos.</li>
+      <li>La población joven del Censo 2024 suma 2.627.109 personas en 343 municipios y 9 departamentos.</li>
+      <li>Ninguna cifra cambia sin que cambie la versión: cada versión guarda una huella de cada tabla de resultados.</li>
+      <li>Los resúmenes del sitio, el Índice de Progreso de la Juventud y las prioridades son coherentes con los indicadores.</li>
+    </ul>
+    <p>Además, las series de tiempo solo se publican si el código reproduce exactamente la cifra vigente del último año (ver <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/docs/series.md">docs/series.md</a>). El programa de controles es <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/validar.py">validar.py</a>.</p>
+    <script>
+      fetch("datos/validacion.json").then(r => r.ok ? r.json() : null).then(v => {
+        if (!v) return;
+        const f = new Date(v.fecha + "T12:00:00").toLocaleDateString("es-BO", { day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("calidad-texto").insertAdjacentHTML("beforeend", ` <strong>Última revisión: ${f}, ${v.controles.toLocaleString("es-BO")} controles superados en ${v.indicadores} indicadores (versión ${v.version}).</strong>`);
+      });
+    </script>
     <h2 id="calendario">Calendario de actualización</h2>
     <p id="cal-nota"></p>
     <div class="caja">

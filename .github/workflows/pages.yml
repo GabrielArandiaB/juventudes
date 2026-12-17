@@ -9,6 +9,9 @@ on:
       - "vista/**"
       - "indicadores/**"
       - "diccionarios/**"
+      - "validar.py"
+      - "cifras_congeladas.json"
+      - "CHANGELOG.md"
 
 permissions:
   actions: read
@@ -39,6 +42,9 @@ jobs:
 
       - name: Instalar dependencias
         run: pip install "pandas>=2.2" numpy openpyxl
+
+      - name: Controles de calidad de los datos
+        run: python validar.py
 
       - name: Construir índice
         run: python vista/construir_indice.py

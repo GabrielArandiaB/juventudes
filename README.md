@@ -36,6 +36,8 @@ ece.py              Lectura y armonización de la ECE
 encuestas.py        Operaciones comunes para encuestas
 vista/              Sitio del observatorio: inicio, datos y mapa, por departamento,
                     evidencia, todos los indicadores y metodología
+validar.py          Controles de calidad que se ejecutan antes de cada publicación
+cifras_congeladas.json Huellas de los resultados de la versión vigente
 config.example.toml Plantilla de rutas a las fuentes
 ```
 
@@ -111,3 +113,9 @@ python -m indicadores.i001_poblacion_joven.calcular
 ```
 
 La ejecución valida la ficha y reemplaza `resultados.csv` con la tabla calculada.
+
+## Controles de calidad
+
+`python validar.py` revisa todos los indicadores y los datos del sitio. Se ejecuta antes de cada publicación: si un control falla, la publicación se detiene.
+
+Cuando una cifra cambia a propósito (datos nuevos o una corrección), hay que subir la versión en `CHANGELOG.md`, explicar el cambio y ejecutar `python validar.py --congelar` para guardar las huellas de la nueva versión. Sin ese paso, el control "cifras congeladas" detiene la publicación.
