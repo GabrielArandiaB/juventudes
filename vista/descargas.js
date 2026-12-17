@@ -19,9 +19,10 @@ function pintar() {
   const q = sinTilde($("#q").value.trim()), t = $("#tema").value;
   const filas = cat.indicadores.filter(i => (!t || i.tema === t) && (!q || sinTilde(`${i.codigo} ${i.nombre} ${i.definicion}`).includes(q)));
   $("#cuenta").textContent = `${filas.length} de ${cat.indicadores.length} indicadores.`;
-  $("#tabla").innerHTML = `<thead><tr><th>Código</th><th>Indicador</th><th>Fuente</th><th>Descargar</th></tr></thead><tbody>` +
+  $("#tabla").innerHTML = `<thead><tr><th>Código</th><th>Indicador</th><th>Fuente</th><th>Descargar</th><th>Gráficos (PNG)</th></tr></thead><tbody>` +
     filas.map(i => `<tr><td>${esc(i.codigo)}</td><td><a href="catalogo.html#${esc(i.slug)}">${esc(i.nombre)}</a><small>${esc(i.tema)}</small></td><td>${esc(i.fuente)}</td>
-      <td><a href="${esc(i.csv)}" download>CSV · ${esc(i.tamano)}</a><br><a href="${esc(i.ficha)}" download>Ficha (JSON)</a></td></tr>`).join("") + "</tbody>";
+      <td><a href="${esc(i.csv)}" download>CSV · ${esc(i.tamano)}</a><br><a href="${esc(i.ficha)}" download>Ficha (JSON)</a></td>
+      <td>${(i.graficos ?? []).map(g => `<a href="${esc(g.archivo)}" target="_blank" rel="noopener">${esc(g.tipo)}</a>`).join("<br>") || "—"}</td></tr>`).join("") + "</tbody>";
 }
 $("#q").addEventListener("input", pintar);
 $("#tema").addEventListener("change", pintar);

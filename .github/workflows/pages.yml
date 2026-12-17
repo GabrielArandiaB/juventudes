@@ -12,6 +12,7 @@ on:
       - "validar.py"
       - "cifras_congeladas.json"
       - "CHANGELOG.md"
+      - "herramientas/graficos.py"
 
 permissions:
   actions: read
@@ -40,8 +41,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalar la letra de los gráficos
+        run: sudo apt-get install -y -qq fonts-lato
+
       - name: Instalar dependencias
-        run: pip install "pandas>=2.2" numpy openpyxl
+        run: pip install "pandas>=2.2" numpy openpyxl matplotlib
 
       - name: Controles de calidad de los datos
         run: python validar.py

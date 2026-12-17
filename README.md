@@ -119,3 +119,16 @@ La ejecución valida la ficha y reemplaza `resultados.csv` con la tabla calculad
 `python validar.py` revisa todos los indicadores y los datos del sitio. Se ejecuta antes de cada publicación: si un control falla, la publicación se detiene.
 
 Cuando una cifra cambia a propósito (datos nuevos o una corrección), hay que subir la versión en `CHANGELOG.md`, explicar el cambio y ejecutar `python validar.py --congelar` para guardar las huellas de la nueva versión. Sin ese paso, el control "cifras congeladas" detiene la publicación.
+
+## Gráficos para informes
+
+`herramientas/graficos.py` hace gráficos estáticos de cualquier indicador para usar en documentos de Word o PDF, con las mismas cifras que muestra el sitio:
+
+```bash
+python herramientas/graficos.py i038 i078            # PNG en la carpeta graficos/
+python herramientas/graficos.py i038 --formato svg   # SVG, para editar o ampliar sin perder calidad
+python herramientas/graficos.py i038 --sin-titulo    # sin título ni fuente, para informes que los ponen aparte
+python herramientas/graficos.py i038 --tipos mapa    # solo uno de los tipos: departamentos, brechas, serie o mapa
+```
+
+Necesita pandas y matplotlib. Usa la letra Lato si está instalada. En cada publicación se generan todos los gráficos y se ofrecen en la página de Datos abiertos.

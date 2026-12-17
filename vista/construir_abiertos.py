@@ -29,6 +29,10 @@ from pathlib import Path
 
 import pandas as pd
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+import graficos  # noqa: E402
+
 BASE = Path(__file__).resolve().parent.parent
 VISTA = BASE / "vista"
 DATOS = VISTA / "datos"
@@ -216,18 +220,34 @@ def main() -> None:
         for archivo in sorted(DICCIONARIOS.iterdir()):
             z.write(archivo, f"diccionarios/{archivo.name}")
 
+    # Gráficos para informes (PNG), uno por tipo e indicador
+    graficos.estilo()
+    datos_graf = graficos.Datos()
+    nombres_tipo = {"departamentos": "por departamento", "brechas": "brechas", "serie": "evolución", "mapa": "mapa municipal"}
+    por_slug = {c["slug"]: c for c in catalogo}
+    carpeta_graf = SALIDA / "graficos"
+    n_graf = 0
+    with zipfile.ZipFile(SALIDA / "graficos_observatorio_juventud.zip", "w", zipfile.ZIP_STORED) as zg:
+        for slug in datos_graf.por_slug:
+            hechos = graficos.generar(datos_graf, slug, carpeta_graf)
+            por_slug[slug]["graficos"] = [{"tipo": nombres_tipo[t], "archivo": f"datos/abiertos/graficos/{r.name}"} for t, r in hechos.items()]
+            for r in hechos.values():
+                zg.write(r, r.name)
+            n_graf += len(hechos)
+
     paquetes = [
         {"id": "zip", "titulo": "Paquete completo", "detalle": "Todos los indicadores con sus fichas, las tablas resumen, el Índice de Progreso de la Juventud y los diccionarios de códigos.", "archivo": f"datos/abiertos/{zip_nombre}", "formato": "ZIP"},
         {"id": "xlsx", "titulo": "Resumen en Excel", "detalle": "Un libro con el catálogo, los valores por departamento y por municipio y el Índice de Progreso de la Juventud.", "archivo": "datos/abiertos/observatorio_juventud_resumen.xlsx", "formato": "Excel"},
         {"id": "dep", "titulo": "Resumen por departamento", "detalle": "Valor de Bolivia y de cada departamento en el último año, con la precisión de las cifras de encuesta.", "archivo": "datos/abiertos/resumen_departamental.csv", "formato": "CSV"},
         {"id": "mun", "titulo": "Resumen por municipio", "detalle": "Indicadores del Censo 2024 para los 343 municipios, con el número de jóvenes.", "archivo": "datos/abiertos/resumen_municipal.csv", "formato": "CSV"},
+        {"id": "graficos", "titulo": "Gráficos para informes", "detalle": f"{n_graf} gráficos en PNG listos para Word o PDF: departamentos, brechas, evolución y mapa municipal de cada indicador, con título y fuente.", "archivo": "datos/abiertos/graficos_observatorio_juventud.zip", "formato": "ZIP"},
         {"id": "ipj", "titulo": "Índice de Progreso de la Juventud", "detalle": "Puntaje 2020 y 2024, dimensiones y componentes de Bolivia y cada departamento.", "archivo": "datos/abiertos/indice_progreso_juventud.csv", "formato": "CSV"},
     ]
     for p in paquetes:
         p["tamano"] = tamano(VISTA / p["archivo"])
     (SALIDA / "catalogo.json").write_text(json.dumps({"version": version, "licencia": LICENCIA, "paquetes": paquetes,
                                                       "indicadores": catalogo}, ensure_ascii=False), encoding="utf-8")
-    print(f"versión {version['version']}; {len(catalogo)} indicadores; paquete de {tamano(SALIDA / zip_nombre)}")
+    print(f"versión {version['version']}; {len(catalogo)} indicadores; {n_graf} gráficos; paquete de {tamano(SALIDA / zip_nombre)}")
 
 
 if __name__ == "__main__":
