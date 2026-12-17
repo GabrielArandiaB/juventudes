@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="La juventud de Bolivia en cifras: mapa por municipio y departamento, e indicadores explicados en lenguaje simple.">
   <title>Datos y mapa · Observatorio Plurinacional de la Juventud</title>
-  <link rel="stylesheet" href="style.css?v=20261217b">
-  <link rel="stylesheet" href="portada.css?v=20261217b">
+  <link rel="stylesheet" href="style.css?v=20261217c">
+  <link rel="stylesheet" href="portada.css?v=20261217c">
   <script type="importmap">
     {"imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     }}
   </script>
-  <script src="portada.js?v=20261217b" type="module"></script>
-  <link rel="stylesheet" href="tema.css?v=20261217b">
+  <script src="portada.js?v=20261217c" type="module"></script>
+  <link rel="stylesheet" href="tema.css?v=20261217c">
 </head>
 <body class="portada">
 <!-- cabecera -->
 <header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html" aria-current="page">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
-<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217b" defer></script>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217c" defer></script>
 <!-- /cabecera -->
   <header class="hero corto">
     <p class="eyebrow">Datos y mapa · jóvenes de 16 a 28 años</p>
@@ -42,17 +42,23 @@
           <button id="b-menos" aria-label="Alejar">−</button>
           <button id="b-mas" aria-label="Acercar">+</button>
         </div>
-        <p class="sin-3d" id="sin-3d" hidden>Este equipo no puede mostrar el mapa en 3D. Usa la lista y el buscador de la derecha.</p>
+        <p class="sin-3d" id="sin-3d" hidden>Este equipo no puede mostrar el mapa en 3D. Usa la lista y el buscador del panel.</p>
       </div>
-      <aside class="panel">
-        <label class="eyebrow" for="ind-sel">Indicador</label>
-        <select id="ind-sel"></select>
-        <div class="niveles" role="group" aria-label="Nivel territorial">
-          <button id="n-mun" class="chip">Municipios</button>
-          <button id="n-dep" class="chip">Departamentos</button>
+      <aside class="panel" id="panel">
+        <div class="control" id="control">
+          <label class="eyebrow" for="ind-sel">Indicador</label>
+          <div class="selector-ind">
+            <button type="button" class="paso" id="ind-ant" aria-label="Indicador anterior">‹</button>
+            <select id="ind-sel"></select>
+            <button type="button" class="paso" id="ind-sig" aria-label="Indicador siguiente">›</button>
+          </div>
+          <div class="niveles" role="group" aria-label="Nivel territorial">
+            <button id="n-mun" class="chip">Municipios</button>
+            <button id="n-dep" class="chip">Departamentos</button>
+          </div>
+          <div class="leyenda" id="leyenda"></div>
         </div>
         <p class="nota-nivel" id="nota-nivel"></p>
-        <div class="leyenda" id="leyenda"></div>
         <p class="eyebrow" id="rank-t"></p>
         <ol class="rank" id="rank"></ol>
         <label class="eyebrow" for="busca">Busca tu municipio</label>

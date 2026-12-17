@@ -69,9 +69,18 @@ h1, h2, h3 { font-family: Poppins, "Century Gothic", sans-serif; letter-spacing:
 .obs-tri { height: 4px; background: linear-gradient(90deg, var(--red) 0 33.3%, var(--yel) 33.3% 66.6%, var(--grn) 66.6%); }
 
 @media (max-width: 900px) {
-  .obs-barra .obs-wrap { flex-wrap: wrap; }
+  /* Una sola fila: logo pequeño y pestañas que se deslizan, con un
+     desvanecido a la derecha que avisa que hay más. */
+  .obs-barra .obs-wrap { gap: 10px; padding: 6px 0 6px 12px; }
+  .obs-marca img { height: 28px; }
   .obs-marca span { display: none; }
-  .obs-tabs { width: 100%; margin-left: 0; }
+  .obs-tabs {
+    flex: 1; min-width: 0; margin-left: 0; padding-right: 28px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+  .obs-tabs a { padding: 8px 9px; font-size: 14px; }
+  .obs-actualizado { font-size: 11px; text-align: left; padding-top: 4px; }
 }
 
 /* Ajustes de las páginas de datos al fondo oscuro */

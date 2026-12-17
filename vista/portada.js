@@ -100,6 +100,73 @@ function peores(ind, nivel, cuantos = 5) {
   return valores.sort((a, b) => signo * (a[1] - b[1])).slice(0, cuantos);
 }
 
+// ---------- Leyenda: histograma con los colores del mapa ----------
+// Los mismos colores que componentes/mapa3d.js (colorPara), en hexadecimal.
+const COLORES = { rojo: "#d1495b", neutro: "#e9e4d8", verde: "#2a9d8f", azulClaro: "#cfe3f5", azul: "#1d5fa8" };
+const aRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mezclar = (a, b, t) => {
+  const [x, y] = [aRgb(a), aRgb(b)];
+  return `rgb(${x.map((c, i) => Math.round(c + (y[i] - c) * t)).join(",")})`;
+};
+function colorLeyenda(valor, referencia, polaridad, minimo, maximo) {
+  if (!polaridad) return mezclar(COLORES.azulClaro, COLORES.azul, maximo > minimo ? (valor - minimo) / (maximo - minimo) : 0.5);
+  const rango = Math.max(Math.abs(maximo - referencia), Math.abs(referencia - minimo), 1e-6);
+  const t = Math.max(-1, Math.min(1, (valor - referencia) / rango)) * polaridad;
+  return t >= 0 ? mezclar(COLORES.neutro, COLORES.verde, t) : mezclar(COLORES.neutro, COLORES.rojo, -t);
+}
+
+let ultimaLeyenda = null;
+function pintarLeyenda(ind, valores, minimo, maximo, corto) {
+  ultimaLeyenda = [ind, valores, minimo, maximo, corto];
+  const W = 272, H = 58, BASE = 46, IZQ = 4, DER = W - 4;
+  const lista = Object.entries(valores).filter(([, v]) => v != null);
+  const x = v => IZQ + Math.max(0, Math.min(1, maximo > minimo ? (v - minimo) / (maximo - minimo) : 0.5)) * (DER - IZQ);
+  const color = v => colorLeyenda(v, ind.bolivia, ind.polaridad, minimo, maximo);
+  const elegido = estado.seleccion != null ? valores[estado.seleccion] : null;
+  const nombres = estado.nivel === "municipio" ? "municipios" : "departamentos";
+  let marcas = "";
+  if (estado.nivel === "municipio") {
+    // Histograma: cada barra junta municipios con valores parecidos.
+    const N = 24, ancho = (maximo - minimo) / N || 1;
+    const cuentas = Array(N).fill(0);
+    lista.forEach(([, v]) => { cuentas[Math.min(N - 1, Math.floor((v - minimo) / ancho))] += 1; });
+    const tope = Math.max(...cuentas, 1);
+    const paso = (DER - IZQ) / N;
+    const binElegido = elegido != null ? Math.min(N - 1, Math.floor((elegido - minimo) / ancho)) : -1;
+    marcas = cuentas.map((n, i) => {
+      if (!n) return "";
+      const h = Math.max(2, (n / tope) * (BASE - 6));
+      const desde = minimo + i * ancho, hasta = desde + ancho;
+      return `<rect x="${(IZQ + i * paso + 0.5).toFixed(1)}" y="${(BASE - h).toFixed(1)}" width="${(paso - 1).toFixed(1)}" height="${h.toFixed(1)}"
+        rx="1" fill="${color(desde + ancho / 2)}" ${i === binElegido ? 'stroke="var(--ink)" stroke-width="1.5"' : ""}>
+        <title>${n} ${n === 1 ? "municipio" : "municipios"} entre ${corto(desde)} y ${corto(hasta)}</title></rect>`;
+    }).join("");
+  } else {
+    // Pocos territorios: un punto por departamento, que se puede tocar.
+    marcas = lista.sort((a, b) => a[1] - b[1]).map(([codigo, v], i) =>
+      `<circle class="punto-dep" data-codigo="${codigo}" cx="${x(v).toFixed(1)}" cy="${(BASE - 12 - (i % 3) * 11).toFixed(1)}" r="6"
+        fill="${color(v)}" stroke="${codigo === estado.seleccion ? "var(--ink)" : "rgba(0,0,0,.35)"}" stroke-width="${codigo === estado.seleccion ? 2 : 1}">
+        <title>${esc(DEP[codigo])}: ${corto(v)}</title></circle>`).join("");
+  }
+  const xb = x(ind.bolivia).toFixed(1);
+  const referencia = `<line x1="${xb}" x2="${xb}" y1="2" y2="${BASE + 3}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2" opacity=".8"></line>`;
+  const marcaElegido = elegido != null
+    ? `<path d="M${x(elegido).toFixed(1)} ${BASE + 2} l-5 8 h10 z" fill="var(--yel, #f5c400)"></path>` : "";
+  const nombreElegido = estado.seleccion != null
+    ? (estado.nivel === "municipio" ? MUN[estado.seleccion]?.[0] : DEP[estado.seleccion]) : null;
+  $("#leyenda").innerHTML = `
+    <svg class="histo" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cómo se reparten los ${nombres} según el indicador">
+      <line x1="${IZQ}" x2="${DER}" y1="${BASE + 0.5}" y2="${BASE + 0.5}" stroke="var(--line)"></line>
+      ${marcas}${referencia}${marcaElegido}
+    </svg>
+    <div class="extremos"><span>${corto(minimo)}</span><span class="ref">┆ Bolivia ${corto(ind.bolivia)}</span><span>${corto(maximo)}</span></div>
+    <p class="leyenda-nota${nombreElegido && elegido != null ? "" : " explica"}">${nombreElegido && elegido != null
+      ? `<span class="tri-elegido">▲</span> ${esc(nombreElegido)}: ${corto(elegido)}`
+      : estado.nivel === "municipio" ? "Cada barra junta municipios con valores parecidos: más alta, más municipios."
+      : "Cada punto es un departamento. Tócalo para ver su ficha."}</p>`;
+  $("#leyenda").querySelectorAll(".punto-dep").forEach(p => p.addEventListener("click", () => elegir(p.dataset.codigo)));
+}
+
 function actualizarMapa() {
   const ind = porSlug.get(estado.slug);
   if (!ind.mun && estado.nivel === "municipio") estado.nivel = "departamento";
@@ -116,11 +183,7 @@ function actualizarMapa() {
   const rango = mapa?.pintar({ valores, referencia: ind.bolivia, polaridad: ind.polaridad, nivel: estado.nivel });
   const numeros = Object.values(valores).filter(v => v != null);
   const minimo = rango?.minimo ?? Math.min(...numeros), maximo = rango?.maximo ?? Math.max(...numeros);
-  const degradado = ind.polaridad
-    ? (ind.polaridad < 0 ? "linear-gradient(90deg,#2a9d8f,#e9e4d8,#d1495b)" : "linear-gradient(90deg,#d1495b,#e9e4d8,#2a9d8f)")
-    : "linear-gradient(90deg,#cfe3f5,#1d5fa8)";
-  $("#leyenda").innerHTML = `<div class="barra-color" style="background:${degradado}"></div>
-    <div class="extremos"><span>${corto(minimo)}</span><span>Bolivia ${corto(ind.bolivia)}</span><span>${corto(maximo)}</span></div>`;
+  pintarLeyenda(ind, valores, minimo, maximo, corto);
   const titulo = ind.polaridad ? "Situación más difícil" : "Valores más altos";
   $("#rank-t").textContent = `${titulo}${estado.nivel === "municipio" ? " (municipios con 2.000 jóvenes o más)" : ""}`;
   $("#rank").replaceChildren(...peores(ind, estado.nivel).map(([codigo, v]) => {
@@ -175,6 +238,7 @@ function mostrarFicha(codigo) {
 function elegir(codigo) {
   estado.seleccion = codigo;
   mapa?.seleccionar(codigo);
+  if (ultimaLeyenda) pintarLeyenda(...ultimaLeyenda);
   mostrarFicha(codigo);
   $("#ficha").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
@@ -203,6 +267,31 @@ if (!mapa) $("#sin-3d").hidden = false;
 
 sel.value = estado.slug;
 sel.addEventListener("change", () => { estado.slug = sel.value; actualizarMapa(); });
+// Flechas para pasar al indicador anterior o siguiente, como en el atlas urbano.
+function pasoIndicador(delta) {
+  const opciones = [...sel.options];
+  const i = opciones.findIndex(o => o.value === sel.value);
+  sel.value = opciones[(i + delta + opciones.length) % opciones.length].value;
+  estado.slug = sel.value;
+  actualizarMapa();
+}
+$("#ind-ant").addEventListener("click", () => pasoIndicador(-1));
+$("#ind-sig").addEventListener("click", () => pasoIndicador(1));
+
+// En pantallas angostas, el selector y la leyenda flotan sobre el mapa.
+const angosta = window.matchMedia("(max-width: 820px)");
+function ubicarControl() {
+  const control = $("#control");
+  if (angosta.matches) {
+    control.classList.add("flotante");
+    $("#lienzo").append(control);
+  } else {
+    control.classList.remove("flotante");
+    $("#panel").prepend(control);
+  }
+}
+angosta.addEventListener("change", ubicarControl);
+ubicarControl();
 $("#n-mun").addEventListener("click", () => { estado.nivel = "municipio"; estado.seleccion = null; $("#ficha").hidden = true; actualizarMapa(); });
 $("#n-dep").addEventListener("click", () => { estado.nivel = "departamento"; estado.seleccion = null; $("#ficha").hidden = true; actualizarMapa(); });
 const bGiro = $("#b-giro");

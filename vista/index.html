@@ -6,14 +6,14 @@
   <meta name="description" content="Observatorio Plurinacional de la Juventud: datos, mapa y evidencia sobre las personas jóvenes de 16 a 28 años en Bolivia.">
   <title>Observatorio Plurinacional de la Juventud</title>
   <link rel="icon" href="assets/red-cabeza.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="inicio.css?v=20261217b">
-  <script src="inicio.js?v=20261217b" type="module"></script>
-  <link rel="stylesheet" href="tema.css?v=20261217b">
+  <link rel="stylesheet" href="inicio.css?v=20261217c">
+  <script src="inicio.js?v=20261217c" type="module"></script>
+  <link rel="stylesheet" href="tema.css?v=20261217c">
 </head>
 <body>
 <!-- cabecera -->
 <header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html" aria-current="page">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
-<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217b" defer></script>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217c" defer></script>
 <!-- /cabecera -->
   <section class="hero band"><div class="wrap">
     <div class="stage anim" role="img" aria-label="Logo de la Dirección Plurinacional de la Juventud">
@@ -38,7 +38,26 @@
     <div class="claves" id="claves"></div>
   </div></section>
 
-  <section class="band alt"><div class="wrap">
+  <section class="band alt" id="cambios"><div class="wrap">
+    <div class="head"><div><h2>¿Qué mejora y qué empeora?</h2><p class="lede">Indicadores con datos de más de un año: el valor más antiguo disponible, el más reciente y cuánto cambió.</p></div></div>
+    <div class="cambios-filtros" id="cambios-filtros" role="group" aria-label="Filtrar indicadores"></div>
+    <div class="cambios-tabla-caja">
+      <table class="cambios-tabla" id="cambios-tabla">
+        <thead><tr>
+          <th scope="col"><button type="button" data-orden="nombre">Indicador</button></th>
+          <th scope="col" class="num"><button type="button" data-orden="antes">Antes</button></th>
+          <th scope="col" class="num"><button type="button" data-orden="ahora">Ahora</button></th>
+          <th scope="col" class="num"><button type="button" data-orden="cambio" aria-sort="descending">Cambio</button></th>
+          <th scope="col" class="serie-col">Tendencia</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="cambios-pie"><button type="button" class="btn" id="cambios-mas" hidden></button>
+      <span class="tag">Verde: la situación de los jóvenes mejora. Rojo: empeora. Gris: el cambio es pequeño o, en encuestas, está dentro del margen de error. Azul: datos descriptivos, sin juicio de mejor o peor.</span></p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
     <div class="head"><div><h2>Qué puedes hacer aquí</h2></div></div>
     <div class="secciones">
       <a class="seccion" href="datos.html#mapa"><span class="ic r"></span><strong>Mapa 3D</strong><p>Los 343 municipios y los 9 departamentos. Toca un territorio para ver su ficha.</p></a>
@@ -53,12 +72,12 @@
     </div>
   </div></section>
 
-  <section class="band"><div class="wrap">
+  <section class="band alt"><div class="wrap">
     <div class="head"><div><h2>Lo último en evidencia</h2><p class="lede">Estudios sumados recientemente al observatorio.</p></div><a class="btn" href="evidencia.html#estudios">Ver todos los estudios</a></div>
     <div class="ultimos" id="ultimos"></div>
   </div></section>
 
-  <footer class="band alt pie"><div class="wrap">
+  <footer class="band pie"><div class="wrap">
     <img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud">
     <p>Observatorio Plurinacional de la Juventud · Dirección Plurinacional de la Juventud · Ministerio de la Presidencia.<br>Datos del Instituto Nacional de Estadística. <a href="acerca.html">Fuentes, método y cómo citar</a>.</p>
   </div></footer>
