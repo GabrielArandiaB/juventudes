@@ -153,3 +153,40 @@ body.catalogo .site-header h1 { color: var(--ink); }
 .obs-actualizado:empty { display: none; }
 .obs-actualizado a { color: inherit; }
 @media print { .obs-actualizado { display: none; } }
+
+/* Selector de modo claro y oscuro en la barra común (todas las páginas) */
+.obs-tema { flex: 0 0 auto; margin-left: 6px; }
+.obs-tema button { padding: 6px 8px; }
+.obs-tema svg { width: 16px; height: 16px; }
+.obs-tema span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Con el selector de tema, las ocho pestañas necesitan el ancho completo:
+   en pantallas medianas la barra muestra solo el logo. */
+@media (min-width: 901px) {
+  .obs-marca span { display: none; }
+  .obs-tabs a { padding: 9px 8px; }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  .obs-barra .obs-wrap { gap: 10px; padding-left: 16px; padding-right: 16px; }
+  .obs-tabs a { padding: 8px 6px; font-size: 13px; }
+}
+@media (max-width: 900px) {
+  .obs-tema { margin: 0 10px 0 0; }
+  .obs-tema button { padding: 6px 7px; }
+}
+@media print { .obs-tema { display: none; } }
+
+/* Modo claro en la página de inicio (inicio.css) */
+:root[data-tema="claro"] .stage .t1,
+:root[data-tema="claro"] .stage .t2 { filter: brightness(0) saturate(0) opacity(.88); }
+:root[data-tema="claro"] .hero::before { opacity: .55; }
+:root[data-tema="claro"] .post.big { background: linear-gradient(160deg, #e3efe6, var(--panel) 60%); }
+:root[data-tema="claro"] .btn.no { color: #b0312d; }
+:root[data-tema="claro"] .cambios-filtros .filtro[aria-pressed="true"] span { color: #ddd; }
+:root[data-tema="claro"] .cambios-tabla .g-mejora .var { color: #1f7a43; }
+:root[data-tema="claro"] .cambios-tabla .g-empeora .var { color: #b0312d; }
+:root[data-tema="claro"] .cambios-tabla .g-otros .var { color: #1d5fa8; }
+:root[data-tema="claro"] .cambios-tabla td a:hover { color: #8a6a00; }
+:root[data-tema="claro"] .post .lab { color: #8a6a00; }
+:root[data-tema="claro"] { --grn2: #1f7a43; }
+:root[data-tema="claro"] .obs-tabs a[aria-current="page"],
+:root[data-tema="claro"] .btn.yel { color: #111; }
