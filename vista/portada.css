@@ -219,3 +219,8 @@ body.portada {
 }
 
 .hero.corto { padding: 40px 0 8px; }
+
+/* Enlace al reporte de situación desde la ficha del territorio */
+.ficha-acciones { margin: 16px 0 0; }
+.ficha-boton { display: inline-block; padding: 9px 14px; border-radius: 8px; background: var(--yel, #f5c400); color: #111 !important; font: 600 13px Inter, sans-serif; text-decoration: none; }
+.ficha-boton:hover { filter: brightness(1.08); }

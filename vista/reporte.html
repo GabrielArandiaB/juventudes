@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reporte de situación de la juventud de 16 a 28 años de cada municipio y departamento de Bolivia, listo para imprimir o guardar en PDF.">
+  <title>Reporte de situación de la juventud · Observatorio Plurinacional de la Juventud</title>
+  <link rel="icon" href="assets/red-cabeza.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="secciones.css?v=20261217">
+  <link rel="stylesheet" href="tema.css?v=20261217">
+  <link rel="stylesheet" href="reporte.css?v=20261217">
+  <script src="tema.js?v=20261217"></script>
+  <script src="reporte.js?v=20261217" type="module"></script>
+</head>
+<body class="seccion-pagina">
+<!-- cabecera -->
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217" defer></script>
+<!-- /cabecera -->
+  <main class="pagina">
+    <section id="elegir" class="no-imprimir">
+      <p class="eyebrow">Reportes por territorio</p>
+      <h1>Reporte de situación de la juventud</h1>
+      <p class="intro">Elige un departamento o un municipio. El reporte reúne sus indicadores, los compara con Bolivia y señala dónde está mejor y dónde necesita más atención. Puedes imprimirlo o guardarlo en PDF.</p>
+      <form class="elegir" id="form-dep">
+        <label for="sel-dep">Departamento</label>
+        <select id="sel-dep"></select>
+        <button class="boton primario" type="submit">Ver reporte</button>
+      </form>
+      <form class="elegir" id="form-mun">
+        <label for="sel-mun">Municipio</label>
+        <input id="sel-mun" list="lista-mun" placeholder="Escribe un nombre" autocomplete="off">
+        <datalist id="lista-mun"></datalist>
+        <button class="boton primario" type="submit">Ver reporte</button>
+      </form>
+      <p class="nota" id="aviso-mun" hidden>No encontramos ese municipio. Elige uno de la lista.</p>
+    </section>
+
+    <article id="reporte" hidden>
+      <div class="barra-acciones no-imprimir">
+        <a class="boton" href="reporte.html">← Elegir otro territorio</a>
+        <button class="boton primario" type="button" id="b-pdf">Guardar en PDF o imprimir</button>
+        <button class="boton" type="button" id="b-csv">Descargar datos (CSV)</button>
+      </div>
+      <p class="nota no-imprimir">Para guardarlo en PDF, en la ventana de impresión elige "Guardar como PDF" como destino.</p>
+
+      <header class="rep-cab">
+        <img src="assets/logo-claro.svg" alt="Dirección Plurinacional de la Juventud" class="solo-imprimir">
+        <div>
+          <p class="eyebrow">Observatorio Plurinacional de la Juventud · Reporte de situación de la juventud</p>
+          <h1 id="r-nombre"></h1>
+          <p id="r-sub"></p>
+          <p class="nota" id="r-fecha"></p>
+        </div>
+      </header>
+
+      <section class="rep-bloque" id="r-claves"></section>
+      <section class="rep-bloque" id="r-ipj" hidden></section>
+      <section class="rep-bloque dos" id="r-resumen"></section>
+      <section class="rep-bloque" id="r-censo"></section>
+      <section class="rep-bloque" id="r-encuestas"></section>
+
+      <footer class="pie2">
+        <p><b>Cómo leer este reporte.</b> Los datos por municipio vienen del Censo de Población y Vivienda 2024. Las encuestas del INE (Encuesta de Hogares, Encuesta Continua de Empleo y EDSA) solo permiten estimar valores por departamento: en el reporte de un municipio aparecen con el valor de su departamento. Las cifras de encuesta con poca precisión (coeficiente de variación mayor a 30% o menos de 30 casos) no se muestran. En la columna "Frente a Bolivia", verde indica una situación mejor que el promedio del país y rojo, peor; los indicadores descriptivos no llevan color.</p>
+        <p id="r-cita"></p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

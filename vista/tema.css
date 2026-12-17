@@ -57,7 +57,7 @@ h1, h2, h3 { font-family: Poppins, "Century Gothic", sans-serif; letter-spacing:
 .obs-tabs { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .obs-tabs a {
   flex: 0 0 auto;
-  padding: 9px 11px;
+  padding: 9px 9px;
   border-radius: 6px;
   color: var(--soft);
   font: 500 14px Inter, sans-serif;
@@ -138,3 +138,9 @@ body.catalogo .site-header h1 { color: var(--ink); }
 .selector-tema button[aria-pressed="true"] { color: #111; background: var(--yel); }
 .selector-tema button:focus-visible { outline: 2px solid var(--yel); outline-offset: 1px; }
 .selector-tema svg { width: 14px; height: 14px; }
+
+/* Versión de los datos y fecha de la última actualización (actualizacion.js) */
+.obs-actualizado { position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto; padding: 5px max(4vw, 16px) 0; color: var(--soft); font: 12px/1.4 Inter, sans-serif; text-align: right; }
+.obs-actualizado:empty { display: none; }
+.obs-actualizado a { color: inherit; }
+@media print { .obs-actualizado { display: none; } }

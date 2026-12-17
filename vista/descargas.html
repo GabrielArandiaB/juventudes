@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descarga los datos del Observatorio Plurinacional de la Juventud: cada indicador en CSV, resúmenes por departamento y municipio, Excel y el paquete completo, con licencia abierta.">
+  <title>Datos abiertos · Observatorio Plurinacional de la Juventud</title>
+  <link rel="icon" href="assets/red-cabeza.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="secciones.css?v=20261217">
+  <link rel="stylesheet" href="tema.css?v=20261217">
+  <script src="tema.js?v=20261217"></script>
+  <script src="descargas.js?v=20261217" type="module"></script>
+  <style>
+    .paquetes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .paquete { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--background); scroll-margin-top: 90px; }
+    .paquete h3 { margin: 0; font-size: 17px; }
+    .paquete p { margin: 0; color: var(--muted); font-size: 13px; flex: 1; }
+    .paquete .boton { align-self: flex-start; margin-top: 6px; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 12px; }
+    .filtros input, .filtros select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); color: var(--ink); font: 14px Inter, sans-serif; }
+    .filtros input { flex: 1 1 260px; }
+    .tabla2 td a { white-space: nowrap; }
+    .licencia { padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--grn); border-radius: 10px; background: var(--background); }
+    .licencia p { margin: 4px 0; }
+    pre { white-space: pre-wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); font-size: 12px; }
+  </style>
+</head>
+<body class="seccion-pagina">
+<!-- cabecera -->
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html" aria-current="page">Datos abiertos</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217" defer></script>
+<!-- /cabecera -->
+  <main class="pagina">
+    <header class="cab">
+      <div>
+        <p class="eyebrow">Datos abiertos</p>
+        <h1>Descarga los datos</h1>
+        <p class="intro">Todos los indicadores del Observatorio, listos para usar en Excel, R, Stata, Python o cualquier otra herramienta. Son resultados agregados calculados con datos del INE: no incluyen microdatos.</p>
+      </div>
+      <div class="selector-tema" role="group" aria-label="Apariencia">
+        <button type="button" data-tema="claro" aria-pressed="false">Modo claro</button>
+        <button type="button" data-tema="nocturno" aria-pressed="true">Modo nocturno</button>
+      </div>
+    </header>
+    <p class="nota" id="version"></p>
+
+    <section class="bloque2">
+      <h2>Paquetes</h2>
+      <div class="paquetes" id="paquetes"></div>
+    </section>
+
+    <section class="bloque2" id="indicadores">
+      <h2>Cada indicador</h2>
+      <p class="intro">La tabla completa de resultados (CSV) y la ficha técnica (JSON) de cada uno. Cada CSV trae el numerador, el denominador y el valor, con sus desagregaciones; los de encuesta incluyen el coeficiente de variación.</p>
+      <div class="filtros">
+        <input id="q" type="search" placeholder="Buscar un indicador" aria-label="Buscar un indicador" autocomplete="off">
+        <select id="tema" aria-label="Tema"><option value="">Todos los temas</option></select>
+      </div>
+      <p class="nota" id="cuenta"></p>
+      <div class="caja"><table class="tabla2" id="tabla"></table></div>
+    </section>
+
+    <section class="bloque2">
+      <h2>Licencia y cómo citar</h2>
+      <div class="licencia">
+        <p><b>Licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0).</b> Puedes copiar, redistribuir, adaptar y usar los datos para cualquier fin, también comercial, siempre que cites la fuente.</p>
+        <p>Los resultados se calculan con datos del Instituto Nacional de Estadística (INE). Si los publicas, menciona también al INE como fuente de los datos originales.</p>
+      </div>
+      <pre id="cita"></pre>
+      <p class="nota">¿Usas estos datos en una investigación, una tesis o un informe? Cuéntanos para sumarlo a la sección de Evidencia: <a href="evidencia.html#enviar">enviar un estudio</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

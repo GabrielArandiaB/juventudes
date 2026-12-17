@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Metodología · Observatorio Plurinacional de la Juventud</title>
-  <link rel="stylesheet" href="style.css?v=20261201">
+  <link rel="stylesheet" href="style.css?v=20261217">
   <style>
     body { height: auto; overflow: auto; }
     .pagina { position: relative; z-index: 1; width: calc(100% - 20px); max-width: 820px; padding: 18px 0 40px; }
@@ -19,11 +19,12 @@
     .caja th { color: var(--muted); font-weight: 500; }
     pre { white-space: pre-wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); font-size: 12px; }
   </style>
-  <link rel="stylesheet" href="tema.css?v=20261201">
+  <link rel="stylesheet" href="tema.css?v=20261217">
 </head>
 <body>
 <!-- cabecera -->
-<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Todos los indicadores</a><a href="acerca.html" aria-current="page">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html" aria-current="page">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217" defer></script>
 <!-- /cabecera -->
   <div class="pagina">
     <header>
@@ -31,10 +32,25 @@
     </header>
 
     <h2>Versión</h2>
-    <p>Versión de datos <strong>2026.11.0</strong>, publicada el 30 de noviembre de 2026. Cada versión congela las cifras: si una cambia, cambia la versión y se explica en el <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/CHANGELOG.md" id="enlace-cambios">registro de cambios</a>.</p>
+    <p>Versión de datos <strong>2026.12.0</strong>, publicada el 17 de diciembre de 2026. Cada versión congela las cifras: si una cambia, cambia la versión y se explica en el <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/CHANGELOG.md" id="enlace-cambios">registro de cambios</a>. Todos los datos se pueden descargar en <a href="descargas.html">Datos abiertos</a>, con licencia CC BY 4.0.</p>
+    <h2 id="calendario">Calendario de actualización</h2>
+    <p id="cal-nota"></p>
+    <div class="caja">
+      <table>
+        <thead><tr><th>Fuente</th><th>Último dato en el Observatorio</th><th>Nivel más fino</th><th>Frecuencia</th><th>Próxima actualización (estimada)</th></tr></thead>
+        <tbody id="cal-filas"></tbody>
+      </table>
+    </div>
+    <script>
+      fetch("datos/calendario.json").then(r => r.json()).then(c => {
+        const e = t => String(t).replace(/[&<>]/g, x => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[x]);
+        document.getElementById("cal-nota").innerHTML = `Próxima actualización general prevista: <strong>${e(c.proxima_general)}</strong>. ${e(c.nota)}`;
+        document.getElementById("cal-filas").innerHTML = c.fuentes.map(f => `<tr><td>${e(f.fuente)}</td><td>${e(f.ultimo_dato)}</td><td>${e(f.nivel)}</td><td>${e(f.frecuencia)}</td><td>${e(f.proxima)}</td></tr>`).join("");
+      });
+    </script>
 
     <h2>Cómo citar</h2>
-    <pre>Dirección Plurinacional de la Juventud y Foronda, M. (2026). Observatorio Plurinacional de la Juventud: indicadores de personas de 16 a 28 años (versión 2026.11.0). Datos del INE: Censo 2024, EDSA 2023, EH 2021–2025 y ECE 4T 2021–2025. Consultado el [fecha].</pre>
+    <pre>Dirección Plurinacional de la Juventud y Foronda, M. (2026). Observatorio Plurinacional de la Juventud: indicadores de personas de 16 a 28 años (versión 2026.12.0). Datos del INE: Censo 2024, EDSA 2023, EH 2021–2025 y ECE 4T 2021–2025. Consultado el [fecha].</pre>
 
     <h2>Fuentes</h2>
     <div class="caja">

@@ -1,0 +1,457 @@
+[
+ {
+  "t": "Trabajo digno y primer empleo",
+  "b": "El problema no es la falta de trabajo, sino su calidad: el desempleo juvenil es de 5,4%, pero la mayoría trabaja sin contrato escrito ni seguridad social.",
+  "s": [
+   [
+    "77,5%",
+    "de los asalariados jóvenes trabaja solo con un acuerdo verbal"
+   ],
+   [
+    "5,7%",
+    "de los jóvenes que trabajan aporta para su jubilación"
+   ],
+   [
+    "56,9%",
+    "de los jóvenes desempleados busca su primer empleo"
+   ],
+   [
+    "41,4%",
+    "de la juventud vive en pobreza por ingresos"
+   ]
+  ],
+  "ind": [
+   "i062_acuerdo_laboral_verbal",
+   "i064_aporte_jubilacion",
+   "i043_busqueda_primer_empleo",
+   "i078_pobreza_ingreso",
+   "i042_desempleo_juvenil"
+  ],
+  "ipj": [
+   "empvul",
+   "empad"
+  ],
+  "ley": [
+   [
+    "CPE, Art. 46 y 48.VII",
+    "Derecho a un trabajo digno. El Estado garantiza la incorporación de las y los jóvenes en el sistema productivo."
+   ],
+   [
+    "Ley N° 342, Art. 11",
+    "Reconoce los derechos sociales, económicos y culturales de la juventud."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Políticas laborales, seguridad social y programas nacionales de empleo."
+   ],
+   [
+    "Gobernaciones",
+    "Formación técnica, junto con el nivel central."
+   ],
+   [
+    "Municipios",
+    "Programas de empleo local."
+   ]
+  ],
+  "f": "Encuesta Continua de Empleo 4T-2025, Encuesta de Hogares 2025 y Censo 2024"
+ },
+ {
+  "t": "Jóvenes que no estudian ni trabajan, y cuidados",
+  "b": "Unos 313.000 jóvenes están fuera del estudio y del trabajo. La proporción entre las mujeres duplica la de los hombres y está ligada a las tareas del hogar y de cuidado.",
+  "s": [
+   [
+    "313.000",
+    "jóvenes no estudian ni trabajan (12,7%)"
+   ],
+   [
+    "10,6%",
+    "no estudia, no trabaja ni busca empleo"
+   ],
+   [
+    "33,0%",
+    "de las mujeres que no trabajan ni buscan trabajo se dedica al hogar o al cuidado; entre los hombres, 11,1%"
+   ],
+   [
+    "34,0%",
+    "de las madres jóvenes dejó de estudiar por un embarazo"
+   ]
+  ],
+  "ind": [
+   "i038_no_estudian_ni_trabajan",
+   "i039_no_estudian_trabajan_buscan",
+   "i049_inactividad_cuidado",
+   "i131_interrupcion_educativa_embarazo"
+  ],
+  "ipj": [
+   "mujing"
+  ],
+  "ley": [
+   [
+    "CPE, Art. 59.V",
+    "El Estado y la sociedad garantizan la protección, promoción y activa participación de las y los jóvenes en el desarrollo productivo, político, social, económico y cultural."
+   ],
+   [
+    "Ley N° 342, Art. 11",
+    "Reconoce los derechos sociales, económicos y culturales de la juventud."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Educación y programas nacionales de empleo; coordinación mediante la Dirección Plurinacional de la Juventud."
+   ],
+   [
+    "Gobernaciones",
+    "Programas departamentales de juventud y formación técnica."
+   ],
+   [
+    "Municipios",
+    "Empleo local y defensorías."
+   ]
+  ],
+  "f": "Censo 2024 y EDSA 2023"
+ },
+ {
+  "t": "Terminar el colegio y formarse para trabajar",
+  "b": "Uno de cada tres jóvenes no termina el colegio a los 18 años, y la formación técnica llega a muy pocos. La brecha entre el campo y la ciudad es la más grande.",
+  "s": [
+   [
+    "65,6%",
+    "termina la secundaria a los 18 años"
+   ],
+   [
+    "22,3%",
+    "estudia con rezago respecto a su edad"
+   ],
+   [
+    "42,9%",
+    "de los jóvenes de 17 a 24 años asiste a educación superior"
+   ],
+   [
+    "8,2%",
+    "asiste a formación técnica"
+   ]
+  ],
+  "ind": [
+   "i015_secundaria_concluida_18",
+   "i016_secundaria_concluida_jovenes",
+   "i019_asistencia_educacion_superior",
+   "i022_rezago_educativo",
+   "i017_asistencia_tecnica"
+  ],
+  "ipj": [
+   "finsec",
+   "edsup"
+  ],
+  "ley": [
+   [
+    "CPE, Art. 17",
+    "Toda persona tiene derecho a recibir educación en todos los niveles, de manera universal, productiva, gratuita, integral e intercultural."
+   ],
+   [
+    "Ley N° 342, Art. 11",
+    "Reconoce los derechos sociales, económicos y culturales de la juventud."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Educación regular, superior y técnica."
+   ],
+   [
+    "Gobernaciones",
+    "Formación técnica, junto con el nivel central."
+   ],
+   [
+    "Municipios",
+    "Infraestructura y equipamiento educativo."
+   ]
+  ],
+  "f": "Censo 2024"
+ },
+ {
+  "t": "Salud mental",
+  "b": "La mitad de la juventud siente malestar emocional con frecuencia, y las mujeres lo reportan mucho más que los hombres.",
+  "s": [
+   [
+    "51,8%",
+    "siente malestar emocional con frecuencia"
+   ],
+   [
+    "12,4%",
+    "tuvo pensamientos de hacerse daño o de muerte"
+   ],
+   [
+    "24,0%",
+    "siente tristeza o llora con frecuencia"
+   ],
+   [
+    "54,8%",
+    "de quienes sienten malestar dice que afecta su vida diaria"
+   ]
+  ],
+  "ind": [
+   "i110_malestar_emocional_frecuente",
+   "i111_malestar_interfiere_vida",
+   "i112_tristeza_llanto_frecuente",
+   "i114_pensamientos_dano_muerte"
+  ],
+  "ipj": [],
+  "ley": [
+   [
+    "CPE, Art. 18",
+    "Todas las personas tienen derecho a la salud. El Estado garantiza el acceso sin exclusión ni discriminación."
+   ],
+   [
+    "Ley N° 342, Art. 11",
+    "Reconoce los derechos sociales, económicos y culturales de la juventud."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Sistema Único de Salud y políticas nacionales."
+   ],
+   [
+    "Gobernaciones",
+    "Hospitales de segundo y tercer nivel."
+   ],
+   [
+    "Municipios",
+    "Centros de salud de primer nivel."
+   ]
+  ],
+  "f": "EDSA 2023"
+ },
+ {
+  "t": "Salud sexual y reproductiva y embarazo adolescente",
+  "b": "Casi todos conocen los métodos anticonceptivos, pero la mitad no usó condón en su primera relación. El embarazo adolescente se concentra en el área rural y en Beni y Pando.",
+  "s": [
+   [
+    "31.204",
+    "mujeres de 16 a 19 años ya tuvieron un parto (7,9%)"
+   ],
+   [
+    "49,8%",
+    "usó condón en su primera relación sexual"
+   ],
+   [
+    "55,8%",
+    "de quienes iniciaron su vida sexual lo hizo antes de los 18 años"
+   ],
+   [
+    "96,8%",
+    "conoce métodos anticonceptivos modernos"
+   ]
+  ],
+  "ind": [
+   "i121_condon_primera_relacion",
+   "i119_inicio_sexual_antes_18",
+   "i124_conocimiento_anticonceptivos_modernos",
+   "i128_embarazo_adolescencia",
+   "i134_atencion_calificada_parto"
+  ],
+  "ipj": [
+   "vih"
+  ],
+  "ley": [
+   [
+    "CPE, Art. 66",
+    "Se garantiza a las mujeres y a los hombres el ejercicio de sus derechos sexuales y sus derechos reproductivos."
+   ],
+   [
+    "Ley N° 342, Art. 11",
+    "Reconoce los derechos sociales, económicos y culturales de la juventud."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Sistema Único de Salud y educación."
+   ],
+   [
+    "Gobernaciones",
+    "Hospitales de segundo y tercer nivel."
+   ],
+   [
+    "Municipios",
+    "Centros de salud de primer nivel e infraestructura educativa."
+   ]
+  ],
+  "f": "Censo 2024 (partos) y EDSA 2023"
+ },
+ {
+  "t": "Una vida libre de violencia",
+  "b": "La violencia de pareja es frecuente y casi nunca se denuncia. Cuatro de cada diez jóvenes no conocen las leyes que los protegen.",
+  "s": [
+   [
+    "30,1%",
+    "de quienes tienen pareja sufrió violencia psicológica o de control"
+   ],
+   [
+    "14,1%",
+    "de quienes tienen pareja sufrió violencia física"
+   ],
+   [
+    "15,5%",
+    "de quienes fueron agredidos por su pareja lo denunció"
+   ],
+   [
+    "41,0%",
+    "no conoce las leyes de protección contra la violencia"
+   ]
+  ],
+  "ind": [
+   "i143_violencia_psicologica_pareja",
+   "i144_violencia_fisica_pareja",
+   "i150_denuncia_violencia",
+   "i152_conocimiento_leyes_proteccion",
+   "i139_seguridad_noche"
+  ],
+  "ipj": [
+   "discr"
+  ],
+  "ley": [
+   [
+    "CPE, Art. 15",
+    "Todas las personas, en particular las mujeres, tienen derecho a no sufrir violencia física, sexual o psicológica."
+   ],
+   [
+    "Ley N° 342, Art. 9",
+    "Reconoce los derechos civiles de la juventud, entre ellos una vida libre de violencia."
+   ],
+   [
+    "Ley N° 348",
+    "Ley Integral para Garantizar a las Mujeres una Vida Libre de Violencia."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Coordinación de políticas mediante la Dirección Plurinacional de la Juventud."
+   ],
+   [
+    "Gobernaciones",
+    "Programas departamentales de juventud."
+   ],
+   [
+    "Municipios",
+    "Servicios Legales Integrales Municipales (SLIM), defensorías y seguridad ciudadana local."
+   ]
+  ],
+  "f": "EDSA 2023 y Encuesta de Hogares 2025"
+ },
+ {
+  "t": "Participación que decide",
+  "b": "La juventud pesa en las urnas, pero no en los cargos donde se decide. No existen datos públicos de cuántos jóvenes votan.",
+  "s": [
+   [
+    "44%",
+    "del electorado de 2025 tenía entre 18 y 35 años"
+   ],
+   [
+    "15%",
+    "de la Asamblea Legislativa elegida en 2025 tiene menos de 35 años"
+   ],
+   [
+    "7 de 336",
+    "alcaldes elegidos en 2021 tenían entre 18 y 28 años"
+   ],
+   [
+    "78,7%",
+    "de los jóvenes de cuatro ciudades no participa en ninguna organización formal"
+   ]
+  ],
+  "ind": [],
+  "ipj": [
+   "parid"
+  ],
+  "ipj_comp": 8,
+  "ley": [
+   [
+    "CPE, Art. 26 y 59.V",
+    "Derecho a participar en la formación, ejercicio y control del poder político, y participación activa de la juventud en el desarrollo político."
+   ],
+   [
+    "Ley N° 342, Art. 10, 14 y 22",
+    "Derechos políticos, Sistema Plurinacional de la Juventud y obligación de las entidades territoriales de convocar a sus instancias de juventud."
+   ],
+   [
+    "DS N° 2114, Art. 8",
+    "La Dirección Plurinacional de la Juventud registra y fortalece a las organizaciones juveniles y asesora a gobernaciones y municipios."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Dirección Plurinacional de la Juventud, como Secretaría Técnica del Consejo Plurinacional de la Juventud (Ley N° 342, Art. 21)."
+   ],
+   [
+    "Gobernaciones y municipios",
+    "Convocar y sostener sus instancias de juventud (Ley N° 342, Art. 22)."
+   ]
+  ],
+  "f": "padrón electoral 2025; Misión de Observación Electoral de la Unión Europea (2025); Órgano Electoral Plurinacional, revista Tejedoras N° 3; KAS y Fundación ARU (2026), jóvenes de 18 a 29 años de La Paz, El Alto, Cochabamba y Santa Cruz"
+ },
+ {
+  "t": "Servicios básicos y brecha digital en el área rural",
+  "b": "En las ciudades casi toda la juventud tiene servicios básicos e internet en casa. En el área rural, no.",
+  "s": [
+   [
+    "15,2%",
+    "de la juventud rural tiene saneamiento adecuado"
+   ],
+   [
+    "46,1%",
+    "de la juventud rural tiene agua por red en su vivienda"
+   ],
+   [
+    "11,6%",
+    "de la juventud rural tiene computadora en casa"
+   ],
+   [
+    "18,1%",
+    "de la juventud del país vive en hacinamiento"
+   ]
+  ],
+  "ind": [
+   "i089_saneamiento_adecuado",
+   "i087_acceso_agua_red",
+   "i033_internet_hogar",
+   "i034_computadora_hogar",
+   "i086_hacinamiento"
+  ],
+  "ipj": [
+   "inter",
+   "hacin",
+   "vivad"
+  ],
+  "ley": [
+   [
+    "CPE, Art. 19 y 20",
+    "Derecho a un hábitat y vivienda adecuada, y al acceso universal y equitativo al agua potable, alcantarillado, electricidad y telecomunicaciones."
+   ],
+   [
+    "Ley N° 342, Art. 34 y 50",
+    "Acceso a la vivienda y centros comunitarios con tecnologías de información y comunicación."
+   ]
+  ],
+  "toca": [
+   [
+    "Nivel central",
+    "Telecomunicaciones."
+   ],
+   [
+    "Gobernaciones",
+    "Electrificación rural."
+   ],
+   [
+    "Municipios",
+    "Agua y saneamiento, y telecentros."
+   ]
+  ],
+  "f": "Censo 2024"
+ }
+]

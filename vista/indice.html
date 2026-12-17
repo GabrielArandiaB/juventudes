@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Índice de Progreso de la Juventud 2020 a 2024 por departamento y ocho prioridades de política pública para la juventud de Bolivia.">
+  <title>Índice y prioridades · Observatorio Plurinacional de la Juventud</title>
+  <link rel="icon" href="assets/red-cabeza.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="secciones.css?v=20261217">
+  <link rel="stylesheet" href="tema.css?v=20261217">
+  <script src="tema.js?v=20261217"></script>
+  <script src="indice.js?v=20261217" type="module"></script>
+</head>
+<body class="seccion-pagina">
+<!-- cabecera -->
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html" aria-current="page">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217" defer></script>
+<!-- /cabecera -->
+  <main class="pagina">
+    <header class="cab">
+      <div>
+        <p class="eyebrow">Índice de Progreso de la Juventud · 2020 a 2024</p>
+        <h1>Índice y prioridades</h1>
+        <p class="intro">El Índice de Progreso de la Juventud resume 45 indicadores sociales y ambientales en un puntaje de 0 a 100 para cada departamento. Muestra qué mejoró y qué empeoró desde 2020. Debajo están las ocho prioridades de política pública que surgen de los datos del Observatorio.</p>
+      </div>
+      <div class="selector-tema" role="group" aria-label="Apariencia">
+        <button type="button" data-tema="claro" aria-pressed="false">Modo claro</button>
+        <button type="button" data-tema="nocturno" aria-pressed="true">Modo nocturno</button>
+      </div>
+    </header>
+    <nav class="saltos" aria-label="En esta página">
+      <a href="#bolivia">Bolivia</a><a href="#departamentos">Por departamento</a><a href="#tendencias">Indicadores del índice</a><a href="#prioridades">Ocho prioridades</a>
+    </nav>
+
+    <section id="bolivia" class="bloque2">
+      <h2>El progreso de la juventud retrocedió desde 2020</h2>
+      <div class="dos">
+        <div class="tarjeta2">
+          <p class="eyebrow">Bolivia, 2024</p>
+          <div class="grande" id="ipj-n"></div>
+          <p id="ipj-s"></p>
+          <div class="dims" id="ipj-dims"></div>
+        </div>
+        <div class="tarjeta2">
+          <p class="eyebrow">Qué mejoró y qué empeoró entre 2020 y 2024</p>
+          <div id="ipj-comp"></div>
+          <p class="nota">Cambio en puntos de cada uno de los doce componentes. Nutrición y Salud se miden sobre todo con registros administrativos de población general (sobrepeso, hipertensión, diabetes); parte de su caída puede deberse a que hoy se registran más casos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="departamentos" class="bloque2">
+      <h2 id="dep-titulo">Puntaje de cada departamento</h2>
+      <div class="dos">
+        <div class="tarjeta2">
+          <p class="ley2"><span><i class="c20"></i>2020</span><span><i class="c24"></i>2024</span><span>Línea vertical: Bolivia en 2024</span></p>
+          <div id="ipj-dep"></div>
+          <p class="nota">Elige un departamento para ver su perfil.</p>
+        </div>
+        <div class="tarjeta2">
+          <p class="eyebrow" id="ipj-pt"></p>
+          <p id="ipj-pd"></p>
+          <div id="ipj-perfil"></div>
+          <p class="acciones" id="ipj-acc"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tendencias" class="bloque2">
+      <h2>Indicadores detrás del índice: cómo cambiaron</h2>
+      <p class="intro">Valores de Bolivia para jóvenes de 18 a 28 años. Se marca "Similar" cuando el cambio es menor a 1,5 puntos.</p>
+      <div class="caja"><table class="tabla2" id="ipj-tend"></table></div>
+    </section>
+
+    <section id="prioridades" class="bloque2">
+      <h2>Ocho prioridades para la política de juventud</h2>
+      <p class="intro">Son los temas donde los datos muestran las brechas más grandes o más jóvenes afectados. Cada prioridad dice qué pasa, qué dice la norma y a quién le toca actuar.</p>
+      <ol class="pindice" id="pindice"></ol>
+      <div id="prios"></div>
+    </section>
+
+    <footer class="pie2">
+      <p id="fuente-ipj"></p>
+      <p>Las cifras de las prioridades vienen del Observatorio (Censo 2024, EDSA 2023, Encuesta de Hogares 2025 y Encuesta Continua de Empleo 4T-2025), salvo las de participación política, que citan su propia fuente. El índice cubre jóvenes de 18 a 28 años, por lo que sus cifras no coinciden exactamente con las del Observatorio (16 a 28 años).</p>
+      <p><a href="descargas.html#ipj">Descargar los datos del índice</a> · <a href="acerca.html">Metodología y cómo citar</a></p>
+    </footer>
+  </main>
+</body>
+</html>

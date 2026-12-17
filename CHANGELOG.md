@@ -2,6 +2,17 @@
 
 Las versiones usan el formato `AAAA.MM.n`. Cada versión congela los resultados publicados: si una cifra cambia, cambia la versión y se explica aquí.
 
+## 2026.12.0 (17 de diciembre de 2026)
+
+Ninguna cifra de los indicadores cambia respecto de 2026.11.0.
+
+### Agregado
+
+- **Índice y prioridades:** nueva pestaña con el Índice de Progreso de la Juventud 2020 y 2024 (Save the Children Bolivia e IISEC-UCB) para Bolivia y cada departamento, sus dimensiones, componentes e indicadores, y las ocho prioridades de política pública. Datos en `vista/datos/ipj.json` y `vista/datos/prioridades.json`.
+- **Reporte por territorio:** `reporte.html` arma el reporte de situación de cualquier municipio o departamento, listo para imprimir o guardar en PDF, con la descarga de sus datos en CSV. Se abre desde la ficha de cada territorio en el mapa.
+- **Datos abiertos:** nueva pestaña para descargar cada indicador (CSV y ficha), los resúmenes por departamento y por municipio, un libro de Excel y el paquete completo en ZIP, con licencia CC BY 4.0. `vista/construir_abiertos.py` los genera en cada publicación.
+- **Fecha de actualización:** todas las páginas muestran la versión de los datos y la fecha de la última actualización (`vista/datos/version.json`). La página de Metodología incluye el calendario de actualización de cada fuente (`vista/datos/calendario.json`).
+
 ## 2026.11.0 (30 de noviembre de 2026)
 
 ### Agregado

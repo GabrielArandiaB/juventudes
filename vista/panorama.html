@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Panorama de indicadores de juventud por departamento para priorizar decisiones">
   <title>Por departamento · Observatorio Plurinacional de la Juventud</title>
-  <link rel="stylesheet" href="style.css?v=20261201">
+  <link rel="stylesheet" href="style.css?v=20261217">
   <style>
     body { height: auto; overflow: auto; }
     .pagina { position: relative; z-index: 1; width: calc(100% - 20px); max-width: 1100px; padding: 18px 0 40px; }
@@ -34,13 +34,15 @@
     .leyenda summary { cursor: pointer; }
     .nav-sec { font-size: 12px; color: var(--muted); }
     .nav-sec a { color: var(--accent); text-decoration: none; }
+    .enlace-reporte { padding: 5px 10px; border-radius: 6px; background: var(--yel, #f5c400); color: #111 !important; font: 600 12px Inter, sans-serif; text-decoration: none; }
   </style>
-  <link rel="stylesheet" href="tema.css?v=20261211">
-  <script src="tema.js?v=20261211"></script>
+  <link rel="stylesheet" href="tema.css?v=20261217">
+  <script src="tema.js?v=20261217"></script>
 </head>
 <body>
 <!-- cabecera -->
-<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html" aria-current="page">Por departamento</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Todos los indicadores</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html" aria-current="page">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html">Metodología</a></nav></div><div class="obs-tri"></div></header>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217" defer></script>
 <!-- /cabecera -->
   <div class="pagina">
     <header>
@@ -58,6 +60,7 @@
       <label>Tema
         <select id="tema"><option value="">Todos</option></select>
       </label>
+      <a id="enlace-reporte" class="enlace-reporte" href="reporte.html">Reporte del departamento en PDF</a>
       <label>Mostrar
         <select id="mostrar">
           <option value="problemas">Indicadores con dirección (mejor/peor)</option>
@@ -125,6 +128,9 @@
     function render() {
       const codigo = deptoSelect.value;
       document.querySelector("#col-depto").textContent = DEPARTAMENTOS[codigo];
+      const enlace = document.querySelector("#enlace-reporte");
+      enlace.href = `reporte.html?nivel=departamento&codigo=${codigo}`;
+      enlace.textContent = `Reporte de ${DEPARTAMENTOS[codigo]} en PDF`;
       const filas = panorama.indicadores
         .filter(i => !i.avisos.includes("revisar_calculo"))
         .filter(i => !temaSelect.value || i.temas.includes(temaSelect.value))

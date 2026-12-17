@@ -1,0 +1,41 @@
+{
+  "nota": "Las fechas de la próxima actualización son estimadas a partir de cuándo publicó el INE las bases de datos de años anteriores. Se confirman cuando el INE publica cada base en su Archivo Nacional de Datos (ANDA).",
+  "proxima_general": "Segundo semestre de 2027",
+  "fuentes": [
+    {
+      "fuente": "Censo de Población y Vivienda",
+      "ultimo_dato": "2024 (marzo)",
+      "nivel": "Municipio",
+      "frecuencia": "Aproximadamente cada 10 años",
+      "proxima": "No hay un nuevo censo programado"
+    },
+    {
+      "fuente": "Encuesta de Hogares",
+      "ultimo_dato": "2025 (segundo semestre)",
+      "nivel": "Departamento",
+      "frecuencia": "Anual",
+      "proxima": "Encuesta de Hogares 2026: segundo semestre de 2027 (la base de 2025 se aprobó a mediados de 2026)"
+    },
+    {
+      "fuente": "Encuesta Continua de Empleo, cuarto trimestre",
+      "ultimo_dato": "Octubre a diciembre de 2025",
+      "nivel": "Departamento",
+      "frecuencia": "Trimestral; el Observatorio usa el cuarto trimestre de cada año",
+      "proxima": "Cuarto trimestre de 2026: segundo semestre de 2027 (la base de 2025 se publicó a mediados de 2026)"
+    },
+    {
+      "fuente": "Encuesta de Demografía y Salud (EDSA)",
+      "ultimo_dato": "2023",
+      "nivel": "Departamento",
+      "frecuencia": "Sin periodicidad fija (la anterior fue en 2016)",
+      "proxima": "Sin fecha anunciada"
+    },
+    {
+      "fuente": "Índice de Progreso de la Juventud (Save the Children e IISEC-UCB)",
+      "ultimo_dato": "2024",
+      "nivel": "Departamento",
+      "frecuencia": "Primera edición, publicada en septiembre de 2026",
+      "proxima": "Sin fecha anunciada"
+    }
+  ]
+}

@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
 
       - name: Instalar Python
         uses: actions/setup-python@v5
@@ -36,7 +38,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependencias
-        run: pip install "pandas>=2.2" numpy
+        run: pip install "pandas>=2.2" numpy openpyxl
 
       - name: Construir índice
         run: python vista/construir_indice.py
@@ -46,6 +48,9 @@ jobs:
 
       - name: Construir portada y mapa
         run: python vista/construir_resumen.py
+
+      - name: Construir datos abiertos y fecha de actualización
+        run: python vista/construir_abiertos.py
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5

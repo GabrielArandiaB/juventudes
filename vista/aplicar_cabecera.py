@@ -13,10 +13,14 @@ PESTANAS = [
     ("index.html", "Inicio"),
     ("datos.html", "Datos y mapa"),
     ("panorama.html", "Por departamento"),
+    ("indice.html", "Índice y prioridades"),
     ("evidencia.html", "Evidencia"),
-    ("catalogo.html", "Todos los indicadores"),
+    ("catalogo.html", "Indicadores"),
+    ("descargas.html", "Datos abiertos"),
     ("acerca.html", "Metodología"),
 ]
+# Páginas sin pestaña propia que también llevan la barra.
+OTRAS = ["reporte.html"]
 
 
 def cabecera(actual: str) -> str:
@@ -31,11 +35,13 @@ def cabecera(actual: str) -> str:
         'alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a>'
         f'<nav class="obs-tabs" aria-label="Secciones del observatorio">{enlaces}</nav>'
         '</div><div class="obs-tri"></div></header>\n'
+        '<p class="obs-actualizado" id="obs-actualizado"></p>'
+        '<script src="actualizacion.js?v=20261217" defer></script>\n'
         "<!-- /cabecera -->"
     )
 
 
-for archivo, _ in PESTANAS:
+for archivo in [a for a, _ in PESTANAS] + OTRAS:
     ruta = VISTA / archivo
     texto = ruta.read_text(encoding="utf-8")
     bloque = cabecera(archivo)

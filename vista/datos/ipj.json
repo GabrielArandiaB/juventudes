@@ -1,0 +1,824 @@
+{
+ "comp": [
+  "Nutrición y Cuidado Médico",
+  "Agua y Saneamiento",
+  "Vivienda",
+  "Seguridad",
+  "Educación Básica",
+  "Información y Comunicación",
+  "Salud",
+  "Calidad Ambiental",
+  "Derechos y Voz",
+  "Libertad y Elección",
+  "Sociedad Inclusiva",
+  "Educación Avanzada"
+ ],
+ "dimn": [
+  "Necesidades Básicas",
+  "Fundamentos del Bienestar",
+  "Oportunidad"
+ ],
+ "nac": {
+  "ipj": [
+   64.8,
+   62.4
+  ],
+  "dim": [
+   [
+    72.6,
+    68.5
+   ],
+   [
+    69.0,
+    66.1
+   ],
+   [
+    53.0,
+    52.5
+   ]
+  ],
+  "comp": [
+   [
+    66.4,
+    30.2
+   ],
+   [
+    67.6,
+    73.1
+   ],
+   [
+    72.3,
+    78.9
+   ],
+   [
+    83.9,
+    92.1
+   ],
+   [
+    60.2,
+    72.4
+   ],
+   [
+    68.4,
+    83.3
+   ],
+   [
+    82.3,
+    56.1
+   ],
+   [
+    65.0,
+    52.7
+   ],
+   [
+    68.2,
+    42.8
+   ],
+   [
+    39.4,
+    57.2
+   ],
+   [
+    50.5,
+    45.5
+   ],
+   [
+    53.8,
+    64.4
+   ]
+  ]
+ },
+ "dep": {
+  "ipj": [
+   [
+    62.8,
+    57.6
+   ],
+   [
+    67.5,
+    61.6
+   ],
+   [
+    66.6,
+    67.3
+   ],
+   [
+    73.0,
+    66.9
+   ],
+   [
+    55.3,
+    59.2
+   ],
+   [
+    67.6,
+    67.2
+   ],
+   [
+    66.0,
+    62.5
+   ],
+   [
+    42.2,
+    47.5
+   ],
+   [
+    55.7,
+    58.2
+   ]
+  ],
+  "comp": [
+   [
+    29.1,
+    88.1,
+    55.3,
+    78.3,
+    61.7,
+    88.7,
+    14.3,
+    91.0,
+    35.2,
+    37.3,
+    43.0,
+    69.5
+   ],
+   [
+    30.3,
+    83.4,
+    74.8,
+    95.6,
+    85.2,
+    94.0,
+    70.8,
+    66.0,
+    12.3,
+    39.6,
+    13.9,
+    73.4
+   ],
+   [
+    29.3,
+    58.0,
+    90.2,
+    92.3,
+    61.0,
+    89.7,
+    49.6,
+    80.1,
+    61.7,
+    59.8,
+    50.0,
+    86.3
+   ],
+   [
+    38.0,
+    70.5,
+    83.0,
+    88.5,
+    78.3,
+    91.5,
+    48.0,
+    87.0,
+    60.5,
+    46.6,
+    23.8,
+    86.7
+   ],
+   [
+    33.0,
+    61.0,
+    55.4,
+    95.0,
+    50.7,
+    83.7,
+    70.8,
+    92.2,
+    60.6,
+    40.8,
+    19.3,
+    47.7
+   ],
+   [
+    28.6,
+    78.2,
+    94.7,
+    83.4,
+    58.3,
+    87.7,
+    40.5,
+    80.2,
+    66.0,
+    64.6,
+    58.0,
+    66.8
+   ],
+   [
+    30.7,
+    80.8,
+    88.3,
+    94.1,
+    75.8,
+    75.2,
+    53.8,
+    9.2,
+    45.8,
+    75.5,
+    69.8,
+    51.2
+   ],
+   [
+    21.8,
+    23.5,
+    42.5,
+    86.4,
+    76.4,
+    44.8,
+    59.3,
+    13.7,
+    58.0,
+    56.6,
+    68.3,
+    18.9
+   ],
+   [
+    25.3,
+    59.0,
+    42.2,
+    76.8,
+    64.8,
+    57.6,
+    72.6,
+    57.3,
+    42.3,
+    77.6,
+    76.6,
+    46.9
+   ]
+  ],
+  "dim": [
+   [
+    62.7,
+    63.9,
+    46.2
+   ],
+   [
+    71.0,
+    79.0,
+    34.8
+   ],
+   [
+    67.5,
+    70.1,
+    64.5
+   ],
+   [
+    70.0,
+    76.2,
+    54.4
+   ],
+   [
+    61.1,
+    74.3,
+    42.1
+   ],
+   [
+    71.2,
+    66.7,
+    63.8
+   ],
+   [
+    73.5,
+    53.5,
+    60.6
+   ],
+   [
+    43.6,
+    48.5,
+    50.5
+   ],
+   [
+    50.8,
+    63.1,
+    60.8
+   ]
+  ]
+ },
+ "indicadores": [
+  {
+   "k": "segal",
+   "n": "Vive en un hogar con seguridad alimentaria",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 47.9,
+   "anio_base": 2021,
+   "nac": 34.2,
+   "dep": [
+    28.6,
+    32.1,
+    31.7,
+    40.0,
+    30.8,
+    46.3,
+    35.9,
+    34.9,
+    33.3
+   ]
+  },
+  {
+   "k": "autom",
+   "n": "Se automedicó en el último año",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": -1,
+   "base": 56.4,
+   "anio_base": 2020,
+   "nac": 76.0,
+   "dep": [
+    52.5,
+    86.8,
+    69.6,
+    84.8,
+    69.2,
+    76.3,
+    76.2,
+    68.7,
+    69.5
+   ]
+  },
+  {
+   "k": "aguam",
+   "n": "Vive en un hogar con fuente de agua mejorada",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 93.9,
+   "anio_base": 2020,
+   "nac": 92.5,
+   "dep": [
+    94.3,
+    91.6,
+    94.1,
+    97.6,
+    86.8,
+    94.3,
+    95.1,
+    80.2,
+    74.3
+   ]
+  },
+  {
+   "k": "comb",
+   "n": "Vive en un hogar que cocina con combustibles limpios",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 94.1,
+   "anio_base": 2021,
+   "nac": 93.3,
+   "dep": [
+    84.0,
+    93.4,
+    93.1,
+    99.1,
+    86.2,
+    94.5,
+    96.9,
+    83.9,
+    88.0
+   ]
+  },
+  {
+   "k": "elec",
+   "n": "Vive en un hogar con electricidad",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 96.9,
+   "anio_base": 2020,
+   "nac": 98.4,
+   "dep": [
+    96.6,
+    98.3,
+    98.9,
+    99.3,
+    98.0,
+    99.5,
+    99.7,
+    92.0,
+    88.6
+   ]
+  },
+  {
+   "k": "vivad",
+   "n": "Vive en una vivienda con materiales adecuados",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 73.8,
+   "anio_base": 2021,
+   "nac": 74.6,
+   "dep": [
+    66.1,
+    70.1,
+    81.0,
+    70.8,
+    56.1,
+    87.9,
+    83.9,
+    40.9,
+    53.2
+   ]
+  },
+  {
+   "k": "resid",
+   "n": "Vive en un hogar con recolección formal de residuos",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 78.1,
+   "anio_base": 2021,
+   "nac": 80.1,
+   "dep": [
+    67.4,
+    75.8,
+    86.5,
+    83.0,
+    71.0,
+    86.7,
+    83.8,
+    73.4,
+    66.0
+   ]
+  },
+  {
+   "k": "hacin",
+   "n": "Vive en hacinamiento (más de dos personas por dormitorio)",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": -1,
+   "base": 38.1,
+   "anio_base": 2021,
+   "nac": 34.5,
+   "dep": [
+    34.1,
+    32.2,
+    26.4,
+    41.6,
+    40.2,
+    27.6,
+    39.6,
+    36.5,
+    33.3
+   ]
+  },
+  {
+   "k": "finsec",
+   "n": "Terminó la secundaria (20 a 28 años)",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 79.1,
+   "anio_base": 2020,
+   "nac": 82.7,
+   "dep": [
+    78.1,
+    89.3,
+    81.4,
+    85.3,
+    74.2,
+    82.8,
+    80.8,
+    82.1,
+    75.8
+   ]
+  },
+  {
+   "k": "brur",
+   "n": "Brecha urbano-rural en la finalización de la secundaria (20 a 28 años)",
+   "fuente": "Encuesta de Hogares",
+   "u": "puntos",
+   "pol": -1,
+   "base": 28.2,
+   "anio_base": 2020,
+   "nac": 26.3,
+   "dep": [
+    32.3,
+    21.0,
+    41.0,
+    17.4,
+    29.2,
+    36.7,
+    23.8,
+    3.2,
+    38.0
+   ]
+  },
+  {
+   "k": "prim",
+   "n": "Mujeres jóvenes con primaria completa",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 94.1,
+   "anio_base": 2020,
+   "nac": 97.7,
+   "dep": [
+    96.8,
+    98.6,
+    96.3,
+    97.4,
+    94.3,
+    97.2,
+    98.7,
+    97.3,
+    99.2
+   ]
+  },
+  {
+   "k": "alfa",
+   "n": "Sabe leer y escribir",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 99.4,
+   "anio_base": 2020,
+   "nac": 99.5,
+   "dep": [
+    99.4,
+    99.7,
+    99.5,
+    99.5,
+    99.1,
+    98.7,
+    99.7,
+    98.9,
+    99.6
+   ]
+  },
+  {
+   "k": "inter",
+   "n": "Usó internet en los últimos tres meses",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 82.7,
+   "anio_base": 2020,
+   "nac": 93.6,
+   "dep": [
+    95.0,
+    94.7,
+    95.8,
+    93.0,
+    94.5,
+    92.0,
+    93.4,
+    79.6,
+    90.5
+   ]
+  },
+  {
+   "k": "cel",
+   "n": "Tiene celular propio",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 92.0,
+   "anio_base": 2020,
+   "nac": 94.3,
+   "dep": [
+    96.4,
+    97.0,
+    96.3,
+    97.8,
+    95.9,
+    94.6,
+    91.7,
+    84.3,
+    85.0
+   ]
+  },
+  {
+   "k": "disp",
+   "n": "Usó computadora, laptop o tablet en los últimos tres meses",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 44.2,
+   "anio_base": 2020,
+   "nac": 45.7,
+   "dep": [
+    46.7,
+    52.2,
+    47.2,
+    50.1,
+    42.3,
+    51.7,
+    40.4,
+    32.5,
+    null
+   ]
+  },
+  {
+   "k": "empvul",
+   "n": "Empleo vulnerable: por cuenta propia o familiar sin remuneración",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": -1,
+   "base": 52.6,
+   "anio_base": 2020,
+   "nac": 46.6,
+   "dep": [
+    57.6,
+    55.1,
+    44.8,
+    44.2,
+    56.9,
+    56.2,
+    35.7,
+    49.5,
+    42.5
+   ]
+  },
+  {
+   "k": "empad",
+   "n": "Empleo adecuado: gana al menos el salario mínimo (económicamente activos)",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 28.4,
+   "anio_base": 2020,
+   "nac": 31.4,
+   "dep": [
+    20.7,
+    22.4,
+    30.4,
+    26.8,
+    24.6,
+    26.8,
+    44.4,
+    27.4,
+    28.8
+   ]
+  },
+  {
+   "k": "mujing",
+   "n": "Mujeres de 24 a 28 años con ingresos propios bajo la línea de pobreza",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": -1,
+   "base": 66.5,
+   "anio_base": 2020,
+   "nac": 59.4,
+   "dep": [
+    72.0,
+    62.5,
+    56.3,
+    69.1,
+    63.1,
+    50.9,
+    57.5,
+    54.2,
+    51.5
+   ]
+  },
+  {
+   "k": "edsup",
+   "n": "Cursa o concluyó educación superior",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": 1,
+   "base": 48.9,
+   "anio_base": 2020,
+   "nac": 50.8,
+   "dep": [
+    49.2,
+    52.8,
+    55.3,
+    54.7,
+    48.4,
+    54.1,
+    47.8,
+    39.3,
+    null
+   ]
+  },
+  {
+   "k": "discr",
+   "n": "Sufrió discriminación en el último año (población general)",
+   "fuente": "Encuesta de Hogares",
+   "u": "%",
+   "pol": -1,
+   "base": 11.7,
+   "anio_base": 2021,
+   "nac": 14.7,
+   "dep": [
+    13.9,
+    23.6,
+    13.7,
+    16.6,
+    17.4,
+    11.4,
+    8.5,
+    8.3,
+    null
+   ]
+  },
+  {
+   "k": "vih",
+   "n": "Nuevos diagnósticos de VIH",
+   "fuente": "Ministerio de Salud (SIMONE)",
+   "u": "por 10.000 jóvenes de 20 a 29 años",
+   "pol": -1,
+   "base": 5.9,
+   "anio_base": 2020,
+   "nac": 7.3,
+   "dep": [
+    5.8,
+    6.4,
+    8.4,
+    6.3,
+    4.9,
+    4.4,
+    8.5,
+    9.4,
+    5.7
+   ]
+  },
+  {
+   "k": "robo",
+   "n": "Denuncias de robo a jóvenes",
+   "fuente": "Observatorio Boliviano de Seguridad Ciudadana",
+   "u": "por 10.000 jóvenes",
+   "pol": 0,
+   "base": 18.3,
+   "anio_base": 2020,
+   "nac": 24.3,
+   "dep": [
+    48.4,
+    9.8,
+    20.0,
+    4.8,
+    12.0,
+    58.0,
+    31.5,
+    38.2,
+    48.5
+   ]
+  },
+  {
+   "k": "parid",
+   "n": "Paridad de género entre concejales de 30 años o menos (2021)",
+   "fuente": "Órgano Electoral Plurinacional",
+   "u": "índice; 1 = paridad",
+   "pol": 1,
+   "base": 0.42,
+   "anio_base": 2020,
+   "nac": 0.42,
+   "dep": [
+    0.25,
+    0.32,
+    0.48,
+    0.92,
+    0.4,
+    0.5,
+    0.41,
+    0.5,
+    0.48
+   ]
+  },
+  {
+   "k": "acred",
+   "n": "Carreras universitarias acreditadas ante ARCU-SUR",
+   "fuente": "CNACU",
+   "u": "%",
+   "pol": 1,
+   "base": 19.2,
+   "anio_base": 2020,
+   "nac": 29.4,
+   "dep": [
+    27.6,
+    27.0,
+    39.2,
+    42.3,
+    11.5,
+    17.9,
+    32.4,
+    0.0,
+    14.3
+   ]
+  }
+ ],
+ "departamentos": [
+  "Chuquisaca",
+  "La Paz",
+  "Cochabamba",
+  "Oruro",
+  "Potosí",
+  "Tarija",
+  "Santa Cruz",
+  "Beni",
+  "Pando"
+ ],
+ "fuente": "Save the Children Bolivia e Instituto de Investigaciones Socio-Económicas (IISEC) de la Universidad Católica Boliviana “San Pablo”, Juventud y Progreso en Bolivia: una primera mirada departamental a través del Índice de Progreso de la Juventud, 2020 a 2024 (septiembre de 2026), e informe metodológico."
+}

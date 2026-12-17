@@ -164,7 +164,8 @@ function mostrarFicha(codigo) {
       <div class="grande">${pct(v)}</div>
       <p class="frase">${esc(`En ${nombre}: ${frase(ind, v).charAt(0).toLowerCase()}${frase(ind, v).slice(1)}`)}</p>
       <p class="compara">${esc(comparacion)}</p>`}
-    ${otros ? `<p class="eyebrow" style="margin-top:18px">Otros datos de ${esc(nombre)}</p><div class="otros">${otros}</div>` : ""}`;
+    ${otros ? `<p class="eyebrow" style="margin-top:18px">Otros datos de ${esc(nombre)}</p><div class="otros">${otros}</div>` : ""}
+    <p class="ficha-acciones"><a class="ficha-boton" href="reporte.html?nivel=${nivel}&codigo=${codigo}">Descargar el reporte de ${esc(nombre ?? codigo)} (PDF)</a></p>`;
   ficha.hidden = false;
 }
 
