@@ -140,14 +140,16 @@ body.portada {
 .panel .eyebrow { margin-top: 8px; }
 .niveles { display: flex; gap: 6px; }
 .nota-nivel { margin: 0; color: var(--muted); font-size: 12px; min-height: 1em; }
-.leyenda { font-size: 12px; color: var(--muted); }
+.leyenda { position: relative; font-size: 12px; color: var(--muted); }
 .leyenda .histo { display: block; width: 100%; height: auto; margin-top: 6px; overflow: visible; }
-.leyenda .histo rect:hover { opacity: .8; }
+.leyenda .histo .zona { cursor: default; }
+.leyenda .histo .punto-dep:focus { outline: none; }
+.leyenda .histo .punto-dep:focus-visible { stroke: var(--foco); stroke-width: 3; }
+.leyenda .leyenda-tip { position: absolute; top: 0; z-index: 3; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--background); color: var(--ink); font-size: 12px; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,.18); pointer-events: none; }
 .leyenda .punto-dep { cursor: pointer; }
 .leyenda .extremos { display: flex; justify-content: space-between; gap: 6px; margin-top: 2px; }
-.leyenda .extremos .ref { color: var(--ink); }
 .leyenda .leyenda-nota { margin: 4px 0 0; font-size: 12px; line-height: 1.35; }
-.leyenda .tri-elegido { color: var(--yel, #f5c400); }
+.leyenda .tri-elegido { display: inline-block; width: 10px; height: 9px; margin-right: 2px; fill: var(--ink); vertical-align: 0; }
 
 /* Selector de indicador con flechas anterior y siguiente */
 .control { display: flex; flex-direction: column; gap: 8px; }
@@ -159,8 +161,9 @@ body.portada {
 }
 .paso:hover { border-color: var(--accent); color: var(--accent); }
 .rank { margin: 0; padding-left: 20px; font-size: 13px; }
-.rank li { margin: 3px 0; cursor: pointer; }
-.rank li:hover { color: var(--accent); }
+.rank li { margin: 1px 0; }
+.rank li button { width: 100%; min-height: 28px; padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rank li button:hover { color: var(--accent); }
 .rank .v { color: var(--muted); }
 
 .ficha {
@@ -245,7 +248,7 @@ body.portada {
   }
   .control.flotante > .eyebrow { display: none; }
   .control.flotante .niveles .chip { flex: 1; }
-  .control.flotante .histo { max-height: 52px; }
+  .control.flotante .histo { max-height: 64px; }
   .control.flotante .leyenda-nota.explica { display: none; }
   .controles { bottom: 12px; left: 12px; }
 }

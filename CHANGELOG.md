@@ -35,6 +35,8 @@ Revisión con las reglas de Impeccable (auditoría, unificar, simplificar y acla
 - **Gráfico de series nacionales:** paleta categórica validada para daltonismo en ambos modos, guía vertical con los valores de todas las líneas al pasar el cursor o con las flechas del teclado, tabla de datos desplegable, rejilla continua y etiquetas en color de texto.
 - **Metodología:** lo esencial primero, en cuatro puntos con enlaces; los detalles técnicos quedan en desplegables al final. La versión y la fecha se leen de los datos publicados, así no quedan desactualizadas.
 - **Ficha técnica:** una sola lista, de lo general (qué mide, a quiénes cubre, fuente) a lo técnico (definición y cálculo), sin desplegables dentro de desplegables.
+- **Mapa y su leyenda:** una sola escala de color (`componentes/escala_mapa.js`) para el mapa 3D y el histograma, validada para daltonismo en los dos modos. El punto medio («como Bolivia») es gris; en modo oscuro la escala se ajusta al fondo y se repinta al cambiar de modo. El histograma tiene 2 px entre barras, la línea de Bolivia con su nombre y valor, un globo al pasar el cursor, un resumen en palabras para lectores de pantalla, y los puntos de los departamentos se eligen también con el teclado.
+- **Tendencias de la tabla de Inicio:** la línea va en gris y solo el último año lleva el color del grupo; la escala vertical tiene un alto mínimo para que un cambio pequeño no parezca un salto.
 - **Textos:** los mensajes de error dicen qué falló y cómo resolverlo, y las listas vacías sugieren el siguiente paso. Si los datos de una página no cargan, aparece un aviso con un botón para volver a cargar.
 
 ## 2026.12.2 (17 de diciembre de 2026)

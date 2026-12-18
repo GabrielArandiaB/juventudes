@@ -4,6 +4,7 @@
 // importmap de la página.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { colorEscala } from "./escala_mapa.js?v=20261218d";
 
 // ---------- TopoJSON mínimo ----------
 function decodificarArcos(topo) {
@@ -39,22 +40,9 @@ function poligonos(topo, objeto, propiedad) {
 }
 
 // ---------- Colores ----------
-const ROJO = new THREE.Color("#d1495b");
-const NEUTRO = new THREE.Color("#e9e4d8");
-const VERDE = new THREE.Color("#2a9d8f");
-const AZUL_CLARO = new THREE.Color("#cfe3f5");
-const AZUL = new THREE.Color("#1d5fa8");
-const GRIS = new THREE.Color("#c9c9c9");
-
+// La escala vive en escala_mapa.js y la comparte la leyenda (portada.js).
 function colorPara(valor, referencia, polaridad, minimo, maximo) {
-  if (valor == null) return GRIS.clone();
-  if (!polaridad) {
-    const t = maximo > minimo ? Math.max(0, Math.min(1, (valor - minimo) / (maximo - minimo))) : 0.5;
-    return AZUL_CLARO.clone().lerp(AZUL, t);
-  }
-  const rango = Math.max(Math.abs(maximo - referencia), Math.abs(referencia - minimo), 1e-6);
-  const t = Math.max(-1, Math.min(1, (valor - referencia) / rango)) * polaridad; // + mejor
-  return t >= 0 ? NEUTRO.clone().lerp(VERDE, t) : NEUTRO.clone().lerp(ROJO, -t);
+  return new THREE.Color(colorEscala(valor, referencia, polaridad, minimo, maximo));
 }
 
 // ---------- Mapa ----------
@@ -109,7 +97,7 @@ export function crearMapa3D(contenedor, { topoMunicipios, topoDepartamentos, alS
       });
       if (!formas.length) return;
       const geometria = new THREE.ExtrudeGeometry(formas, { depth: 1, bevelEnabled: false });
-      const material = new THREE.MeshLambertMaterial({ color: GRIS.clone() });
+      const material = new THREE.MeshLambertMaterial({ color: colorPara(null) });
       const malla = new THREE.Mesh(geometria, material);
       malla.scale.z = 0.05;
       malla.userData = { codigo, objetivo: 0.05 };

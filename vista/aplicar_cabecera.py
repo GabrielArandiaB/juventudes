@@ -22,7 +22,7 @@ PESTANAS = [
 # Páginas sin pestaña propia que también llevan la barra.
 OTRAS = ["reporte.html"]
 # Versión para renovar la caché del navegador de los archivos comunes.
-VERSION = "20261218c"
+VERSION = "20261218d"
 # Fuentes: se piden con <link> en el <head> (en paralelo) y no con @import
 # dentro del CSS, que obliga a descargarlas una después de otra.
 FUENTES = (
@@ -89,3 +89,9 @@ for archivo in [a for a, _ in PESTANAS] + OTRAS:
     texto = re.sub(r'\?v=2026\d{4}[a-z]?', f"?v={VERSION}", texto)
     ruta.write_text(texto, encoding="utf-8")
     print("cabecera en", archivo)
+
+# Los módulos que importan la escala de color del mapa llevan la misma versión.
+for modulo in ["portada.js", "componentes/mapa3d.js"]:
+    ruta = VISTA / modulo
+    texto = re.sub(r'escala_mapa\.js\?v=[0-9a-z]+', f"escala_mapa.js?v={VERSION}", ruta.read_text(encoding="utf-8"))
+    ruta.write_text(texto, encoding="utf-8")

@@ -61,16 +61,23 @@ function filaCambio(ind) {
   return { ind, serie, antes, ahora, dif, grupo };
 }
 
+// Mini serie de tendencia (como en una tarjeta de cifra): la línea va en gris y solo
+// el último año lleva el color del grupo. La escala vertical tiene un alto mínimo
+// (20% del valor medio) para que un cambio pequeño no parezca un salto grande.
 function miniSerie(serie, grupo) {
   const xs = serie.map(p => p.anio), vs = serie.map(p => p.v);
-  const [x0, x1, v0, v1] = [Math.min(...xs), Math.max(...xs), Math.min(...vs), Math.max(...vs)];
-  const x = a => 3 + (a - x0) / Math.max(1, x1 - x0) * 74;
-  const y = v => 19 - (v1 > v0 ? (v - v0) / (v1 - v0) : 0.5) * 16;
-  const color = { mejora: "var(--grn2)", empeora: "#ff6b63", otros: "#6fa8e8", igual: "var(--soft)" }[grupo];
+  const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+  const medio = vs.reduce((a, b) => a + b, 0) / vs.length;
+  const alto = Math.max(Math.max(...vs) - Math.min(...vs), Math.abs(medio) * 0.2, 1e-9);
+  const centro = (Math.max(...vs) + Math.min(...vs)) / 2;
+  const v0 = centro - alto / 2;
+  const x = a => 4 + (a - x0) / Math.max(1, x1 - x0) * 72;
+  const y = v => 18 - (v - v0) / alto * 14;
+  const color = { mejora: "var(--texto-bien)", empeora: "var(--texto-mal)", otros: "var(--texto-info)", igual: "var(--soft)" }[grupo];
   const ultimo = serie[serie.length - 1];
   return `<svg class="mini" viewBox="0 0 84 22" aria-hidden="true">
-    <polyline points="${serie.map(p => `${x(p.anio).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"></polyline>
-    <circle cx="${x(ultimo.anio).toFixed(1)}" cy="${y(ultimo.v).toFixed(1)}" r="2.4" fill="${color}"></circle></svg>`;
+    <polyline points="${serie.map(p => `${x(p.anio).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline>
+    <circle cx="${x(ultimo.anio).toFixed(1)}" cy="${y(ultimo.v).toFixed(1)}" r="3.5" fill="${color}" stroke="var(--panel)" stroke-width="1.5"></circle></svg>`;
 }
 
 const filasCambio = resumen.indicadores.map(filaCambio).filter(Boolean);
