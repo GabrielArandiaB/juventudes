@@ -1,0 +1,33 @@
+{
+  "codigo": "I161",
+  "nombre": "Abandono escolar en secundaria por departamento: serie 2000–2022",
+  "objetivo": "Ver, departamento por departamento, cómo bajó el abandono del colegio en dos décadas y dónde sigue siendo más alto.",
+  "definicion_conceptual": "Porcentaje de estudiantes inscritos en secundaria que abandonaron el colegio durante la gestión.",
+  "poblacion_objetivo": "Estudiantes de secundaria del subsistema de educación regular (fiscal, de convenio y privado).",
+  "descripcion_operativa": "Tasa de abandono publicada por UDAPE por departamento y sexo. Para sumar departamentos y sexos, los abandonos se estiman como tasa × matrícula de secundaria del mismo año / 100. El total de Bolivia así calculado coincide con el oficial (diferencia menor a 0,15 puntos).",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Ministerio de Educación, Sistema de Información Educativa, publicado por la Unidad de Análisis de Políticas Sociales y Económicas (UDAPE) en el Dossier de Estadísticas Sociales y Económicas, volumen 33 (2023), capítulo VII, cuadros 7.3.4 (tasa de abandono) y 7.3.2 (alumnos matriculados). Consultado en diciembre de 2026.",
+  "fuente_corta": "UDAPE, Dossier 2023 (Min. Educación)",
+  "credito": "del Ministerio de Educación publicados por UDAPE",
+  "desagregaciones": [
+    "código de departamento",
+    "sexo",
+    "año"
+  ],
+  "temas": [
+    "educacion_formacion"
+  ],
+  "espacios_politica": [
+    "permanencia_conclusion_educativa"
+  ],
+  "campos": {
+    "gestion": "Gestión escolar.",
+    "codigo_departamento": "Código del departamento (1 a 9).",
+    "sexo": "mujer u hombre.",
+    "numerador": "Abandonos estimados (tasa × matrícula / 100).",
+    "denominador": "Matrícula de secundaria.",
+    "valor": "Tasa de abandono en porcentaje."
+  },
+  "metodo": "Registro administrativo del Ministerio de Educación. Falta 2020 (año de la pandemia, sin tasa publicada); 2022 es preliminar. La reforma de la Ley 070 (2010) cambió la estructura de los niveles: la secundaria pasó de 4 a 6 años desde 2011, lo que explica parte de la caída del abandono alrededor de 2009-2011. Complementa al indicador i160 (unidades educativas, gestión 2026)."
+}

@@ -1,0 +1,32 @@
+{
+  "codigo": "I178",
+  "nombre": "Nuevas infecciones por VIH en jóvenes de 15 a 24 años: serie 2000–2024 (ONUSIDA)",
+  "objetivo": "Seguir la epidemia de VIH entre los jóvenes, con una estimación que no depende de cuántas pruebas se hacen.",
+  "definicion_conceptual": "Número estimado de nuevas infecciones por VIH en el año por cada 100.000 personas de 15 a 24 años que no tenían el virus.",
+  "poblacion_objetivo": "Personas de 15 a 24 años sin VIH.",
+  "descripcion_operativa": "Estimaciones de ONUSIDA (indicador 3.3.1 de los ODS) publicadas por cada 1.000 personas no infectadas; aquí se multiplican por 100 para expresarlas por cada 100.000. Se incluye la tasa de todas las edades para comparar.",
+  "unidad_medida": "Por cada 100.000 personas no infectadas",
+  "unidad_corta": " por 100.000",
+  "fuente": "ONUSIDA, estimaciones de VIH 2025, publicadas en la base de datos mundial de indicadores de los ODS de las Naciones Unidas (indicador 3.3.1). Consultado en diciembre de 2026.",
+  "fuente_corta": "ONUSIDA, ODS 3.3.1",
+  "credito": "de ONUSIDA (base mundial de los ODS)",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "sexo",
+    "grupo de edad",
+    "año"
+  ],
+  "temas": [
+    "sexualidad_reproduccion_familia"
+  ],
+  "espacios_politica": [
+    "autonomia_sexual_reproductiva"
+  ],
+  "campos": {
+    "gestion": "Año.",
+    "sexo": "mujer, hombre o total.",
+    "grupo": "total es 15 a 24 años; «todas las edades» sirve para comparar.",
+    "valor": "Nuevas infecciones por cada 100.000 personas no infectadas."
+  },
+  "metodo": "Son estimaciones de un modelo (Spectrum) que combina la vigilancia del Ministerio de Salud con supuestos sobre la epidemia: no son casos diagnosticados. Por eso cambian cuando ONUSIDA actualiza el modelo; cada año se revisa toda la serie."
+}

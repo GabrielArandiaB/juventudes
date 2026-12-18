@@ -1,0 +1,32 @@
+{
+  "codigo": "I171",
+  "nombre": "Años de estudio de los jóvenes de 15 a 24 años: serie 2000–2025 (CEPAL)",
+  "objetivo": "Ver cuánto aumentó la escolaridad de los jóvenes y si se cerró la distancia entre el campo y la ciudad.",
+  "definicion_conceptual": "Promedio de años de estudio aprobados por las personas de 15 a 24 años.",
+  "poblacion_objetivo": "Personas de 15 a 24 años.",
+  "descripcion_operativa": "Promedio publicado por la CEPAL para Bolivia, por sexo y área.",
+  "unidad_medida": "Años de estudio (promedio)",
+  "unidad_corta": " años",
+  "fuente": "Comisión Económica para América Latina y el Caribe (CEPAL), CEPALSTAT, a partir de las Encuestas de Hogares del INE procesadas por CEPAL (Banco de Datos de Encuestas de Hogares, BADEHOG). Consultado en diciembre de 2026. Indicador «Años de educación de la población de 15 a 24 años, por sexo y área».",
+  "fuente_corta": "CEPAL, CEPALSTAT",
+  "credito": "de la CEPAL (CEPALSTAT), con Encuestas de Hogares del INE",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "sexo",
+    "área",
+    "año"
+  ],
+  "temas": [
+    "educacion_formacion"
+  ],
+  "espacios_politica": [
+    "permanencia_conclusion_educativa"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "sexo": "mujer, hombre o total.",
+    "area": "urbana, rural o total.",
+    "valor": "Años de estudio en promedio."
+  },
+  "metodo": "Es un promedio, no un porcentaje. Doce años equivalen a la secundaria completa. Muchos jóvenes de 15 a 24 todavía estudian, así que el promedio sigue subiendo con la edad."
+}

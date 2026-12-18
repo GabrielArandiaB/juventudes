@@ -204,7 +204,8 @@ def serie_registro(todos: pd.DataFrame, factor: int) -> dict:
     """Serie anual de Bolivia y cada departamento para registros administrativos (sin margen de error)."""
     serie = {}
     for gestion, datos in todos.groupby("gestion"):
-        dep = datos["codigo_municipio"].astype(int) // 10000
+        dep = (datos["codigo_departamento"].astype(int) if "codigo_departamento" in datos
+               else datos["codigo_municipio"].astype(int) // 10000)
         g = datos.assign(_d=dep).groupby("_d")[["numerador", "denominador"]].sum()
         den = datos["denominador"].sum()
         serie[str(int(gestion))] = {
@@ -214,6 +215,40 @@ def serie_registro(todos: pd.DataFrame, factor: int) -> dict:
                              for c, f in g.iterrows() if f.denominador > 0},
         }
     return {"_": serie}
+
+
+MEDIDAS = {"gestion", "numerador", "denominador", "valor"}
+
+
+def es_nacional(ficha: dict) -> bool:
+    """Series que solo existen para Bolivia (organismos internacionales): una fila por año y desagregación."""
+    return ficha.get("nivel") == "nacional"
+
+
+def totales_nacionales(todos: pd.DataFrame, ficha: dict) -> pd.Series:
+    """Valor de Bolivia por año (la fila con todas las desagregaciones en «total»), sin los años proyectados."""
+    dims = [c for c in todos.columns if c not in MEDIDAS]
+    tot = todos[(todos[dims].astype(str) == "total").all(axis=1)] if dims else todos
+    serie = tot.set_index("gestion")["valor"].sort_index()
+    if ficha.get("proyeccion_desde"):
+        serie = serie[serie.index < int(ficha["proyeccion_desde"])]
+    return serie
+
+
+def brechas_nacionales(todos: pd.DataFrame, anio: int) -> dict:
+    """Diferencia mujer − hombre y rural − urbana en el último año, con las demás desagregaciones en total."""
+    dims = [c for c in todos.columns if c not in MEDIDAS]
+    datos = todos[todos["gestion"] == anio]
+    salida = {}
+    for dim, (a, b) in {"area": ("rural", "urbana"), "sexo": ("mujer", "hombre")}.items():
+        if dim not in dims:
+            continue
+        otras = [c for c in dims if c != dim]
+        sub = datos[(datos[otras].astype(str) == "total").all(axis=1)] if otras else datos
+        va, vb = sub.loc[sub[dim] == a, "valor"], sub.loc[sub[dim] == b, "valor"]
+        if len(va) and len(vb):
+            salida[dim] = {"diferencia": round(float(va.iloc[0] - vb.iloc[0]), 1), "confiable": True}
+    return salida
 
 
 def perfil_departamental(datos: pd.DataFrame, factor: int = 100) -> pd.Series | None:
@@ -247,11 +282,35 @@ def construir_panorama(calidad: dict, nombres: dict) -> dict:
         if slug not in lectura.index:
             continue
         datos = pd.read_csv(carpeta / "resultados.csv")
+        ficha = json.loads((carpeta / "ficha.json").read_text(encoding="utf-8"))
+        extras_ficha = {k: ficha[k] for k in ("fuente_corta", "unidad_corta", "credito", "unidad_medida") if ficha.get(k)}
+        if es_nacional(ficha):
+            serie_bo = totales_nacionales(datos, ficha)
+            ultimo = int(serie_bo.index.max())
+            filas.append({
+                "slug": slug,
+                "nombre": lectura.loc[slug, "nombre_corto"],
+                "polaridad": int(lectura.loc[slug, "polaridad"]),
+                "temas": ficha.get("temas", []),
+                "fuente": ficha["fuente"],
+                "gestion": ultimo,
+                "encuesta": False,
+                "escala": 100,
+                "registro": False,
+                "nacional": True,
+                "bolivia": round(float(serie_bo.iloc[-1]), 2),
+                "personas": None,
+                "departamentos": {},
+                "brechas": brechas_nacionales(datos, ultimo),
+                "avisos": [],
+                "cambio": None,
+                **extras_ficha,
+            })
+            continue
         if not tabla_simple(datos):
             continue
         datos = datos[datos["gestion"] == datos["gestion"].max()].copy()
         serie = calidad[slug].get("serie", {}).get("_")
-        ficha = json.loads((carpeta / "ficha.json").read_text(encoding="utf-8"))
         if "codigo_departamento" in datos:
             datos["_d"] = datos["codigo_departamento"].astype(int)
         else:
@@ -299,6 +358,7 @@ def construir_panorama(calidad: dict, nombres: dict) -> dict:
             "brechas": brechas,
             "avisos": [a["tipo"] for a in calidad[slug]["avisos"]],
             "cambio": cambio(serie) if serie else None,
+            **extras_ficha,
         })
     return {"indicadores": filas}
 
@@ -318,6 +378,15 @@ def main() -> None:
         entrada: dict = {"gestiones": sorted(int(g) for g in todos["gestion"].unique())}
         if escala(ficha) != 100:
             entrada["escala"] = escala(ficha)
+        if es_nacional(ficha):
+            serie_bo = totales_nacionales(todos, ficha)
+            entrada["nacional"] = True
+            if len(serie_bo) > 1:
+                entrada["serie"] = {"_": {str(int(g)): {"bolivia": {"valor": round(float(v), 2), "n": None, "nivel": None},
+                                                       "departamento": {}} for g, v in serie_bo.items()}}
+            entrada["avisos"] = []
+            calidad[slug] = entrada
+            continue
         es_encuesta = {"observaciones", "numerador", "denominador", "cv"} <= set(datos.columns)
         if es_encuesta:
             extras = [c for c in datos.columns if c not in CATEGORICAS_EXCLUIDAS]
@@ -354,7 +423,7 @@ def main() -> None:
             }
         else:
             nacional = valor_nacional_censo(datos, escala(ficha))
-            if todos["gestion"].nunique() > 1 and tabla_simple(todos) and "codigo_municipio" in todos:
+            if todos["gestion"].nunique() > 1 and tabla_simple(todos) and ({"codigo_municipio", "codigo_departamento"} & set(todos)):
                 entrada["serie"] = serie_registro(todos, escala(ficha))
         avisos = []
         perfil = perfil_departamental(datos, escala(ficha))

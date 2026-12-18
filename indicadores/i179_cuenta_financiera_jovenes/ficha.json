@@ -1,0 +1,30 @@
+{
+  "codigo": "I179",
+  "nombre": "Jóvenes de 15 a 24 años con una cuenta financiera: 2011–2024 (Banco Mundial, Global Findex)",
+  "objetivo": "Medir la inclusión financiera de los jóvenes y compararla con la de los adultos.",
+  "definicion_conceptual": "Porcentaje de personas de 15 a 24 años que tienen una cuenta en un banco u otra institución financiera, o una cuenta de dinero móvil.",
+  "poblacion_objetivo": "Personas de 15 a 24 años.",
+  "descripcion_operativa": "Valores de la encuesta Global Findex del Banco Mundial (indicador 8.10.2 de los ODS) para jóvenes de 15 a 24 años y para personas de 25 años o más.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Banco Mundial, Global Findex Database 2025, publicada en la base de datos mundial de indicadores de los ODS de las Naciones Unidas (indicador 8.10.2). Consultado en diciembre de 2026.",
+  "fuente_corta": "Banco Mundial, Global Findex",
+  "credito": "del Banco Mundial (Global Findex)",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "grupo de edad",
+    "año"
+  ],
+  "temas": [
+    "calidad_empleo_ingresos"
+  ],
+  "espacios_politica": [
+    "independencia_economica_residencial"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta (2011, 2014, 2017, 2021 y 2024).",
+    "grupo": "total es 15 a 24 años; «25 o más» sirve para comparar.",
+    "valor": "Porcentaje con cuenta."
+  },
+  "metodo": "Global Findex entrevista a unas 1.000 personas por país en cada ronda: el valor de los jóvenes tiene un margen de error de varios puntos."
+}

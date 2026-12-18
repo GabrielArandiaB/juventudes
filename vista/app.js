@@ -457,7 +457,7 @@ function resultsTable(rows, fieldDescriptions = {}, slug) {
   return section;
 }
 
-async function visualizations(config, rows, version = "") {
+async function visualizations(config, rows, version = "", todas = rows) {
   if (!config) return null;
   const section = document.createElement("section");
   section.className = "visualizations";
@@ -469,7 +469,7 @@ async function visualizations(config, rows, version = "") {
       component.style.minWidth = `${modulo.layout.minWidth}px`;
       component.style.minHeight = `${modulo.layout.minHeight}px`;
     }
-    component.append(await modulo.render({ rows, ...definition, version }));
+    component.append(await modulo.render({ rows, todas, ...definition, version }));
     section.append(component);
   }
   return section;
@@ -477,7 +477,7 @@ async function visualizations(config, rows, version = "") {
 
 async function actualizarVisualizaciones(version = "") {
   if (!datasetActivo?.article.classList.contains("open")) return;
-  const section = await visualizations(datasetActivo.config, filtrarTramo(datasetActivo.rows), version);
+  const section = await visualizations(datasetActivo.config, filtrarTramo(datasetActivo.rows), version, datasetActivo.todas);
   const nota = datasetActivo.article.querySelector(".tramo-nota");
   if (nota) {
     nota.hidden = tramoActivo === "16-28" || !datasetActivo.rows.some(row => row.edad !== undefined);
@@ -534,7 +534,7 @@ async function openDataset(article, indicator) {
     metadata.append(metadataMarkup(ficha, indicator.slug));
     let visualizationSection = null;
     try {
-      visualizationSection = await visualizations(config, filtrarTramo(objects));
+      visualizationSection = await visualizations(config, filtrarTramo(objects), "", todas);
     } catch (error) {
       console.error(error);
     }
@@ -549,7 +549,8 @@ async function openDataset(article, indicator) {
     if (visualizationSection && visualizationSection.childElementCount) {
       content.append(visualizationSection);
     }
-    const seccionSerie = serieMarkup(indicator.slug);
+    // Las series nacionales ya muestran su evolución en el gráfico de líneas.
+    const seccionSerie = calidad.indicadores[indicator.slug]?.nacional ? null : serieMarkup(indicator.slug);
     if (seccionSerie) content.append(seccionSerie);
     const tecnico = document.createElement("div");
     tecnico.className = "tecnico";
@@ -558,7 +559,7 @@ async function openDataset(article, indicator) {
     if (seccionCalidad) tecnico.append(desplegable("Precisión del dato y advertencias", seccionCalidad));
     tecnico.append(desplegable("Tabla de datos y descarga", resultsTable(rows, ficha.campos, indicator.slug)));
     content.append(tecnico);
-    datasetActivo = { article, config, ficha, indicator, rows: objects };
+    datasetActivo = { article, config, ficha, indicator, rows: objects, todas };
     article.dataset.loaded = "true";
   } catch (error) {
     content.innerHTML = "";

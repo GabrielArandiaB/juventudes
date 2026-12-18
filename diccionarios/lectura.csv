@@ -123,3 +123,22 @@ i157_lesiones_autoinfligidas_adolescentes,0,"Atenciones por lesiones autoinfligi
 i158_consumo_sustancias_adolescentes,0,"Atenciones por consumo de sustancias (15 a 19 años, por 10.000)",por 10.000
 i159_primaria_completa_15_24_censos,1,Primaria completa a los 15 a 24 años (censos 2012 y 2024),%
 i160_abandono_secundaria_unidades,-1,Abandono escolar en colegios de secundaria,%
+i161_abandono_secundaria_departamentos,-1,Abandono escolar en secundaria (serie por departamento),%
+i162_termino_secundaria_departamentos,1,Terminan sexto de secundaria a tiempo (17 años),%
+i163_hechos_transito_adolescentes,-1,"Atenciones por hechos de tránsito (15 a 19 años, por 10.000)",por 10.000
+i164_violencia_sexual_adolescentes,0,"Atenciones por violencia sexual (15 a 19 años, por 10.000)",por 10.000
+i165_anticoncepcion_adolescentes,0,"Nuevas usuarias de anticonceptivos (mujeres de 15 a 19 años, por 10.000)",por 10.000
+i166_desempleo_juvenil_oit,-1,Desempleo de jóvenes de 15 a 29 años (serie OIT),%
+i167_informalidad_juvenil_oit,-1,Empleo informal de jóvenes de 15 a 29 años (serie OIT),%
+i168_pobreza_jovenes_cepal,-1,Jóvenes de 15 a 24 años en pobreza (serie CEPAL),%
+i169_pobreza_extrema_jovenes_cepal,-1,Jóvenes de 15 a 24 años en pobreza extrema (serie CEPAL),%
+i170_no_estudian_ni_ocupados_cepal,-1,Jóvenes de 15 a 24 años que no estudian ni están ocupados (serie CEPAL),%
+i171_anios_estudio_15_24_cepal,1,Años de estudio de jóvenes de 15 a 24 años (serie CEPAL),años
+i172_asistencia_educativa_quintil_cepal,1,"Jóvenes de 20 a 24 años que estudian, por ingreso (serie CEPAL)",%
+i173_aporte_pensiones_jovenes_cepal,1,Jóvenes ocupados que aportan a la jubilación (serie CEPAL),%
+i174_sin_ingresos_propios_cepal,-1,Jóvenes de 15 a 24 años sin ingresos propios (serie CEPAL),%
+i175_intencion_migrar_jovenes,0,Jóvenes que pensaron en emigrar (Latinobarómetro),%
+i176_peso_juventud_proyeccion,0,"Peso de la juventud de 15 a 29 años, con proyecciones",%
+i177_conclusion_secundaria_unesco,1,"Conclusión de la secundaria (ODS 4.1.2, UNESCO)",%
+i178_nuevas_infecciones_vih_15_24,-1,Nuevas infecciones por VIH en jóvenes de 15 a 24 años (por 100.000),por 100.000
+i179_cuenta_financiera_jovenes,1,Jóvenes de 15 a 24 años con cuenta financiera (Findex),%

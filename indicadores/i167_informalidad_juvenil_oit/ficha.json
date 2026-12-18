@@ -1,0 +1,34 @@
+{
+  "codigo": "I167",
+  "nombre": "Empleo informal de jóvenes de 15 a 29 años: serie 2008–2025 (OIT)",
+  "objetivo": "Mostrar cuántos jóvenes que trabajan lo hacen sin protección (empleo informal) y cómo cambió en el tiempo.",
+  "definicion_conceptual": "Porcentaje de personas ocupadas de 15 a 29 años cuyo empleo es informal según la definición de la OIT: sin seguridad social ni contrato registrado, o en unidades económicas no registradas.",
+  "poblacion_objetivo": "Personas ocupadas de 15 a 29 años, en todo el país.",
+  "descripcion_operativa": "Ocupados con empleo informal de 15 a 29 años entre todos los ocupados de 15 a 29 años, con las cifras en miles por tramo de cinco años que publica la OIT. Se incluye la tasa de 30 años o más para comparar.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Organización Internacional del Trabajo (OIT), ILOSTAT: empleo informal y empleo total por sexo y edad, a partir de los microdatos de las encuestas del INE armonizados por la OIT. Consultado en diciembre de 2026.",
+  "fuente_corta": "OIT, ILOSTAT",
+  "credito": "de la OIT (ILOSTAT), con encuestas del INE",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "tramo de edad",
+    "sexo",
+    "año"
+  ],
+  "temas": [
+    "calidad_empleo_ingresos"
+  ],
+  "espacios_politica": [
+    "trabajo_digno_proteccion_social"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "grupo": "Tramo de edad; total es 15 a 29 años y «30 o más» es la comparación con los adultos.",
+    "sexo": "mujer, hombre o total.",
+    "numerador": "Personas ocupadas con empleo informal.",
+    "denominador": "Personas ocupadas.",
+    "valor": "Porcentaje de empleo informal."
+  },
+  "metodo": "Definición de empleo informal de la 17.ª Conferencia Internacional de Estadísticos del Trabajo, aplicada por la OIT a los microdatos. Faltan 2010, 2020 y 2021, que la OIT no publica para este indicador. Rango de edad de la OIT (15 a 29), distinto del de la Ley 342 (16 a 28)."
+}

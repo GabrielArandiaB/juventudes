@@ -1,0 +1,30 @@
+{
+  "codigo": "I175",
+  "nombre": "Jóvenes de 18 a 29 años que pensaron en irse a vivir a otro país: serie 2002–2024 (Latinobarómetro, CEPAL)",
+  "objetivo": "Medir el deseo de emigrar de los jóvenes, comparado con el de otras edades.",
+  "definicion_conceptual": "Porcentaje de personas de 18 a 29 años que respondieron que pensaron en irse a vivir a otro país.",
+  "poblacion_objetivo": "Personas de 18 a 29 años en las ciudades y pueblos que cubre la encuesta Latinobarómetro.",
+  "descripcion_operativa": "Valores de la encuesta Latinobarómetro publicados por la CEPAL para Bolivia, por grupo de edad.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Corporación Latinobarómetro, encuesta anual de opinión, publicada por la CEPAL en CEPALSTAT (indicador «Población que ha pensado en migrar a otro país, por grupo de edad»). Consultado en diciembre de 2026.",
+  "fuente_corta": "Latinobarómetro (CEPAL)",
+  "credito": "de Latinobarómetro, publicados por la CEPAL",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "grupo de edad",
+    "año"
+  ],
+  "temas": [
+    "autonomia_economica_vivienda"
+  ],
+  "espacios_politica": [
+    "independencia_economica_residencial"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "grupo": "total es 18 a 29 años; los otros grupos sirven para comparar.",
+    "valor": "Porcentaje que pensó en emigrar."
+  },
+  "metodo": "Es una encuesta de opinión con unas 1.200 entrevistas por año en todo el país: cada grupo de edad tiene pocos casos, así que una diferencia de pocos puntos entre años no es concluyente. No hay datos de 2012, 2014, 2019, 2021 ni 2022."
+}

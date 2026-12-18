@@ -107,13 +107,22 @@ class Indicador:
     area: dict[str, tuple[float, bool]] = field(default_factory=dict)
     serie: list[tuple[int, float, float | None, bool]] = field(default_factory=list)
     u: str = "%"
+    nacional: bool = False
+    credito: str | None = None
+    medida_ficha: str | None = None
 
     def v(self, x: float, d: int = 1) -> str:
         return f"{fmt(x, d)}%" if self.u == "%" else f"{fmt(x, d)}"
 
     @property
     def medida(self) -> str:
+        if self.medida_ficha:
+            return self.medida_ficha
         return "Porcentaje" if self.u == "%" else "Atenciones por cada 10.000 adolescentes de 15 a 19 años"
+
+    @property
+    def unidad_cambio(self) -> str:
+        return "puntos" if self.u == "%" else self.u.strip()
 
 
 class Datos:
@@ -137,10 +146,15 @@ class Datos:
             slug=slug, nombre=r["nombre"], polaridad=int(r["polaridad"] or 0), fuente=r["fuente"], anio=int(r["anio"]),
             encuesta=bool(r["encuesta"]), bolivia=r["bolivia"],
             dep={c: (d["v"], d["ok"]) for c, d in r["dep"].items()}, mun=r.get("mun"), u=r.get("u", "%").strip() or "%",
+            nacional=bool(r.get("nacional")), credito=r.get("credito"), medida_ficha=r.get("medida"),
         )
+        if ind.u != "%":
+            ind.u = " " + ind.u
         cal = self.calidad.get(slug, {})
         grupos = (cal.get("encuesta") or {}).get("grupos", {}).get("_", {})
-        if grupos:
+        if ind.nacional:
+            self._brechas_nacionales(ind)
+        elif grupos:
             for dim in ("sexo", "area"):
                 getattr(ind, dim).update({k: (x["valor"], x["nivel"] in CONFIABLES) for k, x in grupos.get(dim, {}).items()
                                           if x.get("valor") is not None})
@@ -151,6 +165,19 @@ class Datos:
             if b and b.get("valor") is not None and b.get("nivel") != "insuficiente":
                 ind.serie.append((int(anio), b["valor"], b.get("cv"), b["nivel"] in CONFIABLES))
         return ind
+
+    @staticmethod
+    def _brechas_nacionales(ind: Indicador) -> None:
+        """Último año de una serie nacional: valores por sexo y por área, con lo demás en total."""
+        tabla = pd.read_csv(INDICADORES / ind.slug / "resultados.csv")
+        tabla = tabla[tabla["gestion"] == ind.anio]
+        dims = [c for c in tabla.columns if c not in {"gestion", "numerador", "denominador", "valor"}]
+        for dim in ("sexo", "area"):
+            if dim not in dims:
+                continue
+            otras = [c for c in dims if c != dim]
+            sub = tabla[(tabla[otras].astype(str) == "total").all(axis=1)] if otras else tabla
+            getattr(ind, dim).update({k: (float(v), True) for k, v in zip(sub[dim], sub["valor"]) if k != "total"})
 
     @staticmethod
     def _brechas_censo(ind: Indicador) -> None:
@@ -192,7 +219,7 @@ def encabezado(fig, ind: Indicador, subtitulo: str, titulo: bool) -> None:
 def pie(fig, ind: Indicador, titulo: bool, extra: str = "") -> None:
     if not titulo:
         return
-    origen = "del Ministerio de Salud y Deportes" if ind.fuente.startswith("SNIS") else "del INE"
+    origen = ind.credito or ("del Ministerio de Salud y Deportes" if ind.fuente.startswith("SNIS") else "del INE")
     texto = f"Fuente: Observatorio Plurinacional de la Juventud, con datos {origen} ({ind.fuente}).{(' ' + extra) if extra else ''}"
     fig.text(0.01, -0.02, envolver(texto, 120), ha="left", va="top", fontsize=7.5, color=SUAVE, style="italic")
     for k, c in enumerate(TRICOLOR):
@@ -274,7 +301,7 @@ def grafico_brechas(d: Datos, ind: Indicador, ruta: Path, titulo: bool = True) -
     for g, items in grupos:
         a, b = items[0], items[1]
         if a[2] and b[2]:
-            textos.append(f"{a[0].lower()} {fmt(abs(a[1] - b[1]))} {'puntos' if ind.u == '%' else 'por 10.000'} {'más' if a[1] > b[1] else 'menos'} que {b[0].lower()}")
+            textos.append(f"{a[0].lower()} {fmt(abs(a[1] - b[1]))} {ind.unidad_cambio} {'más' if a[1] > b[1] else 'menos'} que {b[0].lower()}")
     encabezado(fig, ind, f"Brechas por sexo y área, {ind.anio}" + (f": {'; '.join(textos)}." if textos else "."), titulo)
     pie(fig, ind, titulo, "* Cifra de encuesta poco precisa." if any(not f[3] for f in filas) else "")
     fig.savefig(ruta)
@@ -292,11 +319,17 @@ def grafico_serie(d: Datos, ind: Indicador, ruta: Path, titulo: bool = True) -> 
     if not np.isnan(cvs).all():
         err = 1.96 * np.nan_to_num(cvs) * vals
         ax.fill_between(anios, vals - err, vals + err, color=TINTA, alpha=0.12, lw=0, label="Rango probable (95%)")
-    ax.plot(anios, vals, color=TINTA, lw=2.2, marker="o", ms=6, zorder=3, label="Bolivia")
+    ax.plot(anios, vals, color=TINTA, lw=2.2, marker="o", ms=6 if len(anios) <= 10 else 3.5, zorder=3, label="Bolivia")
+    largos = len(ind.serie) > 10
+    marcados = {anios[0], anios[-1], anios[int(np.argmax(vals))], anios[int(np.argmin(vals))]} if largos else set(anios)
     for a, v, _, ok in ind.serie:
-        ax.text(a, v + (vals.max() - vals.min() + 1) * 0.06, ind.v(v), ha="center", fontsize=8.5, color=TEXTO,
-                fontweight="bold" if ok else "normal")
-    ax.set_xticks(anios, [str(a) for a in anios])
+        if a in marcados:
+            ax.text(a, v + (vals.max() - vals.min() + 1) * 0.06, ind.v(v), ha="center", fontsize=8.5, color=TEXTO,
+                    fontweight="bold" if ok else "normal")
+    if largos:
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=8, integer=True))
+    else:
+        ax.set_xticks(anios, [str(a) for a in anios])
     bajo, alto = vals.min(), vals.max()
     margen = max((alto - bajo) * 0.6, 3)
     ax.set_ylim(max(0, bajo - margen), min(100, alto + margen) if ind.u == "%" else alto + margen)
@@ -305,8 +338,9 @@ def grafico_serie(d: Datos, ind: Indicador, ruta: Path, titulo: bool = True) -> 
     ax.grid(axis="y", color=FONDO_PISTA, lw=0.8)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     cambio = vals[-1] - vals[0]
-    encabezado(fig, ind, f"{ind.medida}. Bolivia, {anios[0]}–{anios[-1]}: {'subió' if cambio > 0 else 'bajó'} {fmt(abs(cambio))} {'puntos' if ind.u == '%' else 'por 10.000'}.", titulo)
+    encabezado(fig, ind, f"{ind.medida}. Bolivia, {anios[0]}–{anios[-1]}: {'subió' if cambio > 0 else 'bajó'} {fmt(abs(cambio))} {ind.unidad_cambio}.", titulo)
     pie(fig, ind, titulo, "El rango probable muestra el margen de error de la encuesta." if not np.isnan(cvs).all()
+        else "Serie publicada por la fuente; ver la ficha técnica." if ind.nacional or not ind.fuente.startswith("SNIS")
         else "Registro administrativo: cuenta atenciones en establecimientos de salud.")
     fig.savefig(ruta)
     plt.close(fig)

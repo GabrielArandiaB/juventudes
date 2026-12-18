@@ -2,6 +2,28 @@
 
 Las versiones usan el formato `AAAA.MM.n`. Cada versión congela los resultados publicados: si una cifra cambia, cambia la versión y se explica aquí.
 
+## 2026.12.3 (18 de diciembre de 2026)
+
+Ninguna cifra de los 160 indicadores anteriores cambia. Se agregan 19 indicadores de fuentes nuevas, casi todos con series de 10 a 25 años, y el sitio acepta series que solo existen para Bolivia en su conjunto.
+
+### Agregado
+
+- **Mapeo de fuentes** en `fuentes_externas/README.md`: qué series de jóvenes publican para Bolivia el Estado (UDAPE, Ministerio de Educación, Ministerio de Salud) y los organismos internacionales (OIT, CEPAL, UNESCO, ONU, Banco Mundial), cuáles se usan y por qué otras quedaron fuera. Las tablas descargadas se guardan en esa carpeta; `externas.py` las lee y `herramientas/descargar_externas.py` las vuelve a descargar. El workflow «Revisar fuentes externas» las compara cada mes con la fuente y abre un issue si cambiaron.
+- **Por departamento (UDAPE, datos del Ministerio de Educación):**
+  - `i161_abandono_secundaria_departamentos`: abandono en secundaria, 2000–2022, por sexo. Bajó de 8,1% a 2,7%.
+  - `i162_termino_secundaria_departamentos`: término de sexto de secundaria a la edad teórica, 2012–2022 (de 29% a 44%); Pando 24%, La Paz 54%.
+- **Por municipio (SNIS), adolescentes de 15 a 19 años, 2015–2025:**
+  - `i163_hechos_transito_adolescentes`: 34 atenciones por cada 10.000 en 2025.
+  - `i164_violencia_sexual_adolescentes`: atenciones por violencia sexual (con mucho subregistro).
+  - `i165_anticoncepcion_adolescentes`: nuevas usuarias de anticonceptivos, 989 por cada 10.000 mujeres de esa edad en 2025.
+- **Series nacionales:**
+  - OIT: `i166_desempleo_juvenil_oit` (15 a 29 años, 2008–2025) e `i167_informalidad_juvenil_oit` (93% del empleo joven es informal).
+  - CEPAL: `i168_pobreza_jovenes_cepal` (de 58,8% en 2001 a 34,4% en 2025), `i169_pobreza_extrema_jovenes_cepal`, `i170_no_estudian_ni_ocupados_cepal` (con el motivo y la pertenencia indígena), `i171_anios_estudio_15_24_cepal`, `i172_asistencia_educativa_quintil_cepal`, `i173_aporte_pensiones_jovenes_cepal` (4,2% de los ocupados de 15 a 24 aporta a la jubilación), `i174_sin_ingresos_propios_cepal`, `i175_intencion_migrar_jovenes` (Latinobarómetro: 42% de los jóvenes de 18 a 29 pensó en emigrar en 2024) e `i176_peso_juventud_proyeccion` (los jóvenes de 15 a 29 llegaron a su máximo en 2015, con 28,3% de la población, y bajarán a 22,9% en 2050).
+  - UNESCO: `i177_conclusion_secundaria_unesco` (ODS 4.1.2, de 44,7% en 2000 a 86,9% en 2025, con el quintil más pobre y el más rico).
+  - ONUSIDA: `i178_nuevas_infecciones_vih_15_24`. Banco Mundial: `i179_cuenta_financiera_jovenes` (Global Findex).
+- El catálogo tiene un gráfico nuevo de series largas (`serie_nacional`) con líneas por sexo, área, nivel de ingreso, edad o motivo, y marca los años proyectados. Las series nacionales no aparecen en el mapa; sí en las tarjetas por tema y en la tabla «¿Qué mejora y qué empeora?».
+- Las fichas aceptan `nivel: "nacional"`, `fuente_corta`, `unidad_corta`, `credito` y `proyeccion_desde`. Los controles de calidad aceptan años de 1950 a 2100 en las series nacionales y comprueban que cada año tenga la fila de Bolivia.
+
 ## 2026.12.2 (17 de diciembre de 2026)
 
 Ninguna cifra de los indicadores anteriores cambia. Se agregan 2 indicadores y datos de participación política.

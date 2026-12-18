@@ -1,0 +1,34 @@
+{
+  "codigo": "I173",
+  "nombre": "Jóvenes ocupados de 15 a 24 años que aportan a la jubilación: serie 2018–2025 (CEPAL)",
+  "objetivo": "Mostrar qué tan lejos están los jóvenes que trabajan de tener una jubilación.",
+  "definicion_conceptual": "Porcentaje de personas ocupadas de 15 a 24 años que aportan a un sistema de pensiones.",
+  "poblacion_objetivo": "Personas ocupadas de 15 a 24 años.",
+  "descripcion_operativa": "Valores publicados por la CEPAL para Bolivia, por sexo y área. Se incluyen los ocupados de 25 a 34 años y todos los ocupados para comparar.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Comisión Económica para América Latina y el Caribe (CEPAL), CEPALSTAT, a partir de las Encuestas de Hogares del INE procesadas por CEPAL (Banco de Datos de Encuestas de Hogares, BADEHOG). Consultado en diciembre de 2026. Indicador «Población ocupada que aporta a un sistema previsional, por sexo, grupo de edad y área».",
+  "fuente_corta": "CEPAL, CEPALSTAT",
+  "credito": "de la CEPAL (CEPALSTAT), con Encuestas de Hogares del INE",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "grupo de edad",
+    "sexo",
+    "área",
+    "año"
+  ],
+  "temas": [
+    "calidad_empleo_ingresos"
+  ],
+  "espacios_politica": [
+    "trabajo_digno_proteccion_social"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "grupo": "total es 15 a 24 años; «25 a 34» y «todos los ocupados» sirven para comparar.",
+    "sexo": "mujer, hombre o total.",
+    "area": "urbana, rural o total.",
+    "valor": "Porcentaje de ocupados que aportan."
+  },
+  "metodo": "No hay dato de 2022. En el área rural los valores son muy bajos y la muestra pequeña: varían de un año a otro."
+}

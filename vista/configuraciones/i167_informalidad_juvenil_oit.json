@@ -1,0 +1,28 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "15 a 19": "15 a 19 años",
+          "20 a 24": "20 a 24 años",
+          "25 a 29": "25 a 29 años",
+          "30 o más": "30 años o más (adultos)"
+        }
+      },
+      {
+        "columna": "sexo",
+        "nombre": "Sexo",
+        "etiquetas": {
+          "mujer": "Mujeres",
+          "hombre": "Hombres"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 15 a 29 años",
+    "unidad": "%",
+    "decimales": 1
+  }
+]

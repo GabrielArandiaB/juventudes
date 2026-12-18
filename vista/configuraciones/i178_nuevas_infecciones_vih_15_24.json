@@ -1,0 +1,25 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "sexo",
+        "nombre": "Sexo",
+        "etiquetas": {
+          "mujer": "Mujeres",
+          "hombre": "Hombres"
+        }
+      },
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "todas las edades": "Todas las edades"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 15 a 24 años",
+    "unidad": " por 100.000",
+    "decimales": 1
+  }
+]

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Si usas estos datos, cítalos así. Indica la versión y la fecha de consulta."
 title: "Observatorio Plurinacional de la Juventud: indicadores de personas de 16 a 28 años"
 type: dataset
-version: "2026.12.2"
-date-released: "2026-12-17"
+version: "2026.12.3"
+date-released: "2026-12-18"
 authors:
   - family-names: Foronda
     given-names: Mauricio

@@ -1,0 +1,35 @@
+{
+  "codigo": "I166",
+  "nombre": "Desempleo juvenil de 15 a 29 años: serie 2008–2025 (OIT)",
+  "objetivo": "Mostrar cómo cambió el desempleo de los jóvenes en los últimos 17 años y compararlo con el de los adultos.",
+  "definicion_conceptual": "Porcentaje de personas de 15 a 29 años que buscan trabajo y no lo tienen, dentro de las que trabajan o buscan trabajo (fuerza de trabajo).",
+  "poblacion_objetivo": "Personas de 15 a 29 años en la fuerza de trabajo, en todo el país.",
+  "descripcion_operativa": "Desocupados de 15 a 29 años entre la fuerza de trabajo de 15 a 29 años, con las cifras en miles de personas por tramo de cinco años que publica la OIT. Se calcula también la tasa de las personas de 30 años o más, para comparar.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Organización Internacional del Trabajo (OIT), ILOSTAT: desocupados y fuerza de trabajo por sexo y edad, a partir de los microdatos de las encuestas de hogares y de empleo del INE armonizados por la OIT. Consultado en diciembre de 2026.",
+  "fuente_corta": "OIT, ILOSTAT",
+  "credito": "de la OIT (ILOSTAT), con encuestas del INE",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "tramo de edad",
+    "sexo",
+    "año"
+  ],
+  "temas": [
+    "estudio_trabajo_desempleo"
+  ],
+  "espacios_politica": [
+    "acceso_primer_empleo",
+    "transicion_educacion_trabajo"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "grupo": "Tramo de edad; total es 15 a 29 años y «30 o más» es la comparación con los adultos.",
+    "sexo": "mujer, hombre o total.",
+    "numerador": "Personas desocupadas (la OIT publica miles; aquí se multiplican por 1.000).",
+    "denominador": "Personas en la fuerza de trabajo.",
+    "valor": "Tasa de desocupación en porcentaje."
+  },
+  "metodo": "La OIT arma una serie anual con una sola encuesta por año: hasta 2015 y en 2020, la Encuesta de Hogares; desde 2016, la encuesta que la OIT clasifica como de fuerza de trabajo. Se usan los años desde 2008, todos procesados por la OIT con el mismo método (microdatos armonizados); faltan 2009 y 2010. El rango de edad es 15 a 29 porque la OIT publica tramos de cinco años; la Ley 342 define la juventud de 16 a 28. En 2020 la pandemia elevó el desempleo."
+}

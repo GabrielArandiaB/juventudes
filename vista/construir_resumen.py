@@ -83,9 +83,14 @@ def main() -> None:
             "frase": frases[slug],
             "temas": item["temas"],
             "polaridad": item["polaridad"],
-            "u": "%" if factor == 100 else " por 10.000",
+            "u": item.get("unidad_corta") or ("%" if factor == 100 else " por 10.000"),
             "registro": item.get("registro", False),
-            "fuente": f"SNIS {item['gestion']}" if item.get("registro") else fuente_corta(item["fuente"]),
+            "nacional": item.get("nacional", False),
+            "fuente": (f"SNIS {item['gestion']}" if item.get("registro")
+                       else f"{item['fuente_corta']}, {item['gestion']}" if item.get("fuente_corta")
+                       else fuente_corta(item["fuente"])),
+            "credito": item.get("credito"),
+            "medida": item.get("unidad_medida"),
             "anio": item["gestion"],
             "encuesta": item["encuesta"],
             "bolivia": item["bolivia"],

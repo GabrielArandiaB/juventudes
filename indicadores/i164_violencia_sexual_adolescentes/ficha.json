@@ -1,0 +1,34 @@
+{
+  "codigo": "I164",
+  "nombre": "Adolescentes de 15 a 19 años atendidos por violencia sexual en servicios de salud",
+  "objetivo": "Ver dónde los servicios de salud detectan y atienden violencia sexual contra adolescentes.",
+  "definicion_conceptual": "Atenciones por violencia sexual a adolescentes de 15 a 19 años notificadas por los establecimientos de salud en el año, por cada 10.000 adolescentes de esa edad.",
+  "poblacion_objetivo": "Adolescentes de 15 a 19 años.",
+  "descripcion_operativa": "Casos notificados de 15 a 19 años en la vigilancia del SNIS (2015-2023 sin separar ámbito; desde 2024 se suman el ámbito familiar y otros contextos), entre la población de 15 a 19 años del Censo 2024.",
+  "unidad_medida": "Por cada 10.000 adolescentes de 15 a 19 años",
+  "escala": 10000,
+  "unidad_corta": " por 10.000",
+  "fuente": "Sistema Nacional de Información en Salud (SNIS), Ministerio de Salud y Deportes, datos ordenados por M. Foronda (github.com/mauforonda/snis). Población de 15 a 19 años: Censo de Población y Vivienda 2024 (la de 15 años se aproxima con la de 16).",
+  "fuente_corta": "SNIS",
+  "credito": "del Ministerio de Salud y Deportes (SNIS)",
+  "desagregaciones": [
+    "código de municipio",
+    "sexo",
+    "año"
+  ],
+  "temas": [
+    "seguridad_discriminacion_violencia"
+  ],
+  "espacios_politica": [
+    "proteccion_violencia_acceso_justicia"
+  ],
+  "campos": {
+    "gestion": "Año.",
+    "codigo_municipio": "Municipio del establecimiento que atendió.",
+    "sexo": "mujer u hombre.",
+    "numerador": "Casos notificados de 15 a 19 años.",
+    "denominador": "Población de 15 a 19 años, Censo 2024.",
+    "valor": "Casos por cada 10.000 adolescentes."
+  },
+  "metodo": "Registro administrativo con mucho subregistro: la mayoría de los hechos de violencia sexual no llega a un servicio de salud. Un valor más alto puede reflejar mejor detección y no más violencia; por eso no se califica como mejor o peor. Las denuncias a la Policía y la Fiscalía son otra fuente."
+}

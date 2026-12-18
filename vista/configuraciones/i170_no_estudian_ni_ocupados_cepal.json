@@ -1,0 +1,51 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "motivo",
+        "nombre": "Motivo",
+        "etiquetas": {
+          "cuidados": "Cuidados no remunerados en el hogar",
+          "desempleo": "Busca trabajo",
+          "otras": "Otras razones"
+        }
+      },
+      {
+        "columna": "pertenencia",
+        "nombre": "Pueblo indígena",
+        "etiquetas": {
+          "indígena": "Indígenas",
+          "no indígena": "No indígenas"
+        }
+      },
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "15 a 19": "15 a 19 años",
+          "20 a 24": "20 a 24 años"
+        }
+      },
+      {
+        "columna": "sexo",
+        "nombre": "Sexo",
+        "etiquetas": {
+          "mujer": "Mujeres",
+          "hombre": "Hombres"
+        }
+      },
+      {
+        "columna": "area",
+        "nombre": "Área",
+        "etiquetas": {
+          "urbana": "Urbana",
+          "rural": "Rural"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 15 a 24 años",
+    "unidad": "%",
+    "decimales": 1
+  }
+]

@@ -1,0 +1,48 @@
+name: Revisar fuentes externas
+
+# Vuelve a descargar las series de OIT, CEPAL, UNESCO, ONU y UDAPE y abre un
+# issue si alguna cambió. No modifica las cifras publicadas: actualizarlas es
+# una decisión que se toma al preparar una versión nueva.
+on:
+  schedule:
+    - cron: "41 14 3 * *"   # el día 3 de cada mes, 10:41 en Bolivia
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install pandas
+
+      - name: Descargar y comparar
+        run: |
+          python herramientas/descargar_externas.py --revisar | tee revision.txt
+          cat revision.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir un issue si alguna fuente cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -qE "^ *(cambió|nuevo)" revision.txt; then
+            {
+              echo "Estas fuentes externas publicaron cifras distintas de las que usa el Observatorio:"
+              echo
+              echo '```'
+              grep -E "^ *(cambió|nuevo)" revision.txt
+              echo '```'
+              echo
+              echo "Para actualizarlas: \`python herramientas/descargar_externas.py\`, volver a calcular los indicadores, subir la versión en CHANGELOG.md y \`python validar.py --congelar\`."
+            } > aviso.md
+            gh issue create --title "Fuentes externas con cifras nuevas ($(date +%F))" --body-file aviso.md
+          fi

@@ -18,6 +18,8 @@ Los indicadores utilizan estas fuentes:
 - Registro de Unidades Educativas y Sistema de Información Educativa del Ministerio de Educación, recopilados en [mauforonda/unidades_educativas_bolivia](https://github.com/mauforonda/unidades_educativas_bolivia).
 - Candidaturas y resultados electorales del Órgano Electoral Plurinacional, recopilados en [mauforonda/elecciones2025](https://github.com/mauforonda/elecciones2025).
 - Registros del Sistema Nacional de Información en Salud (SNIS) de 2015 a 2025, ordenados por Mauricio Foronda en [mauforonda/snis](https://github.com/mauforonda/snis) y leídos con `snis.py`. Son registros administrativos de atenciones, no encuestas.
+- Dossier de Estadísticas Sociales y Económicas de UDAPE (datos del Ministerio de Educación por departamento, 2000 a 2022).
+- Series nacionales de la OIT (ILOSTAT), la CEPAL (CEPALSTAT), la UNESCO (UIS) y la base mundial de los ODS (ONUSIDA, Banco Mundial), de 2000 a 2025, guardadas en `fuentes_externas/` y leídas con `externas.py`. `fuentes_externas/README.md` es el mapeo completo de fuentes: lo que se usa y lo que se encontró y quedó fuera.
 
 Los indicadores de la Encuesta de Hogares y de la Encuesta Continua de Empleo tienen series de 2021 a 2025 cuando la pregunta es comparable entre años. `docs/series.md` explica la armonización, la validación y los años que faltan. `docs/fuentes_y_bases.md` explica cómo combinar las fuentes. `CHANGELOG.md` registra cada versión y `CITATION.cff` dice cómo citar los datos.
 
@@ -143,3 +145,7 @@ Necesita pandas y matplotlib. Usa la letra Lato si está instalada. En cada publ
 ## Aviso de publicaciones del INE
 
 El workflow «Vigilar publicaciones del INE» (`.github/workflows/vigilar_ine.yml`) corre cada lunes. `herramientas/vigilar_ine.py` revisa el catálogo de documentos del INE y su Archivo Nacional de Datos, y si hay algo nuevo sobre la Encuesta de Hogares, la Encuesta Continua de Empleo, la EDSA, los censos o la pobreza, abre un issue en el repositorio. Lo ya visto queda en `herramientas/ine_visto.json`. También se puede correr a mano desde la pestaña Actions.
+
+## Revisión de fuentes externas
+
+El workflow «Revisar fuentes externas» (`.github/workflows/revisar_externas.yml`) corre el día 3 de cada mes. `herramientas/descargar_externas.py --revisar` vuelve a descargar las series de la OIT, la CEPAL, la UNESCO, la ONU y UDAPE y las compara con las de `fuentes_externas/`; si alguna cambió, abre un issue. Para actualizarlas: `python herramientas/descargar_externas.py`, volver a calcular los indicadores (`PYTHONPATH=. python indicadores/<carpeta>/calcular.py`), subir la versión y congelar las cifras.

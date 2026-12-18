@@ -1,0 +1,34 @@
+{
+  "codigo": "I177",
+  "nombre": "Conclusión de la secundaria por nivel de ingreso: serie 2000–2025 (UNESCO, ODS 4.1.2)",
+  "objetivo": "Ver cuánto avanzó la conclusión del colegio y cuánto falta para los jóvenes más pobres y del campo.",
+  "definicion_conceptual": "Porcentaje de personas de 3 a 5 años por encima de la edad teórica de terminar la secundaria (en Bolivia, unos 20 a 22 años) que la concluyeron.",
+  "poblacion_objetivo": "Personas de 3 a 5 años más que la edad teórica de graduación de la secundaria.",
+  "descripcion_operativa": "Indicador 4.1.2 de los Objetivos de Desarrollo Sostenible calculado por el Instituto de Estadística de la UNESCO con las Encuestas de Hogares del INE, por sexo, área y quintil de ingreso (20% más pobre y 20% más rico).",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "UNESCO, Instituto de Estadística (UIS), base de datos de educación, indicador «Completion rate, upper secondary education», a partir de las encuestas de hogares del INE. Consultado en diciembre de 2026.",
+  "fuente_corta": "UNESCO (UIS), ODS 4.1.2",
+  "credito": "de la UNESCO (UIS), con Encuestas de Hogares del INE",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "quintil de ingreso",
+    "sexo",
+    "área",
+    "año"
+  ],
+  "temas": [
+    "educacion_formacion"
+  ],
+  "espacios_politica": [
+    "permanencia_conclusion_educativa"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "quintil": "Q1 (20% más pobre), Q5 (20% más rico) o total.",
+    "sexo": "mujer, hombre o total.",
+    "area": "urbana, rural o total.",
+    "valor": "Porcentaje que concluyó la secundaria."
+  },
+  "metodo": "Las cifras del quintil más pobre y del área rural vienen de muestras pequeñas y varían mucho de un año a otro, sobre todo antes de 2009: hay que mirar la tendencia. Falta 2010. No hay datos de los quintiles intermedios a nivel nacional."
+}

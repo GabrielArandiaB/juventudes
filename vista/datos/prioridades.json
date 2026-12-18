@@ -25,7 +25,11 @@
    "i064_aporte_jubilacion",
    "i043_busqueda_primer_empleo",
    "i078_pobreza_ingreso",
-   "i042_desempleo_juvenil"
+   "i042_desempleo_juvenil",
+   "i167_informalidad_juvenil_oit",
+   "i166_desempleo_juvenil_oit",
+   "i173_aporte_pensiones_jovenes_cepal",
+   "i168_pobreza_jovenes_cepal"
   ],
   "ipj": [
    "empvul",
@@ -82,7 +86,9 @@
    "i038_no_estudian_ni_trabajan",
    "i039_no_estudian_trabajan_buscan",
    "i049_inactividad_cuidado",
-   "i131_interrupcion_educativa_embarazo"
+   "i131_interrupcion_educativa_embarazo",
+   "i170_no_estudian_ni_ocupados_cepal",
+   "i174_sin_ingresos_propios_cepal"
   ],
   "ipj": [
    "mujing"
@@ -139,7 +145,11 @@
    "i016_secundaria_concluida_jovenes",
    "i019_asistencia_educacion_superior",
    "i022_rezago_educativo",
-   "i017_asistencia_tecnica"
+   "i017_asistencia_tecnica",
+   "i177_conclusion_secundaria_unesco",
+   "i162_termino_secundaria_departamentos",
+   "i161_abandono_secundaria_departamentos",
+   "i172_asistencia_educativa_quintil_cepal"
   ],
   "ipj": [
    "finsec",
@@ -257,7 +267,9 @@
    "i128_embarazo_adolescencia",
    "i134_atencion_calificada_parto",
    "i153_embarazo_adolescente_control_prenatal",
-   "i154_partos_adolescentes"
+   "i154_partos_adolescentes",
+   "i165_anticoncepcion_adolescentes",
+   "i178_nuevas_infecciones_vih_15_24"
   ],
   "ipj": [
    "vih"
@@ -314,7 +326,8 @@
    "i144_violencia_fisica_pareja",
    "i150_denuncia_violencia",
    "i152_conocimiento_leyes_proteccion",
-   "i139_seguridad_noche"
+   "i139_seguridad_noche",
+   "i164_violencia_sexual_adolescentes"
   ],
   "ipj": [
    "discr"

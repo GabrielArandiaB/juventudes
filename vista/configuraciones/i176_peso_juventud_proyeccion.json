@@ -1,0 +1,21 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "15 a 19": "15 a 19 años",
+          "20 a 24": "20 a 24 años",
+          "25 a 29": "25 a 29 años"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 15 a 29 años",
+    "unidad": "%",
+    "decimales": 1,
+    "proyeccion_desde": 2030,
+    "inicial": "total"
+  }
+]

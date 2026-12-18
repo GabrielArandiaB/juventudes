@@ -1,0 +1,35 @@
+{
+  "codigo": "I172",
+  "nombre": "Jóvenes de 20 a 24 años que asisten a un centro educativo, por nivel de ingreso: serie 2000–2025 (CEPAL)",
+  "objetivo": "Mostrar la desigualdad en el acceso a estudios después del colegio entre jóvenes de hogares pobres y ricos.",
+  "definicion_conceptual": "Porcentaje de personas de 20 a 24 años que asisten a un centro de educación formal (en su mayoría universidad o instituto), por quintil de ingreso del hogar y área.",
+  "poblacion_objetivo": "Personas de 20 a 24 años.",
+  "descripcion_operativa": "Valores publicados por la CEPAL para Bolivia. El quintil 1 es el 20% de los hogares con menos ingreso por persona y el quintil 5, el 20% con más. Se incluye a los de 13 a 19 años para comparar.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Comisión Económica para América Latina y el Caribe (CEPAL), CEPALSTAT, a partir de las Encuestas de Hogares del INE procesadas por CEPAL (Banco de Datos de Encuestas de Hogares, BADEHOG). Consultado en diciembre de 2026. Indicador «Asistencia escolar, por grupo de edad, quintiles y área».",
+  "fuente_corta": "CEPAL, CEPALSTAT",
+  "credito": "de la CEPAL (CEPALSTAT), con Encuestas de Hogares del INE",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "quintil de ingreso",
+    "área",
+    "grupo de edad",
+    "año"
+  ],
+  "temas": [
+    "educacion_formacion"
+  ],
+  "espacios_politica": [
+    "permanencia_conclusion_educativa",
+    "barreras_acceso_servicios"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "quintil": "Q1 (20% más pobre) a Q5 (20% más rico) o total.",
+    "area": "urbana, rural o total.",
+    "grupo": "total es 20 a 24 años; «13 a 19» sirve para comparar.",
+    "valor": "Porcentaje que asiste."
+  },
+  "metodo": "Las cifras por quintil vienen de una muestra más pequeña y saltan de un año a otro: conviene mirar la tendencia de varios años. No hay datos de 2003, 2010 ni 2020."
+}

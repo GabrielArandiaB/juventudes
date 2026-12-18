@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Metodología · Observatorio Plurinacional de la Juventud</title>
-  <link rel="stylesheet" href="style.css?v=20261217d">
+  <link rel="stylesheet" href="style.css?v=20261218a">
   <style>
     body { height: auto; overflow: auto; }
     .pagina { position: relative; z-index: 1; width: calc(100% - 20px); max-width: 820px; padding: 18px 0 40px; }
@@ -19,13 +19,13 @@
     .caja th { color: var(--muted); font-weight: 500; }
     pre { white-space: pre-wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); font-size: 12px; }
   </style>
-  <link rel="stylesheet" href="tema.css?v=20261217d">
-  <script src="tema.js?v=20261217d"></script>
+  <link rel="stylesheet" href="tema.css?v=20261218a">
+  <script src="tema.js?v=20261218a"></script>
 </head>
 <body>
 <!-- cabecera -->
 <header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html" aria-current="page">Metodología</a></nav><div class="selector-tema obs-tema" role="group" aria-label="Apariencia de la página"><button type="button" data-tema="claro" aria-pressed="false" title="Modo claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Claro</span></button><button type="button" data-tema="nocturno" aria-pressed="true" title="Modo oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Oscuro</span></button></div></div><div class="obs-tri"></div></header>
-<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261217d" defer></script>
+<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261218a" defer></script>
 <!-- /cabecera -->
   <div class="pagina">
     <header>
@@ -84,6 +84,8 @@
           <tr><td>Censos 2012 y 2024, indicadores ODS del INE</td><td>2012 y 2024</td><td>Municipio</td><td>Personas de 15 a 24 años</td></tr>
           <tr><td>Ministerio de Educación: Registro de Unidades Educativas y Sistema de Información Educativa</td><td>Gestión 2026 (preliminar)</td><td>Municipio del colegio</td><td>Estudiantes de colegios de secundaria</td></tr>
           <tr><td>Sistema Nacional de Información en Salud (SNIS), Ministerio de Salud y Deportes</td><td>2015 a 2025, por año</td><td>Municipio del establecimiento</td><td>Atenciones registradas (adolescentes de 15 a 19 años y embarazadas)</td></tr>
+          <tr><td>UDAPE, Dossier de Estadísticas Sociales y Económicas 2023 (datos del Ministerio de Educación)</td><td>2000 a 2022, por año</td><td>Departamento</td><td>Estudiantes de secundaria y población de 17 años</td></tr>
+          <tr><td>OIT (ILOSTAT), CEPAL (CEPALSTAT), UNESCO (UIS) y base mundial de los ODS (ONUSIDA, Banco Mundial)</td><td>2000 a 2025 según la serie; proyecciones de población hasta 2100</td><td>Nacional</td><td>Jóvenes de 15 a 24 o 15 a 29 años, según cada organismo</td></tr>
         </tbody>
       </table>
     </div>
@@ -111,8 +113,11 @@
     </div>
     <p>Para la Encuesta de Hogares y la ECE, la precisión de Bolivia, cada departamento, el área y el sexo se calculó con los microdatos y el diseño muestral. Para la EDSA y para los tramos de edad, es una aproximación.</p>
 
+    <h2>Series de organismos internacionales y de UDAPE</h2>
+    <p>Para ver tendencias largas, el Observatorio incorpora series que publican la OIT, la CEPAL, la UNESCO, ONUSIDA y el Banco Mundial, casi todas calculadas con las Encuestas de Hogares del INE. Solo existen para Bolivia en su conjunto, así que no aparecen en el mapa: se ven en el catálogo con un gráfico de líneas por sexo, área, nivel de ingreso o edad. Usan los rangos de edad de cada organismo (15 a 24 o 15 a 29 años) y, en el caso de la pobreza, las líneas de la CEPAL: por eso no coinciden con los indicadores del Observatorio calculados para 16 a 28 años con las líneas del INE. Sirven para ver la dirección del cambio en 20 o 25 años. Las series de UDAPE son registros del Ministerio de Educación por departamento. Cada mes, un proceso automático vuelve a descargar estas fuentes y avisa si publicaron cifras nuevas. El detalle de cada archivo está en <a href="https://github.com/GabrielArandiaB/juventudes/tree/main/fuentes_externas">fuentes_externas</a>.</p>
+
     <h2>Registros de salud (SNIS)</h2>
-    <p>Los indicadores de embarazo adolescente y de salud mental de adolescentes vienen de los registros del Sistema Nacional de Información en Salud, descargados y ordenados por Mauricio Foronda (<a href="https://github.com/mauforonda/snis">mauforonda/snis</a>). No son encuestas: cuentan las atenciones en establecimientos de salud. Por eso no tienen margen de error de muestra, pero dependen de cuántos servicios hay y de qué tan bien registran. Una tasa más alta de atenciones por depresión o ansiedad puede indicar más casos o mejor acceso a la atención: no debe leerse como cuántos adolescentes viven esa situación. El municipio es el del establecimiento que atendió. El SNIS agrupa las edades de 15 a 19 años y de 20 a 39, así que estos indicadores se refieren a adolescentes de 15 a 19 y no a toda la juventud de 16 a 28. Las tasas por 10.000 usan la población del Censo 2024; la de 15 años se aproxima con la de 16.</p>
+    <p>Los indicadores de embarazo adolescente, salud mental, hechos de tránsito, violencia sexual y anticoncepción de adolescentes vienen de los registros del Sistema Nacional de Información en Salud, descargados y ordenados por Mauricio Foronda (<a href="https://github.com/mauforonda/snis">mauforonda/snis</a>). No son encuestas: cuentan las atenciones en establecimientos de salud. Por eso no tienen margen de error de muestra, pero dependen de cuántos servicios hay y de qué tan bien registran. Una tasa más alta de atenciones por depresión o ansiedad puede indicar más casos o mejor acceso a la atención: no debe leerse como cuántos adolescentes viven esa situación. El municipio es el del establecimiento que atendió. El SNIS agrupa las edades de 15 a 19 años y de 20 a 39, así que estos indicadores se refieren a adolescentes de 15 a 19 y no a toda la juventud de 16 a 28. Las tasas por 10.000 usan la población del Censo 2024; la de 15 años se aproxima con la de 16.</p>
     <h2>Series de tiempo</h2>
     <p>Los indicadores de la Encuesta de Hogares y de la Encuesta Continua de Empleo tienen datos de 2021 a 2025. Todos los años usan los factores de expansión que el INE reajustó a las proyecciones de población de 2025, para que sean comparables; por eso algunas cifras de años anteriores difieren en décimas de las publicadas originalmente. Antes de agregar un año, el código recalcula 2025 y comprueba que da exactamente la cifra publicada. Cuando una pregunta cambió y no es comparable, ese año no aparece.</p>
 

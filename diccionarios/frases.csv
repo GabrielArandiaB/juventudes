@@ -116,3 +116,22 @@ i157_lesiones_autoinfligidas_adolescentes,{n} de cada 10.000 adolescentes de 15 
 i158_consumo_sustancias_adolescentes,{n} de cada 10.000 adolescentes de 15 a 19 años fueron atendidos por primera vez por consumo de sustancias en el año.
 i159_primaria_completa_15_24_censos,{n} de cada 100 personas de 15 a 24 años completaron la primaria en 2024.
 i160_abandono_secundaria_unidades,{n} de cada 100 estudiantes inscritos en colegios de secundaria abandonaron en la gestión 2026 (dato preliminar).
+i161_abandono_secundaria_departamentos,{n} de cada 100 estudiantes de secundaria abandonaron el colegio en la gestión.
+i162_termino_secundaria_departamentos,{n} de cada 100 adolescentes de 17 años aprobaron sexto de secundaria a la edad que corresponde.
+i163_hechos_transito_adolescentes,{n} de cada 10.000 adolescentes de 15 a 19 años fueron atendidos en un servicio de salud por un hecho de tránsito en el año.
+i164_violencia_sexual_adolescentes,{n} de cada 10.000 adolescentes de 15 a 19 años fueron atendidos por violencia sexual en un servicio de salud en el año.
+i165_anticoncepcion_adolescentes,{n} de cada 10.000 mujeres de 15 a 19 años empezaron a usar un método anticonceptivo en un servicio de salud en el año.
+i166_desempleo_juvenil_oit,{n} de cada 100 jóvenes de 15 a 29 años que trabajan o buscan trabajo no tienen empleo.
+i167_informalidad_juvenil_oit,{n} de cada 100 jóvenes de 15 a 29 años que trabajan tienen un empleo informal.
+i168_pobreza_jovenes_cepal,"{n} de cada 100 jóvenes de 15 a 24 años viven en pobreza, según las líneas de la CEPAL."
+i169_pobreza_extrema_jovenes_cepal,"{n} de cada 100 jóvenes de 15 a 24 años viven en pobreza extrema, según las líneas de la CEPAL."
+i170_no_estudian_ni_ocupados_cepal,{n} de cada 100 jóvenes de 15 a 24 años no estudian ni están ocupados.
+i171_anios_estudio_15_24_cepal,Los jóvenes de 15 a 24 años tienen en promedio {n} años de estudio aprobados.
+i172_asistencia_educativa_quintil_cepal,{n} de cada 100 jóvenes de 20 a 24 años asisten a un centro educativo.
+i173_aporte_pensiones_jovenes_cepal,Solo {n} de cada 100 jóvenes de 15 a 24 años que trabajan aportan a la jubilación.
+i174_sin_ingresos_propios_cepal,{n} de cada 100 jóvenes de 15 a 24 años que no estudian no tienen ingresos propios.
+i175_intencion_migrar_jovenes,{n} de cada 100 jóvenes de 18 a 29 años pensaron en irse a vivir a otro país.
+i176_peso_juventud_proyeccion,"{n} de cada 100 habitantes de Bolivia tienen entre 15 y 29 años, según las estimaciones de la CEPAL."
+i177_conclusion_secundaria_unesco,{n} de cada 100 jóvenes de unos 20 a 22 años concluyeron la secundaria.
+i178_nuevas_infecciones_vih_15_24,"Cada año se infectan con VIH unos {n} de cada 100.000 jóvenes de 15 a 24 años, según ONUSIDA."
+i179_cuenta_financiera_jovenes,{n} de cada 100 jóvenes de 15 a 24 años tienen una cuenta financiera.

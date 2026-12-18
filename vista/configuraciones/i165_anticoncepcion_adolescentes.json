@@ -1,0 +1,14 @@
+[
+  {
+    "tipo": "porcentaje_nacional",
+    "numerador": "numerador",
+    "denominador": "denominador",
+    "escala": 10000
+  },
+  {
+    "tipo": "porcentaje_municipios",
+    "numerador": "numerador",
+    "denominador": "denominador",
+    "escala": 10000
+  }
+]

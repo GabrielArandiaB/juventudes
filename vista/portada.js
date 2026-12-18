@@ -74,7 +74,8 @@ const temasOrden = datos.temas.map(t => t.id);
 temasOrden.forEach(tema => {
   const grupo = document.createElement("optgroup");
   grupo.label = nombreTema[tema];
-  datos.indicadores.filter(i => i.temas[0] === tema).forEach(i => grupo.append(new Option(i.nombre, i.slug)));
+  // Las series que solo existen para Bolivia no tienen mapa.
+  datos.indicadores.filter(i => i.temas[0] === tema && !i.nacional).forEach(i => grupo.append(new Option(i.nombre, i.slug)));
   if (grupo.children.length) sel.append(grupo);
 });
 
@@ -367,11 +368,11 @@ function tarjeta(ind) {
     </ul>
     ${sparkline(ind.serie, ind.polaridad)}
     <div class="acciones">
-      <button type="button" data-mapa="${ind.slug}">Ver en el mapa</button>
-      <a href="catalogo.html#${ind.slug}">Ficha técnica</a>
+      ${ind.nacional ? `<a href="catalogo.html#${ind.slug}">Ver la serie completa</a>` : `<button type="button" data-mapa="${ind.slug}">Ver en el mapa</button>`}
+      ${ind.nacional ? "" : `<a href="catalogo.html#${ind.slug}">Ficha técnica</a>`}
       <span class="fuente">${esc(ind.fuente)}</span>
     </div>`;
-  art.querySelector("[data-mapa]").addEventListener("click", () => {
+  art.querySelector("[data-mapa]")?.addEventListener("click", () => {
     estado.slug = ind.slug;
     sel.value = ind.slug;
     estado.nivel = ind.mun ? "municipio" : "departamento";

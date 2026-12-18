@@ -1,0 +1,33 @@
+{
+  "codigo": "I176",
+  "nombre": "Peso de la juventud de 15 a 29 años en la población, 1950–2100 (estimaciones y proyecciones de la CEPAL)",
+  "objetivo": "Mostrar que la proporción de jóvenes llegó a su punto más alto y empezará a bajar: el periodo en que hay muchos jóvenes en edad de trabajar no durará siempre.",
+  "definicion_conceptual": "Porcentaje de la población total que tiene entre 15 y 29 años.",
+  "poblacion_objetivo": "Toda la población de Bolivia.",
+  "descripcion_operativa": "Suma de la población de 15 a 19, 20 a 24 y 25 a 29 años dividida entre la población total, cada cinco años, con las estimaciones y proyecciones de población de la CEPAL.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "CEPAL, Centro Latinoamericano y Caribeño de Demografía (CELADE), estimaciones y proyecciones de población (indicador «Población, por grupos de edad, según sexo» de CEPALSTAT). Consultado en diciembre de 2026.",
+  "fuente_corta": "CEPAL (CELADE), proyecciones",
+  "credito": "de la CEPAL (CELADE), estimaciones y proyecciones de población",
+  "nivel": "nacional",
+  "proyeccion_desde": 2030,
+  "desagregaciones": [
+    "tramo de edad",
+    "año (cada cinco)"
+  ],
+  "temas": [
+    "poblacion_territorio"
+  ],
+  "espacios_politica": [
+    "transicion_educacion_trabajo"
+  ],
+  "campos": {
+    "gestion": "Año (cada cinco años). Desde 2030 son proyecciones.",
+    "grupo": "Tramo de edad; total es 15 a 29 años.",
+    "numerador": "Personas del tramo de edad.",
+    "denominador": "Población total.",
+    "valor": "Porcentaje de la población total."
+  },
+  "metodo": "Las cifras hasta 2025 son estimaciones y desde 2030, proyecciones con supuestos de fecundidad, mortalidad y migración. La población total proyectada por la CEPAL para 2025 es mayor que la que contó el Censo 2024 (11,3 millones), porque la proyección es anterior al censo; el porcentaje de jóvenes es menos sensible a esa diferencia que los números absolutos."
+}

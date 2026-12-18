@@ -159,7 +159,8 @@ def main() -> None:
         for codigo, nombre in deps.items():
             dato = item["departamentos"].get(str(codigo), {})
             fila[nombre] = dato.get("valor")
-            fila[f"{nombre} (precisión)"] = dato.get("nivel", "censo" if not item["encuesta"] else "")
+            fila[f"{nombre} (precisión)"] = dato.get("nivel", "" if item.get("nacional") or not dato
+                                                     else "censo" if not item["encuesta"] else "")
         filas.append(fila)
     dep = pd.DataFrame(filas)
     dep.to_csv(SALIDA / "resumen_departamental.csv", index=False, encoding="utf-8-sig")

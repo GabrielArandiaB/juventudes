@@ -47,7 +47,8 @@ CONGELADAS = BASE / "cifras_congeladas.json"
 INFORME = DATOS_SITIO / "validacion.json"
 
 POBLACION_CENSO = 2_627_109
-GESTIONES = set(range(2001, 2027))
+GESTIONES = set(range(2000, 2027))
+GESTIONES_NACIONALES = set(range(1950, 2101))  # series largas de organismos internacionales, con proyecciones
 EDADES = set(range(15, 30))
 CAMPOS_FICHA = ["codigo", "nombre", "definicion_conceptual", "poblacion_objetivo", "unidad_medida", "fuente", "campos"]
 NO_NEGATIVOS = ["numerador", "denominador", "observaciones", "poblacion_estimada", "hogares_estimados",
@@ -107,8 +108,15 @@ def revisar_indicador(carpeta: Path, r: Revision, municipios: set[int], areas: s
 
     # 2. Códigos válidos y sin filas repetidas
     r.control("códigos válidos")
-    if "gestion" in tabla and not set(tabla["gestion"].dropna().astype(int)) <= GESTIONES:
-        r.error(slug, f"años fuera de rango: {sorted(set(tabla['gestion'].dropna().astype(int)) - GESTIONES)}")
+    rango = GESTIONES_NACIONALES if ficha.get("nivel") == "nacional" else GESTIONES
+    if "gestion" in tabla and not set(tabla["gestion"].dropna().astype(int)) <= rango:
+        r.error(slug, f"años fuera de rango: {sorted(set(tabla['gestion'].dropna().astype(int)) - rango)}")
+    if ficha.get("nivel") == "nacional":
+        r.control("series nacionales con el total de Bolivia")
+        dims = [c for c in tabla.columns if c not in {"gestion", "numerador", "denominador", "valor"}]
+        con_total = set(tabla[(tabla[dims].astype(str) == "total").all(axis=1)]["gestion"]) if dims else set(tabla["gestion"])
+        if con_total != set(tabla["gestion"]):
+            r.error(slug, f"años sin la fila de Bolivia (todo en total): {sorted(set(tabla['gestion']) - con_total)[:5]}")
     if "codigo_municipio" in tabla:
         malos = set(tabla["codigo_municipio"].dropna().astype(int)) - municipios
         if malos:

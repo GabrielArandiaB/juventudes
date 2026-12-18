@@ -1,0 +1,34 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "25 a 34": "25 a 34 años",
+          "toda la población": "Toda la población"
+        }
+      },
+      {
+        "columna": "sexo",
+        "nombre": "Sexo",
+        "etiquetas": {
+          "mujer": "Mujeres",
+          "hombre": "Hombres"
+        }
+      },
+      {
+        "columna": "area",
+        "nombre": "Área",
+        "etiquetas": {
+          "urbana": "Urbana",
+          "rural": "Rural"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 15 a 24 años",
+    "unidad": "%",
+    "decimales": 1
+  }
+]

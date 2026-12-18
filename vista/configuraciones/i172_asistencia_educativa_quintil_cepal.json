@@ -1,0 +1,36 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "quintil",
+        "nombre": "Nivel de ingreso",
+        "etiquetas": {
+          "Q1": "20% más pobre",
+          "Q2": "Quintil 2",
+          "Q3": "Quintil 3",
+          "Q4": "Quintil 4",
+          "Q5": "20% más rico"
+        }
+      },
+      {
+        "columna": "area",
+        "nombre": "Área",
+        "etiquetas": {
+          "urbana": "Urbana",
+          "rural": "Rural"
+        }
+      },
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "13 a 19": "13 a 19 años"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 20 a 24 años",
+    "unidad": "%",
+    "decimales": 1
+  }
+]

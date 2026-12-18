@@ -1,0 +1,34 @@
+{
+  "codigo": "I163",
+  "nombre": "Adolescentes de 15 a 19 años atendidos por hechos de tránsito",
+  "objetivo": "Ubicar los municipios donde más adolescentes llegan a un servicio de salud por accidentes de tránsito.",
+  "definicion_conceptual": "Atenciones de adolescentes de 15 a 19 años por lesiones en hechos de tránsito notificadas por los establecimientos de salud en el año, por cada 10.000 adolescentes de esa edad.",
+  "poblacion_objetivo": "Adolescentes de 15 a 19 años.",
+  "descripcion_operativa": "Casos notificados de 15 a 19 años en la vigilancia epidemiológica del SNIS (formularios 302 y 302a) por municipio del establecimiento, entre la población de 15 a 19 años del Censo 2024.",
+  "unidad_medida": "Por cada 10.000 adolescentes de 15 a 19 años",
+  "escala": 10000,
+  "unidad_corta": " por 10.000",
+  "fuente": "Sistema Nacional de Información en Salud (SNIS), Ministerio de Salud y Deportes, datos ordenados por M. Foronda (github.com/mauforonda/snis). Población de 15 a 19 años: Censo de Población y Vivienda 2024 (la de 15 años se aproxima con la de 16).",
+  "fuente_corta": "SNIS",
+  "credito": "del Ministerio de Salud y Deportes (SNIS)",
+  "desagregaciones": [
+    "código de municipio",
+    "sexo",
+    "año"
+  ],
+  "temas": [
+    "salud_nutricion_bienestar"
+  ],
+  "espacios_politica": [
+    "barreras_acceso_servicios"
+  ],
+  "campos": {
+    "gestion": "Año.",
+    "codigo_municipio": "Municipio del establecimiento que atendió.",
+    "sexo": "mujer u hombre.",
+    "numerador": "Casos notificados de 15 a 19 años.",
+    "denominador": "Población de 15 a 19 años, Censo 2024.",
+    "valor": "Casos por cada 10.000 adolescentes."
+  },
+  "metodo": "Registro administrativo: cuenta atenciones en establecimientos de salud, no todos los accidentes. Desde 2015 (antes el formulario agrupaba de 10 a 20 años). El municipio es el del establecimiento, no el de residencia. En 2020 las atenciones cayeron por la pandemia."
+}

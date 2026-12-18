@@ -1,0 +1,18 @@
+[
+  {
+    "tipo": "porcentaje_nacional",
+    "numerador": "numerador",
+    "denominador": "denominador"
+  },
+  {
+    "tipo": "porcentaje_departamentos",
+    "numerador": "numerador",
+    "denominador": "denominador"
+  },
+  {
+    "tipo": "porcentaje_categorias",
+    "numerador": "numerador",
+    "denominador": "denominador",
+    "dimension": "sexo"
+  }
+]

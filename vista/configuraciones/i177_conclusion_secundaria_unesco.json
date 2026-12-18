@@ -1,0 +1,34 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "quintil",
+        "nombre": "Nivel de ingreso",
+        "etiquetas": {
+          "Q1": "20% más pobre",
+          "Q5": "20% más rico"
+        }
+      },
+      {
+        "columna": "sexo",
+        "nombre": "Sexo",
+        "etiquetas": {
+          "mujer": "Mujeres",
+          "hombre": "Hombres"
+        }
+      },
+      {
+        "columna": "area",
+        "nombre": "Área",
+        "etiquetas": {
+          "urbana": "Urbana",
+          "rural": "Rural"
+        }
+      }
+    ],
+    "etiqueta_total": "Bolivia",
+    "unidad": "%",
+    "decimales": 1
+  }
+]

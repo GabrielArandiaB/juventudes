@@ -21,6 +21,7 @@ const loaders = {
   porcentaje_edad_categoria: "./porcentaje_edad_categoria.js",
   porcentaje_departamento_categoria: "./porcentaje_departamento_categoria.js",
   porcentaje_municipio_categoria: "./porcentaje_municipio_categoria.js",
+  serie_nacional: "./serie_nacional.js",
 };
 
 const cache = new Map();

@@ -1,0 +1,32 @@
+{
+  "codigo": "I165",
+  "nombre": "Nuevas usuarias de anticonceptivos de 15 a 19 años en servicios de salud",
+  "objetivo": "Medir el acceso de las adolescentes a métodos anticonceptivos en los servicios de salud, municipio por municipio.",
+  "definicion_conceptual": "Mujeres de 15 a 19 años registradas como nuevas usuarias de un método anticonceptivo moderno o natural en el año, por cada 10.000 mujeres de esa edad.",
+  "poblacion_objetivo": "Mujeres de 15 a 19 años.",
+  "descripcion_operativa": "Nuevas usuarias de 15 a 19 años (todos los métodos: DIU, implante, inyectable, píldora, condón y métodos naturales) en el formulario 301a del SNIS, entre las mujeres de 15 a 19 años del Censo 2024.",
+  "unidad_medida": "Por cada 10.000 mujeres de 15 a 19 años",
+  "escala": 10000,
+  "unidad_corta": " por 10.000",
+  "fuente": "Sistema Nacional de Información en Salud (SNIS), Ministerio de Salud y Deportes, datos ordenados por M. Foronda (github.com/mauforonda/snis). Población de 15 a 19 años: Censo de Población y Vivienda 2024 (la de 15 años se aproxima con la de 16).",
+  "fuente_corta": "SNIS",
+  "credito": "del Ministerio de Salud y Deportes (SNIS)",
+  "desagregaciones": [
+    "código de municipio",
+    "año"
+  ],
+  "temas": [
+    "sexualidad_reproduccion_familia"
+  ],
+  "espacios_politica": [
+    "autonomia_sexual_reproductiva"
+  ],
+  "campos": {
+    "gestion": "Año.",
+    "codigo_municipio": "Municipio del establecimiento.",
+    "numerador": "Nuevas usuarias de 15 a 19 años (todos los métodos).",
+    "denominador": "Mujeres de 15 a 19 años, Censo 2024.",
+    "valor": "Nuevas usuarias por cada 10.000 mujeres de 15 a 19 años."
+  },
+  "metodo": "Registro administrativo: una misma adolescente puede registrarse como nueva usuaria de dos métodos distintos en el año. No incluye la anticoncepción comprada en farmacias. Sirve para ver la cobertura de los servicios públicos y su evolución."
+}

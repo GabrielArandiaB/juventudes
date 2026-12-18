@@ -1,0 +1,17 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "25 o más": "25 años o más"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 15 a 24 años",
+    "unidad": "%",
+    "decimales": 1
+  }
+]

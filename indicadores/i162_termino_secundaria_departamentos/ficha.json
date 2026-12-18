@@ -1,0 +1,33 @@
+{
+  "codigo": "I162",
+  "nombre": "Término oportuno de sexto de secundaria por departamento: serie 2012–2022",
+  "objetivo": "Ver qué parte de los adolescentes termina el colegio a la edad que corresponde, y cómo avanzó cada departamento.",
+  "definicion_conceptual": "Tasa de término neta de sexto de secundaria: estudiantes que aprobaron sexto de secundaria con la edad teórica (17 años) entre toda la población de esa edad.",
+  "poblacion_objetivo": "Población de 17 años.",
+  "descripcion_operativa": "Tasa publicada por UDAPE por departamento y sexo. Para sumar departamentos, cada uno pesa según su población de 17 años del Censo 2024 (numerador = tasa × población / 100); el total de Bolivia así calculado se compara con el oficial.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Ministerio de Educación, Sistema de Información Educativa, publicado por la Unidad de Análisis de Políticas Sociales y Económicas (UDAPE) en el Dossier de Estadísticas Sociales y Económicas, volumen 33 (2023), capítulo VII, cuadro 7.3.14. Población de 17 años: Censo de Población y Vivienda 2024. Consultado en diciembre de 2026.",
+  "fuente_corta": "UDAPE, Dossier 2023 (Min. Educación)",
+  "credito": "del Ministerio de Educación publicados por UDAPE",
+  "desagregaciones": [
+    "código de departamento",
+    "sexo",
+    "año"
+  ],
+  "temas": [
+    "educacion_formacion"
+  ],
+  "espacios_politica": [
+    "permanencia_conclusion_educativa"
+  ],
+  "campos": {
+    "gestion": "Gestión escolar.",
+    "codigo_departamento": "Código del departamento (1 a 9).",
+    "sexo": "mujer u hombre.",
+    "numerador": "Estimado: tasa × población de 17 años / 100.",
+    "denominador": "Población de 17 años del Censo 2024, usada como peso.",
+    "valor": "Tasa de término neta en porcentaje."
+  },
+  "metodo": "Solo cuenta a quienes terminan a la edad teórica: quienes terminan con atraso no entran en la tasa neta. Por eso es más baja que la conclusión de la secundaria de las encuestas (i177). Falta 2020; 2022 es preliminar. Las poblaciones de los años anteriores al censo se estimaron con proyecciones, así que la tasa puede cambiar cuando se revisen con el Censo 2024."
+}

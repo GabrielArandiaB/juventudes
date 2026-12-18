@@ -1,0 +1,39 @@
+{
+  "codigo": "I170",
+  "nombre": "Jóvenes de 15 a 24 años que no estudian ni están ocupados, y por qué: serie 2000–2025 (CEPAL)",
+  "objetivo": "Ver cuántos jóvenes no estudian ni trabajan, por qué razón, y cómo cambió en 25 años, con la diferencia entre jóvenes indígenas y no indígenas.",
+  "definicion_conceptual": "Porcentaje de personas de 15 a 24 años que no asisten a un centro educativo y no están ocupadas, según el motivo: buscan trabajo, se dedican al trabajo de cuidados no remunerado en el hogar u otras razones.",
+  "poblacion_objetivo": "Personas de 15 a 24 años.",
+  "descripcion_operativa": "Valores publicados por la CEPAL para Bolivia, por motivo, tramo de edad, sexo y área, y por autoidentificación indígena.",
+  "unidad_medida": "Porcentaje",
+  "unidad_corta": "%",
+  "fuente": "Comisión Económica para América Latina y el Caribe (CEPAL), CEPALSTAT, a partir de las Encuestas de Hogares del INE procesadas por CEPAL (Banco de Datos de Encuestas de Hogares, BADEHOG). Consultado en diciembre de 2026. Indicadores «Población de 15 a 24 años de edad que no estudian ni están ocupados, por sexo, grupo de edad y motivo» y «… por sexo, autoidentificación étnico-racial y área».",
+  "fuente_corta": "CEPAL, CEPALSTAT",
+  "credito": "de la CEPAL (CEPALSTAT), con Encuestas de Hogares del INE",
+  "nivel": "nacional",
+  "desagregaciones": [
+    "motivo",
+    "pertenencia indígena",
+    "tramo de edad",
+    "sexo",
+    "área",
+    "año"
+  ],
+  "temas": [
+    "estudio_trabajo_desempleo"
+  ],
+  "espacios_politica": [
+    "transicion_educacion_trabajo",
+    "cuidados_maternidad_proyectos_vida"
+  ],
+  "campos": {
+    "gestion": "Año de la encuesta.",
+    "motivo": "desempleo (busca trabajo), cuidados (trabajo de cuidados no remunerado en el hogar), otras razones o total.",
+    "pertenencia": "indígena, no indígena (ni afrodescendiente) o total.",
+    "grupo": "Tramo de edad: 15 a 19, 20 a 24 o total (15 a 24).",
+    "sexo": "mujer, hombre o total.",
+    "area": "urbana, rural o total.",
+    "valor": "Porcentaje de jóvenes de ese grupo."
+  },
+  "metodo": "Los motivos suman el total. La CEPAL publica la autoidentificación indígena solo para el total de jóvenes (sin motivo ni tramo de edad). Es una medición distinta de la del Observatorio (16 a 28 años, Censo y Encuesta de Hogares): sirve para ver la tendencia larga y, sobre todo, que la mayoría de las mujeres jóvenes en esta situación se dedica a cuidar a otros."
+}

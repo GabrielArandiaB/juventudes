@@ -1,0 +1,20 @@
+[
+  {
+    "tipo": "serie_nacional",
+    "dimensiones": [
+      {
+        "columna": "grupo",
+        "nombre": "Edad",
+        "etiquetas": {
+          "30 a 44": "30 a 44 años",
+          "45 a 59": "45 a 59 años",
+          "60 o más": "60 años o más",
+          "todas las edades": "Todas las edades"
+        }
+      }
+    ],
+    "etiqueta_total": "Jóvenes de 18 a 29 años",
+    "unidad": "%",
+    "decimales": 0
+  }
+]

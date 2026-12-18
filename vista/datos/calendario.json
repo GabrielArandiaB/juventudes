@@ -50,6 +50,41 @@
       "nivel": "Departamento",
       "frecuencia": "Primera edición, publicada en septiembre de 2026",
       "proxima": "Sin fecha anunciada"
+    },
+    {
+      "fuente": "OIT, ILOSTAT (encuestas del INE armonizadas)",
+      "ultimo_dato": "2025",
+      "nivel": "Nacional",
+      "frecuencia": "Anual",
+      "proxima": "Cuando la OIT procese la Encuesta de Hogares 2026 (habitualmente un año después). Se revisa cada mes de forma automática."
+    },
+    {
+      "fuente": "CEPAL, CEPALSTAT (Encuestas de Hogares procesadas por CEPAL)",
+      "ultimo_dato": "2025 (proyecciones de población hasta 2100)",
+      "nivel": "Nacional",
+      "frecuencia": "Anual",
+      "proxima": "Panorama Social de América Latina, a fines de 2027. Se revisa cada mes de forma automática."
+    },
+    {
+      "fuente": "UNESCO, Instituto de Estadística (ODS 4)",
+      "ultimo_dato": "2025",
+      "nivel": "Nacional",
+      "frecuencia": "Dos publicaciones al año (marzo y septiembre)",
+      "proxima": "Marzo de 2027"
+    },
+    {
+      "fuente": "Base mundial de los ODS: ONUSIDA y Global Findex",
+      "ultimo_dato": "VIH 2024; Findex 2024",
+      "nivel": "Nacional",
+      "frecuencia": "VIH anual; Findex cada tres o cuatro años",
+      "proxima": "Estimaciones de VIH 2026 a mediados de 2027; Findex hacia 2028"
+    },
+    {
+      "fuente": "UDAPE, Dossier de Estadísticas Sociales y Económicas (Ministerio de Educación)",
+      "ultimo_dato": "Gestión 2022 (preliminar)",
+      "nivel": "Departamento",
+      "frecuencia": "Anual",
+      "proxima": "Sin fecha anunciada: el último volumen en línea es el 33 (2023)"
     }
   ]
 }
