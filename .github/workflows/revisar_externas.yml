@@ -7,6 +7,12 @@ on:
   schedule:
     - cron: "41 14 3 * *"   # el día 3 de cada mes, 10:41 en Bolivia
   workflow_dispatch:
+  # También cuando cambia el programa de descarga: así se prueba contra las fuentes reales.
+  push:
+    branches: [main]
+    paths:
+      - herramientas/descargar_externas.py
+      - .github/workflows/revisar_externas.yml
 
 permissions:
   contents: read
@@ -29,8 +35,11 @@ jobs:
         run: |
           python herramientas/descargar_externas.py --revisar | tee revision.txt
           cat revision.txt >> "$GITHUB_STEP_SUMMARY"
+          # Una anotación por archivo, visible en la página de la ejecución.
+          while IFS= read -r linea; do echo "::notice title=Fuentes externas::$linea"; done < revision.txt
 
       - name: Abrir un issue si alguna fuente cambió
+        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
