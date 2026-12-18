@@ -35,8 +35,8 @@ jobs:
         run: |
           python herramientas/descargar_externas.py --revisar | tee revision.txt
           cat revision.txt >> "$GITHUB_STEP_SUMMARY"
-          # Una anotación por archivo, visible en la página de la ejecución.
-          while IFS= read -r linea; do echo "::notice title=Fuentes externas::$linea"; done < revision.txt
+          # Resumen en una anotación, visible en la página de la ejecución.
+          echo "::notice title=Fuentes externas::$(sed 's/^ *//' revision.txt | paste -sd ';' - | sed 's/;/ · /g')"
 
       - name: Abrir un issue si alguna fuente cambió
         if: github.event_name != 'push'
