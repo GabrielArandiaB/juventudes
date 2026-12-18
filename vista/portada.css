@@ -162,7 +162,7 @@ body.portada {
 .paso:hover { border-color: var(--accent); color: var(--accent); }
 .rank { margin: 0; padding-left: 20px; font-size: 13px; }
 .rank li { margin: 1px 0; }
-.rank li button { width: 100%; min-height: 28px; padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rank li button { display: inline-block; vertical-align: top; width: calc(100% - 2px); padding: 0 0 7px; line-height: 1.45; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .rank li button:hover { color: var(--accent); }
 .rank .v { color: var(--muted); }
 
