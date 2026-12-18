@@ -49,7 +49,7 @@ const GRIS = new THREE.Color("#c9c9c9");
 function colorPara(valor, referencia, polaridad, minimo, maximo) {
   if (valor == null) return GRIS.clone();
   if (!polaridad) {
-    const t = maximo > minimo ? (valor - minimo) / (maximo - minimo) : 0.5;
+    const t = maximo > minimo ? Math.max(0, Math.min(1, (valor - minimo) / (maximo - minimo))) : 0.5;
     return AZUL_CLARO.clone().lerp(AZUL, t);
   }
   const rango = Math.max(Math.abs(maximo - referencia), Math.abs(referencia - minimo), 1e-6);
@@ -138,14 +138,17 @@ export function crearMapa3D(contenedor, { topoMunicipios, topoDepartamentos, alS
     capas.municipio.grupo.visible = nivel === "municipio";
     capas.departamento.grupo.visible = nivel === "departamento";
     const capa = capas[nivel];
-    const numeros = Object.values(valores).filter(v => v != null);
-    const minimo = Math.min(...numeros), maximo = Math.max(...numeros);
+    const numeros = Object.values(valores).filter(v => v != null).sort((a, b) => a - b);
+    // Con muchos territorios, la escala va del percentil 2 al 98: un municipio extremo
+    // (por ejemplo, uno pequeño con un hospital que atiende a toda la región) no aplana el resto.
+    const recorte = numeros.length >= 30 ? Math.floor(numeros.length * 0.02) : 0;
+    const minimo = numeros[recorte] ?? 0, maximo = numeros[numeros.length - 1 - recorte] ?? 0;
     capa.mallas.forEach((malla, codigo) => {
       const valor = valores[codigo];
       malla.material.color.copy(colorPara(valor, referencia, polaridad, minimo, maximo));
       malla.userData.base = malla.material.color.clone();
       malla.userData.valor = valor;
-      malla.userData.objetivo = valor == null ? 0.04 : 0.08 + 2.6 * (maximo > 0 ? valor / maximo : 0);
+      malla.userData.objetivo = valor == null ? 0.04 : 0.08 + 2.6 * (maximo > 0 ? Math.min(valor, maximo) / maximo : 0);
     });
     if (seleccion && !capa.mallas.has(seleccion)) seleccion = null;
     resaltar();

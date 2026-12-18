@@ -130,10 +130,10 @@ function pintarLeyenda(ind, valores, minimo, maximo, corto) {
     // Histograma: cada barra junta municipios con valores parecidos.
     const N = 24, ancho = (maximo - minimo) / N || 1;
     const cuentas = Array(N).fill(0);
-    lista.forEach(([, v]) => { cuentas[Math.min(N - 1, Math.floor((v - minimo) / ancho))] += 1; });
+    lista.forEach(([, v]) => { cuentas[Math.max(0, Math.min(N - 1, Math.floor((v - minimo) / ancho)))] += 1; });
     const tope = Math.max(...cuentas, 1);
     const paso = (DER - IZQ) / N;
-    const binElegido = elegido != null ? Math.min(N - 1, Math.floor((elegido - minimo) / ancho)) : -1;
+    const binElegido = elegido != null ? Math.max(0, Math.min(N - 1, Math.floor((elegido - minimo) / ancho))) : -1;
     marcas = cuentas.map((n, i) => {
       if (!n) return "";
       const h = Math.max(2, (n / tope) * (BASE - 6));
@@ -160,7 +160,7 @@ function pintarLeyenda(ind, valores, minimo, maximo, corto) {
       <line x1="${IZQ}" x2="${DER}" y1="${BASE + 0.5}" y2="${BASE + 0.5}" stroke="var(--line)"></line>
       ${marcas}${referencia}${marcaElegido}
     </svg>
-    <div class="extremos"><span>${corto(minimo)}</span><span class="ref">┆ Bolivia ${corto(ind.bolivia)}</span><span>${corto(maximo)}</span></div>
+    <div class="extremos"><span>${lista.some(([, v]) => v < minimo) ? "≤ " : ""}${corto(minimo)}</span><span class="ref">┆ Bolivia ${corto(ind.bolivia)}</span><span>${lista.some(([, v]) => v > maximo) ? "≥ " : ""}${corto(maximo)}</span></div>
     <p class="leyenda-nota${nombreElegido && elegido != null ? "" : " explica"}">${nombreElegido && elegido != null
       ? `<span class="tri-elegido">▲</span> ${esc(nombreElegido)}: ${corto(elegido)}`
       : estado.nivel === "municipio" ? "Cada barra junta municipios con valores parecidos: más alta, más municipios."
@@ -183,7 +183,9 @@ function actualizarMapa() {
   const corto = v => ind.u && ind.u !== "%" ? fmt(v) : pct(v, ind);
   const rango = mapa?.pintar({ valores, referencia: ind.bolivia, polaridad: ind.polaridad, nivel: estado.nivel });
   const numeros = Object.values(valores).filter(v => v != null);
-  const minimo = rango?.minimo ?? Math.min(...numeros), maximo = rango?.maximo ?? Math.max(...numeros);
+  // Igual que el mapa: del percentil 2 al 98 cuando hay muchos territorios.
+  const orden = [...numeros].sort((a, b) => a - b), corte = orden.length >= 30 ? Math.floor(orden.length * 0.02) : 0;
+  const minimo = rango?.minimo ?? orden[corte], maximo = rango?.maximo ?? orden[orden.length - 1 - corte];
   pintarLeyenda(ind, valores, minimo, maximo, corto);
   const titulo = ind.polaridad ? "Situación más difícil" : "Valores más altos";
   $("#rank-t").textContent = `${titulo}${estado.nivel === "municipio" ? " (municipios con 2.000 jóvenes o más)" : ""}`;
@@ -245,7 +247,8 @@ function elegir(codigo) {
 }
 
 try {
-  const { crearMapa3D } = await import("./componentes/mapa3d.js");
+  // Misma versión que portada.js, para que el navegador no use un mapa guardado de antes.
+  const { crearMapa3D } = await import(`./componentes/mapa3d.js${new URL(import.meta.url).search}`);
   mapa = crearMapa3D($("#lienzo"), {
     topoMunicipios: topoMun,
     topoDepartamentos: topoDep,
