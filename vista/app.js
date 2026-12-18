@@ -141,14 +141,19 @@ async function loadMunicipalityMaps() {
 
 function metadataMarkup(ficha, slug) {
   const gestiones = calidad.indicadores[slug]?.gestiones ?? [];
+  const desagregaciones = ficha.desagregaciones ? [].concat(ficha.desagregaciones).join(", ") : "";
+  // Primero lo que necesita cualquier lector; después, el detalle del cálculo.
+  // Todo va en una sola lista: la ficha ya está dentro de un desplegable.
   const fields = [
-    ["Objetivo", ficha.objetivo],
-    ["Población objetivo", ficha.poblacion_objetivo],
-    ["Descripción operativa", ficha.descripcion_operativa],
-    ["Unidad de medida", ficha.unidad_medida],
+    ["Qué mide", ficha.objetivo],
+    ["A quiénes cubre", ficha.poblacion_objetivo],
     ["Fuente", ficha.fuente],
     ["Años disponibles", gestiones.join(", ")],
-  ];
+    ["Unidad de medida", ficha.unidad_medida],
+    ["Definición operativa", ficha.descripcion_operativa],
+    ["Cómo se calcula", ficha.metodo],
+    ["Desagregaciones", desagregaciones],
+  ].filter(([, value], i) => i < 4 || value);
   const dl = document.createElement("dl");
   dl.className = "metadata-grid";
   fields.forEach(([label, value]) => {
@@ -160,15 +165,7 @@ function metadataMarkup(ficha, slug) {
     item.append(dt, dd);
     dl.append(item);
   });
-  const metodo = document.createElement("details");
-  metodo.className = "metodo";
-  metodo.innerHTML = "<summary>Cómo se calcula</summary><p></p><p class=\"desag\"></p>";
-  metodo.querySelector("p").textContent = ficha.metodo || "—";
-  metodo.querySelector(".desag").textContent = ficha.desagregaciones
-    ? `Desagregaciones: ${[].concat(ficha.desagregaciones).join(", ")}` : "";
-  const fragmento = document.createDocumentFragment();
-  fragmento.append(dl, metodo);
-  return fragmento;
+  return dl;
 }
 
 const pct = valor => valor == null ? "—" : `${valor.toLocaleString("es-BO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
@@ -513,7 +510,7 @@ async function openDataset(article, indicator) {
   button.setAttribute("aria-expanded", String(opening));
   if (!opening || article.dataset.loaded) return;
 
-  content.innerHTML = '<div class="loading" aria-label="Cargando"><span></span></div>';
+  content.innerHTML = '<div class="loading" role="status" aria-label="Cargando el indicador"><span></span></div>';
   try {
     const base = `${RAW_ROOT}indicadores/${indicator.slug}/`;
     const [ficha, csvText, config] = await Promise.all([
@@ -565,7 +562,10 @@ async function openDataset(article, indicator) {
     content.innerHTML = "";
     const message = document.createElement("p");
     message.className = "error";
-    message.textContent = "No fue posible cargar este indicador. Intenta nuevamente.";
+    message.innerHTML = "No se pudo cargar este indicador. Suele ser un corte de conexión: revisa tu internet, "
+      + "cierra el indicador y vuelve a abrirlo. Si sigue fallando, sus datos están en "
+      + '<a href="descargas.html">Datos abiertos</a>.';
+    message.setAttribute("role", "alert");
     content.append(message);
     console.error(error);
   }
@@ -707,6 +707,6 @@ Promise.all([
   abrirDesdeHash();
 }).catch(error => {
   empty.hidden = false;
-  empty.textContent = "No fue posible cargar el catálogo. Recarga la página para intentarlo nuevamente.";
+  empty.textContent = "No se pudo cargar la lista de indicadores. Suele ser un corte de conexión: revisa tu internet y recarga la página.";
   console.error(error);
 });

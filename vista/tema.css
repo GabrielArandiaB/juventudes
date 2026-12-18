@@ -1,7 +1,6 @@
 /* Identidad del Observatorio Plurinacional de la Juventud.
    Se carga al final en todas las páginas: colores del logo de la Dirección,
    fondo oscuro, Poppins para títulos e Inter para texto, y la barra común. */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap");
 
 :root,
 :root:not(.x) {
@@ -22,6 +21,18 @@
   --line: #2a3138;
   --accent: #f5c400;
   --hover: rgba(245, 196, 0, 0.1);
+  /* Tokens semánticos: el texto nunca usa directamente los colores del logo,
+     sino estas versiones que cumplen contraste 4,5:1 en cada modo. */
+  --texto-acento: #f5c400;
+  --texto-bien: #3cc463;
+  --texto-mal: #ff8a84;
+  --texto-info: #7db3ee;
+  --sobre-acento: #111;
+  --foco: #f5c400;
+  --radio-control: 8px;
+  --radio-tarjeta: 12px;
+  --radio-chip: 999px;
+  --transicion: 180ms cubic-bezier(.2, .7, .2, 1);
 }
 
 body { background: var(--body-background); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
@@ -84,15 +95,15 @@ h1, h2, h3 { font-family: Poppins, "Century Gothic", sans-serif; letter-spacing:
 }
 
 /* Ajustes de las páginas de datos al fondo oscuro */
-.nivel-confiable { background: rgba(60, 196, 99, 0.16); color: #7fe0a0; }
-.nivel-precaucion { background: rgba(245, 196, 0, 0.16); color: #ffd84d; }
-.nivel-no_confiable, .nivel-insuficiente { background: rgba(215, 38, 30, 0.2); color: #ff8a84; }
-td.cv-alto, .insignia-revisar { color: #ff8a84; }
-.peor, .sube, .clave .num.peor { color: #ff6b63 !important; }
-.mejor, .baja { color: #3cc463 !important; }
+.nivel-confiable { background: color-mix(in srgb, var(--grn) 16%, transparent); color: var(--texto-bien); }
+.nivel-precaucion { background: color-mix(in srgb, var(--yel) 18%, transparent); color: var(--texto-acento); }
+.nivel-no_confiable, .nivel-insuficiente { background: color-mix(in srgb, var(--red) 16%, transparent); color: var(--texto-mal); }
+td.cv-alto, .insignia-revisar { color: var(--texto-mal); }
+.peor, .sube, .clave .num.peor { color: var(--texto-mal) !important; }
+.mejor, .baja { color: var(--texto-bien) !important; }
 .aviso { background: rgba(245, 196, 0, 0.08); }
 .aviso-revisar_calculo { background: rgba(215, 38, 30, 0.12); }
-.controles button[aria-pressed="true"], .chip[aria-pressed="true"] { color: #111; background: var(--yel); border-color: var(--yel); }
+.controles button[aria-pressed="true"], .chip[aria-pressed="true"] { color: var(--sobre-acento); background: var(--yel); border-color: var(--yel); }
 select, input { color-scheme: dark; }
 .lienzo { background: radial-gradient(ellipse at 50% 40%, #1f262c, #0c0f12); }
 .tip { background: var(--ink); color: #111; }
@@ -116,22 +127,17 @@ body.catalogo .site-header h1 { color: var(--ink); }
   --ink: #15191c;
   --muted: #5b656b;
   --line: #dde1e3;
-  --accent: #8a6a00;
+  --accent: #7a5d00;
   --hover: rgba(138, 106, 0, 0.08);
+  --grn2: #1f7a43;
+  --texto-acento: #7a5d00;
+  --texto-bien: #1a6b3a;
+  --texto-mal: #b0312d;
+  --texto-info: #1d5fa8;
+  --foco: #15191c;
 }
 :root[data-tema="claro"] select,
 :root[data-tema="claro"] input { color-scheme: light; }
-:root[data-tema="claro"] .nivel-confiable { background: rgba(31, 154, 58, 0.12); color: #1f7a43; }
-:root[data-tema="claro"] .nivel-precaucion { background: rgba(245, 196, 0, 0.2); color: #7a5d00; }
-:root[data-tema="claro"] .nivel-no_confiable,
-:root[data-tema="claro"] .nivel-insuficiente { background: rgba(215, 38, 30, 0.1); color: #b0312d; }
-:root[data-tema="claro"] td.cv-alto,
-:root[data-tema="claro"] .insignia-revisar { color: #b0312d; }
-:root[data-tema="claro"] .peor,
-:root[data-tema="claro"] .sube,
-:root[data-tema="claro"] .clave .num.peor { color: #b0312d !important; }
-:root[data-tema="claro"] .mejor,
-:root[data-tema="claro"] .baja { color: #1f7a43 !important; }
 :root[data-tema="claro"] .lienzo { background: radial-gradient(ellipse at 50% 40%, #ffffff, #eceee9); }
 :root[data-tema="claro"] .tip { background: #15191c; color: #fff; }
 
@@ -145,13 +151,13 @@ body.catalogo .site-header h1 { color: var(--ink); }
 }
 .selector-tema button:hover { color: var(--ink); background: var(--hover); }
 .selector-tema button[aria-pressed="true"] { color: #111; background: var(--yel); }
-.selector-tema button:focus-visible { outline: 2px solid var(--yel); outline-offset: 1px; }
+.selector-tema button:focus-visible { outline: 2px solid var(--foco); outline-offset: 1px; }
 .selector-tema svg { width: 14px; height: 14px; }
 
 /* Versión de los datos y fecha de la última actualización (actualizacion.js) */
 .obs-actualizado { position: relative; z-index: 2; width: 100%; max-width: 1240px; margin: 0 auto; padding: 5px max(4vw, 16px) 0; color: var(--soft); font: 12px/1.4 Inter, sans-serif; text-align: right; }
 .obs-actualizado:empty { display: none; }
-.obs-actualizado a { color: inherit; }
+.obs-actualizado a { display: inline-block; padding-block: 4px; color: inherit; }
 @media print { .obs-actualizado { display: none; } }
 
 /* Selector de modo claro y oscuro en la barra común (todas las páginas) */
@@ -180,13 +186,78 @@ body.catalogo .site-header h1 { color: var(--ink); }
 :root[data-tema="claro"] .stage .t2 { filter: brightness(0) saturate(0) opacity(.88); }
 :root[data-tema="claro"] .hero::before { opacity: .55; }
 :root[data-tema="claro"] .post.big { background: linear-gradient(160deg, #e3efe6, var(--panel) 60%); }
-:root[data-tema="claro"] .btn.no { color: #b0312d; }
 :root[data-tema="claro"] .cambios-filtros .filtro[aria-pressed="true"] span { color: #ddd; }
-:root[data-tema="claro"] .cambios-tabla .g-mejora .var { color: #1f7a43; }
-:root[data-tema="claro"] .cambios-tabla .g-empeora .var { color: #b0312d; }
-:root[data-tema="claro"] .cambios-tabla .g-otros .var { color: #1d5fa8; }
-:root[data-tema="claro"] .cambios-tabla td a:hover { color: #8a6a00; }
-:root[data-tema="claro"] .post .lab { color: #8a6a00; }
-:root[data-tema="claro"] { --grn2: #1f7a43; }
 :root[data-tema="claro"] .obs-tabs a[aria-current="page"],
 :root[data-tema="claro"] .btn.yel { color: #111; }
+
+/* ---------------------------------------------------------------
+   Componentes comunes a todas las páginas
+   Un solo vocabulario: botón primario (amarillo), botón secundario
+   (borde), chip (píldora), tarjeta (radio 12) y foco visible.
+   --------------------------------------------------------------- */
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.saltar {
+  position: absolute; left: 8px; top: -80px; z-index: 100;
+  padding: 10px 16px; border-radius: var(--radio-control);
+  background: var(--yel); color: var(--sobre-acento);
+  font: 600 14px Inter, sans-serif; text-decoration: none;
+}
+.saltar:focus { top: 8px; }
+main:focus { outline: none; }
+
+/* Botones */
+.btn, .boton, .ficha-boton, .enlace-reporte, .download-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 8px 16px;
+  border: 1px solid var(--line); border-radius: var(--radio-control);
+  background: var(--background); color: var(--ink);
+  font: 600 14px/1.2 Inter, sans-serif; text-decoration: none; cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+.btn:hover, .boton:hover, .download-button:hover { border-color: var(--ink); background: var(--hover); }
+.btn.yel, .boton.primario, .ficha-boton, .enlace-reporte {
+  background: var(--yel); border-color: var(--yel); color: var(--sobre-acento) !important;
+}
+.btn.yel:hover, .boton.primario:hover, .ficha-boton:hover, .enlace-reporte:hover { filter: brightness(1.06); background: var(--yel); }
+.btn.ok { background: #1b7a36; border-color: #1b7a36; color: #fff; }
+.btn.no { color: var(--texto-mal); border-color: var(--red); }
+.btn:disabled, .boton:disabled, .chip:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Chips y filtros */
+.chip, .cambios-filtros .filtro, .saltos a { border-radius: var(--radio-chip); }
+
+/* Enlaces de acción en tarjetas: objetivo táctil de 32 px como mínimo */
+.tarjeta .acciones a, .tarjeta .acciones button {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 4px 0;
+  font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+summary { min-height: 28px; padding-block: 4px; cursor: pointer; }
+
+/* Cifras alineadas en tablas y tarjetas */
+td, .num, .tarjeta .num, .stat b, .clave b, .car b, .val b, .grande, .stats4 b { font-variant-numeric: tabular-nums; }
+
+/* Las cifras grandes van en tinta de texto; el color del tema queda en el borde */
+.clave b, .car b { color: var(--ink) !important; }
+.val b { color: var(--texto-acento); }
+
+@media (pointer: coarse) {
+  .btn, .boton, .ficha-boton, .enlace-reporte, .download-button { min-height: 44px; }
+  .chip, .controles button, .cambios-filtros .filtro { min-height: 36px; }
+  .tarjeta .acciones a, .tarjeta .acciones button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; scroll-behavior: auto !important; }
+}
+
+/* Enlaces de pie de tarjeta (Evidencia): área táctil de 24 px como mínimo */
+.card .foot a { display: inline-block; padding-block: 4px; }
+#search input { align-self: stretch; }
+
+/* Aviso de falla de carga (tema.js) */
+.obs-falla { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  margin: 16px auto; padding: 12px 16px; max-width: 1120px; border: 1px solid var(--red); border-radius: var(--radio-tarjeta);
+  background: color-mix(in srgb, var(--red) 10%, var(--background)); color: var(--ink); }
+.obs-falla p { margin: 0; max-width: 70ch; }
+
+/* Títulos de página iguales en todas las secciones */
+.pagina > header h1, .cab h1 { margin: 4px 0 8px; font: 700 clamp(26px, 4vw, 38px)/1.1 Poppins, "Century Gothic", sans-serif; letter-spacing: -0.02em; text-align: left; }

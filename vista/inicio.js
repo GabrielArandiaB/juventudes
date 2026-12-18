@@ -107,14 +107,17 @@ function pintarCambios() {
       <td class="num">${valorTxt(f.ahora.v, f.ind)}<small>${f.ahora.anio}</small></td>
       <td class="num var">${fmtCambio(f.dif)} ${flecha(f)}<small>${unidad(f.ind) === "%" ? "puntos" : unidad(f.ind)}</small></td>
       <td class="serie-col">${miniSerie(f.serie, f.grupo)}</td>
-    </tr>`).join("") || `<tr><td colspan="5" class="vacio">No hay indicadores en este grupo.</td></tr>`;
+    </tr>`).join("") || `<tr><td colspan="5" class="vacio">Por ahora ningún indicador cae en este grupo. Elige «Todos» para ver la lista completa.</td></tr>`;
   const mas = document.getElementById("cambios-mas");
   mas.hidden = lista.length <= MAX_FILAS;
-  mas.textContent = vistaCambios.todos ? "Ver menos" : `Ver los ${lista.length}`;
+  mas.textContent = vistaCambios.todos ? "Mostrar solo los primeros" : `Ver los ${lista.length} indicadores`;
   document.querySelectorAll("#cambios-filtros button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.grupo === grupo)));
+  // aria-sort va en la celda de encabezado; la clase "orden" muestra la flecha en el botón.
   document.querySelectorAll("#cambios-tabla th button").forEach(b => {
-    if (b.dataset.orden === orden) b.setAttribute("aria-sort", sentido < 0 ? "descending" : "ascending");
-    else b.removeAttribute("aria-sort");
+    const th = b.closest("th"), activo = b.dataset.orden === orden;
+    if (activo) th.setAttribute("aria-sort", sentido < 0 ? "descending" : "ascending");
+    else th.removeAttribute("aria-sort");
+    b.classList.toggle("orden", activo);
   });
 }
 

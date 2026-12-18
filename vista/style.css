@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
 
 :root {
   --background: #fff;
@@ -66,7 +65,7 @@ body::after {
   mix-blend-mode: overlay;
 }
 
-main {
+body.catalogo main {
   position: relative;
   z-index: 1;
   display: grid;
@@ -242,13 +241,22 @@ input {
 
 #search button {
   display: none;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  margin: -6px -6px -6px 0;
   padding: 0;
   border: 0;
+  border-radius: 6px;
   background: transparent;
+  color: var(--muted);
+  cursor: pointer;
 }
+#search button:hover { color: var(--ink); background: var(--hover); }
 
 #search.has-value button {
-  display: block;
+  display: grid;
+  place-items: center;
 }
 #catalogue-sentinel {
   height: 1px;
@@ -298,7 +306,7 @@ input {
 
   &:hover .meta,
   .dataset.open & .meta {
-    color: color-mix(in srgb, var(--accent) 65%, transparent);
+    color: var(--accent);
   }
 
   &:focus-visible {
@@ -448,6 +456,10 @@ th {
   top: 0;
   background: var(--background);
   font-weight: 500;
+}
+
+/* Los encabezados de la tabla de datos del catálogo son nombres de columna. */
+body.catalogo th {
   text-transform: capitalize;
   cursor: help;
 }
@@ -481,7 +493,7 @@ th {
 }
 
 @media (max-width: 600px) {
-  main {
+  body.catalogo main {
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -604,20 +616,6 @@ th {
   text-decoration: none;
 }
 
-.metodo {
-  margin-top: 14px;
-  font-size: 13px;
-}
-
-.metodo summary {
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.metodo p {
-  margin: 8px 0 0;
-  color: var(--muted);
-}
 
 .calidad-section {
   padding: 0 16px 16px;

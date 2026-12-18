@@ -5,7 +5,7 @@
 .barra-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .rep-cab { display: flex; gap: 18px; align-items: center; margin-top: 18px; padding-bottom: 14px; border-bottom: 4px solid; border-image: linear-gradient(90deg, var(--red) 0 33.3%, var(--yel) 33.3% 66.6%, var(--grn) 66.6%) 1; }
 .rep-cab img { height: 64px; }
-.rep-cab h1 { margin: 4px 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.1; }
+.rep-cab .rep-nombre { margin: 4px 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.1; }
 .rep-cab p { margin: 2px 0; }
 .rep-bloque { margin-top: 22px; }
 .rep-bloque h2 { margin: 0 0 10px; font-size: 19px; }
@@ -35,7 +35,7 @@
   .obs-barra, .obs-actualizado, .no-imprimir { display: none !important; }
   .solo-imprimir { display: block; }
   .pagina { width: 100%; padding: 0; }
-  .rep-cab h1 { font-size: 22pt; }
+  .rep-cab .rep-nombre { font-size: 22pt; }
   .claves > div, .tarjeta2, .caja { break-inside: avoid; }
   .caja { overflow: visible; border: 0; }
   .tabla2 { font-size: 9pt; }

@@ -3,14 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+  <!-- /fuentes -->
   <title>Metodología · Observatorio Plurinacional de la Juventud</title>
-  <link rel="stylesheet" href="style.css?v=20261218b">
+  <link rel="stylesheet" href="style.css?v=20261218c">
   <style>
     body { height: auto; overflow: auto; }
     .pagina { position: relative; z-index: 1; width: calc(100% - 20px); max-width: 820px; padding: 18px 0 40px; }
     .pagina header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .pagina h1 { margin: 0; text-align: left; }
-    .pagina h2 { font-size: 14px; font-weight: 500; margin: 26px 0 8px; }
+    .pagina h2 { font-size: 21px; font-weight: 600; margin: 36px 0 10px; }
     .pagina a { color: var(--accent); }
     .pagina p, .pagina li { color: color-mix(in srgb, var(--ink) 85%, transparent); }
     .caja { border: 1px solid var(--line); border-radius: 8px; background: var(--background); overflow: auto; }
@@ -18,61 +23,43 @@
     .caja th, .caja td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .caja th { color: var(--muted); font-weight: 500; }
     pre { white-space: pre-wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); font-size: 12px; }
+    .intro { color: var(--muted); max-width: 68ch; margin: 6px 0 0; }
+    .esencial { margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radio-tarjeta, 12px); background: var(--background); }
+    .esencial h2 { margin: 0 0 6px; font-size: 16px; }
+    .esencial ul { margin: 0; padding-left: 18px; }
+    .esencial li { margin: 6px 0; }
+    .pagina p, .pagina li { max-width: 72ch; }
+    .mas-detalle { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--background); }
+    .mas-detalle summary { font-weight: 500; color: var(--ink); }
+    .mas-detalle[open] summary { margin-bottom: 6px; }
+    .pagina h2 { scroll-margin-top: 80px; }
   </style>
-  <link rel="stylesheet" href="tema.css?v=20261218b">
-  <script src="tema.js?v=20261218b"></script>
+  <link rel="stylesheet" href="tema.css?v=20261218c">
+  <script src="tema.js?v=20261218c"></script>
 </head>
 <body>
 <!-- cabecera -->
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="obs-barra"><div class="obs-wrap"><a class="obs-marca" href="index.html"><img src="assets/logo-oscuro.svg" alt="Dirección Plurinacional de la Juventud"><span>Observatorio Plurinacional de la Juventud</span></a><nav class="obs-tabs" aria-label="Secciones del observatorio"><a href="index.html">Inicio</a><a href="datos.html">Datos y mapa</a><a href="panorama.html">Por departamento</a><a href="indice.html">Índice y prioridades</a><a href="evidencia.html">Evidencia</a><a href="catalogo.html">Indicadores</a><a href="descargas.html">Datos abiertos</a><a href="acerca.html" aria-current="page">Metodología</a></nav><div class="selector-tema obs-tema" role="group" aria-label="Apariencia de la página"><button type="button" data-tema="claro" aria-pressed="false" title="Modo claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Claro</span></button><button type="button" data-tema="nocturno" aria-pressed="true" title="Modo oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Oscuro</span></button></div></div><div class="obs-tri"></div></header>
-<p class="obs-actualizado" id="obs-actualizado"></p><script src="actualizacion.js?v=20261218b" defer></script>
+<aside class="obs-actualizado" id="obs-actualizado" aria-label="Versión de los datos"></aside><script src="actualizacion.js?v=20261218c" defer></script>
 <!-- /cabecera -->
-  <div class="pagina">
+  <main class="pagina" id="contenido">
     <header>
       <h1>Metodología: fuentes, versión y cita</h1>
     </header>
+    <p class="intro">Cómo se construyen los indicadores, cuánto confiar en ellos y cómo citarlos. Lo esencial va primero; los detalles técnicos están al final.</p>
 
-    <h2>Versión</h2>
-    <p>Versión de datos <strong>2026.12.0</strong>, publicada el 17 de diciembre de 2026. Cada versión congela las cifras: si una cambia, cambia la versión y se explica en el <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/CHANGELOG.md" id="enlace-cambios">registro de cambios</a>. Todos los datos se pueden descargar en <a href="descargas.html">Datos abiertos</a>, con licencia CC BY 4.0.</p>
-    <h2 id="calidad">Controles de calidad</h2>
-    <p id="calidad-texto">Antes de cada publicación, un programa revisa automáticamente todos los indicadores. Si un control falla, la publicación se detiene y el sitio sigue mostrando la versión anterior.</p>
-    <ul>
-      <li>Cada indicador tiene su ficha técnica completa y la ficha describe todas las columnas de sus resultados.</li>
-      <li>Los códigos de año, municipio, departamento, área, sexo y edad existen, y no hay filas repetidas.</li>
-      <li>Los porcentajes están entre 0 y 100, el numerador nunca supera al denominador y el valor es igual a numerador / denominador × 100.</li>
-      <li>Los recuentos, las poblaciones estimadas y los coeficientes de variación no son negativos.</li>
-      <li>La población joven del Censo 2024 suma 2.627.109 personas en 343 municipios y 9 departamentos.</li>
-      <li>Ninguna cifra cambia sin que cambie la versión: cada versión guarda una huella de cada tabla de resultados.</li>
-      <li>Los resúmenes del sitio, el Índice de Progreso de la Juventud y las prioridades son coherentes con los indicadores.</li>
-    </ul>
-    <p>Además, las series de tiempo solo se publican si el código reproduce exactamente la cifra vigente del último año (ver <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/docs/series.md">docs/series.md</a>). El programa de controles es <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/validar.py">validar.py</a>.</p>
-    <script>
-      fetch("datos/validacion.json").then(r => r.ok ? r.json() : null).then(v => {
-        if (!v) return;
-        const f = new Date(v.fecha + "T12:00:00").toLocaleDateString("es-BO", { day: "numeric", month: "long", year: "numeric" });
-        document.getElementById("calidad-texto").insertAdjacentHTML("beforeend", ` <strong>Última revisión: ${f}, ${v.controles.toLocaleString("es-BO")} controles superados en ${v.indicadores} indicadores (versión ${v.version}).</strong>`);
-      });
-    </script>
-    <h2 id="calendario">Calendario de actualización</h2>
-    <p id="cal-nota"></p>
-    <div class="caja">
-      <table>
-        <thead><tr><th>Fuente</th><th>Último dato en el Observatorio</th><th>Nivel más fino</th><th>Frecuencia</th><th>Próxima actualización (estimada)</th></tr></thead>
-        <tbody id="cal-filas"></tbody>
-      </table>
-    </div>
-    <script>
-      fetch("datos/calendario.json").then(r => r.json()).then(c => {
-        const e = t => String(t).replace(/[&<>]/g, x => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[x]);
-        document.getElementById("cal-nota").innerHTML = `Próxima actualización general prevista: <strong>${e(c.proxima_general)}</strong>. ${e(c.nota)}`;
-        document.getElementById("cal-filas").innerHTML = c.fuentes.map(f => `<tr><td>${e(f.fuente)}</td><td>${e(f.ultimo_dato)}</td><td>${e(f.nivel)}</td><td>${e(f.frecuencia)}</td><td>${e(f.proxima)}</td></tr>`).join("");
-      });
-    </script>
+    <section class="esencial" aria-labelledby="esencial-t">
+      <h2 id="esencial-t">Lo esencial</h2>
+      <ul>
+        <li><strong>De dónde vienen los datos:</strong> del Censo 2024 y de las encuestas del INE, más registros de salud y educación y series de organismos internacionales. <a href="#fuentes">Ver las fuentes</a>.</li>
+        <li><strong>Cuánto confiar en cada cifra:</strong> cada valor de encuesta lleva una etiqueta de precisión; los marcados como no confiables no sirven para comparar. <a href="#precision">Ver los criterios</a>.</li>
+        <li><strong>Qué tan actuales son:</strong> versión <span data-version>2026.12.3</span>; cada fuente tiene su fecha de próxima actualización. <a href="#calendario">Ver el calendario</a>.</li>
+        <li><strong>Cómo usarlas:</strong> de las encuestas, usa porcentajes y no totales, y di siempre el año de cada cifra. <a href="#combinar">Ver las reglas</a>.</li>
+      </ul>
+    </section>
 
-    <h2>Cómo citar</h2>
-    <pre>Dirección Plurinacional de la Juventud y Foronda, M. (2026). Observatorio Plurinacional de la Juventud: indicadores de personas de 16 a 28 años (versión 2026.12.0). Datos del INE: Censo 2024, EDSA 2023, EH 2021–2025 y ECE 4T 2021–2025. Consultado el [fecha].</pre>
-
-    <h2>Fuentes</h2>
+    <h2 id="fuentes">Fuentes</h2>
     <div class="caja">
       <table>
         <thead><tr><th>Fuente</th><th>Periodo</th><th>Nivel más fino</th><th>Jóvenes 16–28 que suma la fuente</th></tr></thead>
@@ -90,7 +77,7 @@
       </table>
     </div>
 
-    <h2>Cómo combinar las fuentes</h2>
+    <h2 id="combinar">Cómo combinar las fuentes</h2>
     <ol>
       <li><strong>De las encuestas, usar porcentajes, no totales.</strong> Para estimar cuántas personas están en una situación, multiplicar el porcentaje por la población del censo 2024 del mismo territorio.</li>
       <li><strong>No sumar ni restar indicadores de fuentes distintas:</strong> no describen a las mismas personas ni el mismo momento.</li>
@@ -99,7 +86,7 @@
       <li><strong>Indicar el año de cada cifra</strong> cuando se presentan juntas.</li>
     </ol>
 
-    <h2>Criterios de precisión</h2>
+    <h2 id="precision">Criterios de precisión</h2>
     <div class="caja">
       <table>
         <thead><tr><th>Etiqueta</th><th>Criterio</th></tr></thead>
@@ -113,16 +100,75 @@
     </div>
     <p>Para la Encuesta de Hogares y la ECE, la precisión de Bolivia, cada departamento, el área y el sexo se calculó con los microdatos y el diseño muestral. Para la EDSA y para los tramos de edad, es una aproximación.</p>
 
-    <h2>Series de organismos internacionales y de UDAPE</h2>
+    <h2 id="calendario">Calendario de actualización</h2>
+    <p id="cal-nota"></p>
+    <div class="caja">
+      <table>
+        <thead><tr><th>Fuente</th><th>Último dato en el Observatorio</th><th>Nivel más fino</th><th>Frecuencia</th><th>Próxima actualización (estimada)</th></tr></thead>
+        <tbody id="cal-filas"></tbody>
+      </table>
+    </div>
+    <script>
+      fetch("datos/calendario.json").then(r => r.json()).then(c => {
+        const e = t => String(t).replace(/[&<>]/g, x => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[x]);
+        document.getElementById("cal-nota").innerHTML = `Próxima actualización general prevista: <strong>${e(c.proxima_general)}</strong>. ${e(c.nota)}`;
+        document.getElementById("cal-filas").innerHTML = c.fuentes.map(f => `<tr><td>${e(f.fuente)}</td><td>${e(f.ultimo_dato)}</td><td>${e(f.nivel)}</td><td>${e(f.frecuencia)}</td><td>${e(f.proxima)}</td></tr>`).join("");
+      });
+    </script>
+
+    <h2 id="cita">Versión y cita</h2>
+    <p>Versión de datos <strong data-version>2026.12.3</strong>, publicada el <span data-fecha>18 de diciembre de 2026</span>. Cada versión congela las cifras: si una cambia, cambia la versión y se explica en el <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/CHANGELOG.md" id="enlace-cambios">registro de cambios</a>. Todos los datos se pueden descargar en <a href="descargas.html">Datos abiertos</a>, con licencia CC BY 4.0.</p>
+    <pre>Dirección Plurinacional de la Juventud y Foronda, M. (2026). Observatorio Plurinacional de la Juventud: indicadores de personas de 16 a 28 años (versión <span data-version>2026.12.3</span>). Datos del INE: Censo 2024, EDSA 2023, EH 2021–2025 y ECE 4T 2021–2025. Consultado el [fecha].</pre>
+
+    <h2 id="calidad">Controles de calidad</h2>
+    <p id="calidad-texto">Antes de cada publicación, un programa revisa automáticamente todos los indicadores. Si un control falla, la publicación se detiene y el sitio sigue mostrando la versión anterior.</p>
+    <details class="mas-detalle">
+      <summary>Ver los ocho controles</summary>
+    <ul>
+      <li>Cada indicador tiene su ficha técnica completa y la ficha describe todas las columnas de sus resultados.</li>
+      <li>Los códigos de año, municipio, departamento, área, sexo y edad existen, y no hay filas repetidas.</li>
+      <li>Los porcentajes están entre 0 y 100, el numerador nunca supera al denominador y el valor es igual a numerador / denominador × 100.</li>
+      <li>Los recuentos, las poblaciones estimadas y los coeficientes de variación no son negativos.</li>
+      <li>Las series nacionales de organismos internacionales tienen el total de Bolivia en cada año.</li>
+      <li>La población joven del Censo 2024 suma 2.627.109 personas en 343 municipios y 9 departamentos.</li>
+      <li>Ninguna cifra cambia sin que cambie la versión: cada versión guarda una huella de cada tabla de resultados.</li>
+      <li>Los resúmenes del sitio, el Índice de Progreso de la Juventud y las prioridades son coherentes con los indicadores.</li>
+    </ul>
+    </details>
+    <p>Además, las series de tiempo solo se publican si el código reproduce exactamente la cifra vigente del último año (ver <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/docs/series.md">docs/series.md</a>). El programa de controles es <a href="https://github.com/GabrielArandiaB/juventudes/blob/main/validar.py">validar.py</a>.</p>
+    <script>
+      fetch("datos/validacion.json").then(r => r.ok ? r.json() : null).then(v => {
+        if (!v) return;
+        const f = new Date(v.fecha + "T12:00:00").toLocaleDateString("es-BO", { day: "numeric", month: "long", year: "numeric" });
+        document.getElementById("calidad-texto").insertAdjacentHTML("beforeend", ` <strong>Última revisión: ${f}, ${v.controles.toLocaleString("es-BO")} controles superados en ${v.indicadores} indicadores (versión ${v.version}).</strong>`);
+      });
+    </script>
+    <h2 id="notas">Notas técnicas</h2>
+    <p>Detalles para quien necesita reproducir o auditar los cálculos.</p>
+    <details class="mas-detalle">
+      <summary>Series de organismos internacionales y de UDAPE</summary>
     <p>Para ver tendencias largas, el Observatorio incorpora series que publican la OIT, la CEPAL, la UNESCO, ONUSIDA y el Banco Mundial, casi todas calculadas con las Encuestas de Hogares del INE. Solo existen para Bolivia en su conjunto, así que no aparecen en el mapa: se ven en el catálogo con un gráfico de líneas por sexo, área, nivel de ingreso o edad. Usan los rangos de edad de cada organismo (15 a 24 o 15 a 29 años) y, en el caso de la pobreza, las líneas de la CEPAL: por eso no coinciden con los indicadores del Observatorio calculados para 16 a 28 años con las líneas del INE. Sirven para ver la dirección del cambio en 20 o 25 años. Las series de UDAPE son registros del Ministerio de Educación por departamento. Cada mes, un proceso automático vuelve a descargar estas fuentes y avisa si publicaron cifras nuevas. El detalle de cada archivo está en <a href="https://github.com/GabrielArandiaB/juventudes/tree/main/fuentes_externas">fuentes_externas</a>.</p>
-
-    <h2>Registros de salud (SNIS)</h2>
+    </details>
+    <details class="mas-detalle">
+      <summary>Registros de salud (SNIS)</summary>
     <p>Los indicadores de embarazo adolescente, salud mental, hechos de tránsito, violencia sexual y anticoncepción de adolescentes vienen de los registros del Sistema Nacional de Información en Salud, descargados y ordenados por Mauricio Foronda (<a href="https://github.com/mauforonda/snis">mauforonda/snis</a>). No son encuestas: cuentan las atenciones en establecimientos de salud. Por eso no tienen margen de error de muestra, pero dependen de cuántos servicios hay y de qué tan bien registran. Una tasa más alta de atenciones por depresión o ansiedad puede indicar más casos o mejor acceso a la atención: no debe leerse como cuántos adolescentes viven esa situación. El municipio es el del establecimiento que atendió. El SNIS agrupa las edades de 15 a 19 años y de 20 a 39, así que estos indicadores se refieren a adolescentes de 15 a 19 y no a toda la juventud de 16 a 28. Las tasas por 10.000 usan la población del Censo 2024; la de 15 años se aproxima con la de 16.</p>
-    <h2>Series de tiempo</h2>
+    </details>
+    <details class="mas-detalle">
+      <summary>Series de tiempo</summary>
     <p>Los indicadores de la Encuesta de Hogares y de la Encuesta Continua de Empleo tienen datos de 2021 a 2025. Todos los años usan los factores de expansión que el INE reajustó a las proyecciones de población de 2025, para que sean comparables; por eso algunas cifras de años anteriores difieren en décimas de las publicadas originalmente. Antes de agregar un año, el código recalcula 2025 y comprueba que da exactamente la cifra publicada. Cuando una pregunta cambió y no es comparable, ese año no aparece.</p>
-
-    <h2>Rango de edad</h2>
+    </details>
+    <details class="mas-detalle">
+      <summary>Rango de edad</summary>
     <p>Los indicadores cubren de 16 a 28 años, según la Ley 342 de la Juventud. Para comparar con estadísticas internacionales (15 a 24 años), el selector de edad permite ver el tramo de 16 a 24.</p>
-  </div>
+    </details>
+    <script>
+      fetch("datos/validacion.json").then(r => r.ok ? r.json() : null).then(v => {
+        if (!v) return;
+        document.querySelectorAll("[data-version]").forEach(e => { e.textContent = v.version; });
+        const f = new Date(v.fecha + "T12:00:00").toLocaleDateString("es-BO", { day: "numeric", month: "long", year: "numeric" });
+        document.querySelectorAll("[data-fecha]").forEach(e => { e.textContent = f; });
+      });
+    </script>
+  </main>
 </body>
 </html>

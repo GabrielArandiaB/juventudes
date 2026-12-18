@@ -24,6 +24,19 @@ Ninguna cifra de los 160 indicadores anteriores cambia. Se agregan 19 indicadore
 - El catálogo tiene un gráfico nuevo de series largas (`serie_nacional`) con líneas por sexo, área, nivel de ingreso, edad o motivo, y marca los años proyectados. Las series nacionales no aparecen en el mapa; sí en las tarjetas por tema y en la tabla «¿Qué mejora y qué empeora?».
 - Las fichas aceptan `nivel: "nacional"`, `fuente_corta`, `unidad_corta`, `credito` y `proyeccion_desde`. Los controles de calidad aceptan años de 1950 a 2100 en las series nacionales y comprueban que cada año tenga la fila de Bolivia.
 
+
+### Sitio: accesibilidad, diseño y textos (sin cambios en las cifras)
+
+Revisión con las reglas de Impeccable (auditoría, unificar, simplificar y aclarar) y de la skill de visualización de datos.
+
+- **Accesibilidad:** las 9 páginas pasan sin errores la revisión automática axe-core (WCAG 2.1 AA), en modo claro y oscuro, en computadora y celular. Se agregó un enlace «Saltar al contenido», la región principal (`main`) en todas las páginas, nombres para los selectores, tablas anchas que se recorren con el teclado, un solo título principal por página y foco visible del mismo estilo en todo el sitio.
+- **Contraste:** las cifras grandes ya no van en amarillo sobre blanco en modo claro; los textos de estado (mejora, empeora, precisión) usan colores con contraste de al menos 4,5:1 en cada modo.
+- **Diseño unificado:** `tema.css` define los colores de texto por función y un solo estilo de botones, chips y foco para todas las páginas. Evidencia usa la hoja de Inicio en vez de una copia propia de 160 líneas. Las fuentes se cargan en paralelo desde el `<head>`.
+- **Gráfico de series nacionales:** paleta categórica validada para daltonismo en ambos modos, guía vertical con los valores de todas las líneas al pasar el cursor o con las flechas del teclado, tabla de datos desplegable, rejilla continua y etiquetas en color de texto.
+- **Metodología:** lo esencial primero, en cuatro puntos con enlaces; los detalles técnicos quedan en desplegables al final. La versión y la fecha se leen de los datos publicados, así no quedan desactualizadas.
+- **Ficha técnica:** una sola lista, de lo general (qué mide, a quiénes cubre, fuente) a lo técnico (definición y cálculo), sin desplegables dentro de desplegables.
+- **Textos:** los mensajes de error dicen qué falló y cómo resolverlo, y las listas vacías sugieren el siguiente paso. Si los datos de una página no cargan, aparece un aviso con un botón para volver a cargar.
+
 ## 2026.12.2 (17 de diciembre de 2026)
 
 Ninguna cifra de los indicadores anteriores cambia. Se agregan 2 indicadores y datos de participación política.

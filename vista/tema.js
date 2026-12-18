@@ -18,6 +18,31 @@
   }
 
   const actual = () => (raiz.dataset.tema === "claro" ? "claro" : "nocturno");
+
+  // Si los datos de la página no llegan (sin conexión o archivo dañado), se avisa
+  // qué pasó y cómo resolverlo, en vez de dejar la página a medio llenar.
+  let avisado = false;
+  function avisarFalla(motivo) {
+    const texto = String(motivo?.message ?? motivo ?? "");
+    // Los módulos opcionales (el mapa 3D, librerías externas) tienen su propio aviso.
+    if (avisado || /dynamically imported module|jsdelivr/i.test(texto)) return;
+    if (!/fetch|json|network|cargar/i.test(texto + (motivo?.name ?? ""))) return;
+    avisado = true;
+    const mostrar = () => {
+      const caja = document.createElement("div");
+      caja.className = "obs-falla";
+      caja.setAttribute("role", "alert");
+      caja.innerHTML = "<p><strong>No se pudieron cargar los datos de esta página.</strong> "
+        + "Suele ser un corte de conexión. Revisa tu internet y vuelve a intentarlo.</p>"
+        + '<button type="button" class="boton primario">Volver a cargar</button>';
+      caja.querySelector("button").addEventListener("click", () => location.reload());
+      (document.querySelector("main") ?? document.body).prepend(caja);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mostrar);
+    else mostrar();
+  }
+  window.addEventListener("unhandledrejection", e => avisarFalla(e.reason));
+  window.addEventListener("error", e => avisarFalla(e.error ?? e.message));
   if (guardado === "claro") raiz.dataset.tema = "claro";
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -29,5 +54,32 @@
         aplicar(boton.dataset.tema);
       });
     });
+
+    // Las cajas con desplazamiento horizontal (tablas anchas) deben poder
+    // recorrerse con el teclado: reciben foco y un nombre tomado de su título.
+    const SELECTOR_CAJAS = ".caja, .scroll, .cambios-tabla-caja, .table-wrap";
+    const usados = new Set();
+    function prepararCajas() {
+      document.querySelectorAll(SELECTOR_CAJAS).forEach(caja => {
+        const desborda = caja.scrollWidth > caja.clientWidth + 1 || caja.scrollHeight > caja.clientHeight + 1;
+        if (!desborda || caja.hasAttribute("tabindex")) return;
+        caja.tabIndex = 0;
+        caja.setAttribute("role", "region");
+        if (!caja.hasAttribute("aria-label")) {
+          const titulo = caja.querySelector("caption")?.textContent
+            || caja.closest("section, .bloque2, .tarjeta2")?.querySelector("h2, h3")?.textContent
+            || "Tabla";
+          let nombre = `${titulo.trim()} (se desplaza con las flechas)`;
+          for (let n = 2; usados.has(nombre); n++) nombre = `${titulo.trim()}, parte ${n} (se desplaza con las flechas)`;
+          usados.add(nombre);
+          caja.setAttribute("aria-label", nombre);
+        }
+      });
+    }
+    let pendiente = 0;
+    const programar = () => { clearTimeout(pendiente); pendiente = setTimeout(prepararCajas, 300); };
+    new MutationObserver(programar).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", programar);
+    programar();
   });
 })();

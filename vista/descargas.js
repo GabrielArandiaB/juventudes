@@ -22,7 +22,9 @@ function pintar() {
   $("#tabla").innerHTML = `<thead><tr><th>Código</th><th>Indicador</th><th>Fuente</th><th>Descargar</th><th>Gráficos (PNG)</th></tr></thead><tbody>` +
     filas.map(i => `<tr><td>${esc(i.codigo)}</td><td><a href="catalogo.html#${esc(i.slug)}">${esc(i.nombre)}</a><small>${esc(i.tema)}</small></td><td>${esc(i.fuente)}</td>
       <td><a href="${esc(i.csv)}" download>CSV · ${esc(i.tamano)}</a><br><a href="${esc(i.ficha)}" download>Ficha (JSON)</a></td>
-      <td>${(i.graficos ?? []).map(g => `<a href="${esc(g.archivo)}" target="_blank" rel="noopener">${esc(g.tipo)}</a>`).join("<br>") || "—"}</td></tr>`).join("") + "</tbody>";
+      <td>${(i.graficos ?? []).map(g => `<a href="${esc(g.archivo)}" target="_blank" rel="noopener">${esc(g.tipo)}</a>`).join("<br>") || "—"}</td></tr>`).join("")
+    + (filas.length ? "" : `<tr><td colspan="5">Ningún indicador coincide. Prueba con otra palabra o elige todos los temas.</td></tr>`)
+    + "</tbody>";
 }
 $("#q").addEventListener("input", pintar);
 $("#tema").addEventListener("change", pintar);
